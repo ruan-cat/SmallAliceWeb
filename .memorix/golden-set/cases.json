@@ -1,0 +1,369 @@
+{
+	"schemaVersion": "memorix-golden-set-case/v1",
+	"project": {
+		"repository": "ruan-cat/SmallAliceWeb"
+	},
+	"cases": [
+		{
+			"id": "chat-upstream-public-magpie-catalog",
+			"query": "聊天上游改为喜鹊公网模型目录",
+			"capturedAt": "2026-11-27T18:55:00.000Z",
+			"failureKinds": ["fuzzy-only"],
+			"expected": {
+				"mustMatch": [
+					{
+						"topicKey": "decision/magpie-public-catalog",
+						"entity": "ai-rag-api",
+						"type": "decision",
+						"titleIncludes": ["聊天上游改为喜鹊公网模型目录"]
+					}
+				]
+			},
+			"localHints": {
+				"observationIds": [6488]
+			}
+		},
+		{
+			"id": "models-endpoint-no-fixed-channel",
+			"query": "模型接口不再返回固定渠道",
+			"capturedAt": "2026-11-27T18:55:00.000Z",
+			"failureKinds": ["fuzzy-only"],
+			"expected": {
+				"mustMatch": [
+					{
+						"topicKey": "what-changed/models-response-shape",
+						"entity": "ai-rag-api",
+						"type": "what-changed",
+						"titleIncludes": ["模型接口不再返回固定渠道"]
+					}
+				]
+			},
+			"localHints": {
+				"observationIds": [6489]
+			}
+		},
+		{
+			"id": "worker-models-runtime-key",
+			"query": "Worker 模型目录读不到运行时钥匙",
+			"capturedAt": "2026-11-27T18:55:00.000Z",
+			"failureKinds": ["fuzzy-only"],
+			"expected": {
+				"mustMatch": [
+					{
+						"topicKey": "gotcha/worker-runtime-key",
+						"entity": "ai-rag-api",
+						"type": "gotcha",
+						"titleIncludes": ["Worker 模型目录读不到运行时钥匙"]
+					}
+				]
+			},
+			"localHints": {
+				"observationIds": [6490]
+			}
+		},
+		{
+			"id": "preview-static-port-has-no-models",
+			"query": "预览站静态端口没有模型接口",
+			"capturedAt": "2026-11-27T18:55:00.000Z",
+			"failureKinds": ["fuzzy-only"],
+			"expected": {
+				"mustMatch": [
+					{
+						"topicKey": "gotcha/preview-static-port",
+						"entity": "docs-preview",
+						"type": "gotcha",
+						"titleIncludes": ["预览站静态端口没有模型接口"]
+					}
+				]
+			},
+			"localHints": {
+				"observationIds": [6491]
+			}
+		},
+		{
+			"id": "ipv4-port-3000-is-not-nitro",
+			"query": "本机 3000 端口的 IPv4 不是 Nitro",
+			"capturedAt": "2026-11-27T18:55:00.000Z",
+			"failureKinds": ["fuzzy-only"],
+			"expected": {
+				"mustMatch": [
+					{
+						"topicKey": "gotcha/ipv4-port-3000",
+						"entity": "docs-dev",
+						"type": "gotcha",
+						"titleIncludes": ["本机 3000 端口的 IPv4 不是 Nitro"]
+					}
+				]
+			},
+			"localHints": {
+				"observationIds": [6492]
+			}
+		},
+		{
+			"id": "openai-compatible-model-listing",
+			"query": "喜鹊模型目录按 OpenAI 列表读取",
+			"capturedAt": "2026-11-27T18:55:00.000Z",
+			"failureKinds": ["fuzzy-only"],
+			"expected": {
+				"mustMatch": [
+					{
+						"topicKey": "solution/openai-model-listing",
+						"entity": "ai-rag-api",
+						"type": "problem-solution",
+						"titleIncludes": ["喜鹊模型目录按 OpenAI 列表读取"]
+					}
+				]
+			},
+			"localHints": {
+				"observationIds": [6493]
+			}
+		},
+		{
+			"id": "daemon-install-rewrites-magpie",
+			"query": "不要用 daemon install 重写喜鹊服务",
+			"capturedAt": "2026-11-27T18:55:00.000Z",
+			"failureKinds": ["fuzzy-only"],
+			"expected": {
+				"mustMatch": [
+					{
+						"topicKey": "gotcha/daemon-install-rewrites-unit",
+						"entity": "magpie-gateway",
+						"type": "gotcha",
+						"titleIncludes": ["不要用 daemon install 重写喜鹊服务"]
+					}
+				]
+			},
+			"localHints": {
+				"observationIds": [6494]
+			}
+		},
+		{
+			"id": "docs-assistant-right-full-height-dock",
+			"query": "文档助手是右侧整高并排面板",
+			"capturedAt": "2026-11-27T18:55:00.000Z",
+			"failureKinds": ["fuzzy-only"],
+			"expected": {
+				"mustMatch": [
+					{
+						"topicKey": "decision/right-full-height-dock",
+						"entity": "ai-vue",
+						"type": "decision",
+						"titleIncludes": ["文档助手是右侧整高并排面板"]
+					}
+				]
+			},
+			"localHints": {
+				"observationIds": [6495]
+			}
+		},
+		{
+			"id": "stop-button-above-composer",
+			"query": "停止生成放在输入卡片上方左缘",
+			"capturedAt": "2026-11-27T18:55:00.000Z",
+			"failureKinds": ["fuzzy-only"],
+			"expected": {
+				"mustMatch": [
+					{
+						"topicKey": "decision/stop-above-composer",
+						"entity": "ai-vue",
+						"type": "decision",
+						"titleIncludes": ["停止生成放在输入卡片上方左缘"]
+					}
+				]
+			},
+			"localHints": {
+				"observationIds": [6496]
+			}
+		},
+		{
+			"id": "dock-grip-protrudes",
+			"query": "拖拽握把探出面板左缘",
+			"capturedAt": "2026-11-27T18:55:00.000Z",
+			"failureKinds": ["fuzzy-only"],
+			"expected": {
+				"mustMatch": [
+					{
+						"topicKey": "decision/dock-grip-protrudes",
+						"entity": "ai-vue",
+						"type": "decision",
+						"titleIncludes": ["拖拽握把探出面板左缘"]
+					}
+				]
+			},
+			"localHints": {
+				"observationIds": [6497]
+			}
+		},
+		{
+			"id": "model-menu-returns-focus",
+			"query": "模型菜单选完后焦点回到输入框",
+			"capturedAt": "2026-11-27T18:55:00.000Z",
+			"failureKinds": ["fuzzy-only"],
+			"expected": {
+				"mustMatch": [
+					{
+						"topicKey": "decision/model-menu-returns-focus",
+						"entity": "ai-vue",
+						"type": "decision",
+						"titleIncludes": ["模型菜单选完后焦点回到输入框"]
+					}
+				]
+			},
+			"localHints": {
+				"observationIds": [6498]
+			}
+		},
+		{
+			"id": "do-not-edit-chat-bubble-library",
+			"query": "不要改第三方聊天气泡库",
+			"capturedAt": "2026-11-27T18:55:00.000Z",
+			"failureKinds": ["fuzzy-only"],
+			"expected": {
+				"mustMatch": [
+					{
+						"topicKey": "gotcha/elx-override-only",
+						"entity": "ai-vue",
+						"type": "gotcha",
+						"titleIncludes": ["不要改第三方聊天气泡库"]
+					}
+				]
+			},
+			"localHints": {
+				"observationIds": [6499]
+			}
+		},
+		{
+			"id": "magpie-only-chat-channel",
+			"query": "聊天只走喜鹊一个渠道",
+			"capturedAt": "2026-11-27T18:55:00.000Z",
+			"failureKinds": ["fuzzy-only"],
+			"expected": {
+				"mustMatch": [
+					{
+						"topicKey": "decision/magpie-only-channel",
+						"entity": "ai-rag-api",
+						"type": "decision",
+						"titleIncludes": ["聊天只走喜鹊一个渠道"]
+					}
+				]
+			},
+			"localHints": {
+				"observationIds": [6500]
+			}
+		},
+		{
+			"id": "production-must-not-use-tailscale",
+			"query": "生产不能指回 Tailscale 喜鹊",
+			"capturedAt": "2026-11-27T18:55:00.000Z",
+			"failureKinds": ["fuzzy-only"],
+			"expected": {
+				"mustMatch": [
+					{
+						"topicKey": "gotcha/production-not-tailscale",
+						"entity": "magpie-gateway",
+						"type": "gotcha",
+						"titleIncludes": ["生产不能指回 Tailscale 喜鹊"]
+					}
+				]
+			},
+			"localHints": {
+				"observationIds": [6501]
+			}
+		},
+		{
+			"id": "live-catalog-first-item-wins",
+			"query": "活目录的第一项会盖过默认超级组",
+			"capturedAt": "2026-11-27T18:55:00.000Z",
+			"failureKinds": ["fuzzy-only"],
+			"expected": {
+				"mustMatch": [
+					{
+						"topicKey": "gotcha/catalog-first-item-wins",
+						"entity": "ai-vue",
+						"type": "gotcha",
+						"titleIncludes": ["活目录的第一项会盖过默认超级组"]
+					}
+				]
+			},
+			"localHints": {
+				"observationIds": [6503]
+			}
+		},
+		{
+			"id": "deploy-does-not-ship-worker-secrets",
+			"query": "部署不会带上 Worker 钥匙",
+			"capturedAt": "2026-11-27T18:55:00.000Z",
+			"failureKinds": ["fuzzy-only"],
+			"expected": {
+				"mustMatch": [
+					{
+						"topicKey": "gotcha/deploy-skips-worker-secrets",
+						"entity": "ai-rag-api",
+						"type": "gotcha",
+						"titleIncludes": ["部署不会带上 Worker 钥匙"]
+					}
+				]
+			},
+			"localHints": {
+				"observationIds": [6504]
+			}
+		},
+		{
+			"id": "docs-consume-plugin-dist",
+			"query": "文档站用的是插件构建产物",
+			"capturedAt": "2026-11-27T18:55:00.000Z",
+			"failureKinds": ["fuzzy-only"],
+			"expected": {
+				"mustMatch": [
+					{
+						"topicKey": "gotcha/docs-consume-plugin-dist",
+						"entity": "ai-vitepress-plugins",
+						"type": "gotcha",
+						"titleIncludes": ["文档站用的是插件构建产物"]
+					}
+				]
+			},
+			"localHints": {
+				"observationIds": [6505]
+			}
+		},
+		{
+			"id": "catalog-grows-from-registry",
+			"query": "模型目录只从喜鹊注册表生长",
+			"capturedAt": "2026-11-27T18:55:00.000Z",
+			"failureKinds": ["fuzzy-only"],
+			"expected": {
+				"mustMatch": [
+					{
+						"topicKey": "decision/catalog-grows-from-registry",
+						"entity": "ai-rag-api",
+						"type": "decision",
+						"titleIncludes": ["模型目录只从喜鹊注册表生长"]
+					}
+				]
+			},
+			"localHints": {
+				"observationIds": [6507]
+			}
+		},
+		{
+			"id": "quoted-env-breaks-database-url",
+			"query": "带引号的环境变量会弄坏数据库地址",
+			"capturedAt": "2026-11-27T18:55:00.000Z",
+			"failureKinds": ["fuzzy-only"],
+			"expected": {
+				"mustMatch": [
+					{
+						"topicKey": "gotcha/quoted-env-breaks-database-url",
+						"entity": "ai-rag-api",
+						"type": "gotcha",
+						"titleIncludes": ["带引号的环境变量会弄坏数据库地址"]
+					}
+				]
+			},
+			"localHints": {
+				"observationIds": [6508]
+			}
+		}
+	]
+}
