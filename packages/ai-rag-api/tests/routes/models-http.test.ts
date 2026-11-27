@@ -1,8 +1,16 @@
 import { createApp } from "nitro/h3";
-import { describe, expect, test } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import modelsRoute from "../../server/routes/v1/models.get";
 
 describe("GET /v1/models 真实 Nitro/H3 HTTP harness", () => {
+	beforeEach(() => {
+		vi.stubEnv("NITRO_OPENAI_API_KEY", "");
+	});
+	afterEach(() => {
+		vi.unstubAllEnvs();
+		vi.unstubAllGlobals();
+	});
+
 	test("未装配 RAG 时仍返回 200 模型元数据（无 503 装配守卫）", async () => {
 		const app = createApp();
 		app.use("/v1/models", modelsRoute);
@@ -24,7 +32,7 @@ describe("GET /v1/models 真实 Nitro/H3 HTTP harness", () => {
 		const body = await response.json();
 
 		expect(body.data.models).toHaveLength(1);
-		expect(body.data.models).toEqual([{ id: "openai", label: "喜鹊", model: "group/super" }]);
+		expect(body.data.models).toEqual([{ id: "openai", label: "喜鹊-超级路由组", model: "group/super" }]);
 	});
 
 	test("整份响应序列化结果不出现 baseUrl / apiKey / token / secret 字样", async () => {

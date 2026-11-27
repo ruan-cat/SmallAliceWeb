@@ -6,9 +6,9 @@ describe("RAG LLM 公开注册表", () => {
 		expect(ragLlmConfig.activeProvider).toBe("openai");
 		expect(ragLlmConfig.providers.openai).toEqual({
 			protocol: "openai-chat",
-			baseUrl: "http://100.96.162.21:3430/v1",
+			baseUrl: "https://magpie.ruan-cat.com/v1",
 			model: "group/super",
-			label: "喜鹊",
+			label: "喜鹊-超级路由组",
 		});
 		expect(Object.keys(ragLlmConfig.providers)).toEqual(["openai"]);
 	});
@@ -36,9 +36,9 @@ describe("RAG LLM 公开注册表（按 id 查询）", () => {
 		expect(getRagLlmConfigById("openai")).toEqual({
 			id: "openai",
 			protocol: "openai-chat",
-			baseUrl: "http://100.96.162.21:3430/v1",
+			baseUrl: "https://magpie.ruan-cat.com/v1",
 			model: "group/super",
-			label: "喜鹊",
+			label: "喜鹊-超级路由组",
 		});
 		expect(getRagLlmConfigById("anthropic")).toBeUndefined();
 	});
