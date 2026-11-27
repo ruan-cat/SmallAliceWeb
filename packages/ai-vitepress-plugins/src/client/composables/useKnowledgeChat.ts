@@ -393,7 +393,12 @@ export function useKnowledgeChat(conversationId = "knowledge-chat", options: Kno
 				message: typeof latestMessage?.content === "string" ? latestMessage.content : "",
 				conversationId,
 				...(pageContext ? { pageContext } : {}),
-				...(selectedProvider.value ? { provider: selectedProvider.value } : {}),
+				...(selectedProvider.value === "openai" || selectedProvider.value === "anthropic"
+					? { provider: selectedProvider.value }
+					: {}),
+				...(selectedProvider.value && selectedProvider.value !== "openai" && selectedProvider.value !== "anthropic"
+					? { model: selectedProvider.value }
+					: {}),
 			};
 		},
 	});
