@@ -15,10 +15,13 @@ const isMounted = ref(false);
 onMounted(() => {
 	isMounted.value = true;
 });
+const exampleQuestions = ["这一页在讲什么", "把步骤列成清单", "这个配置有什么风险"];
+
+const models = [{ id: "openai", label: "喜鹊", model: "group/super" }];
 </script>
 
 <template>
 	<div class="ai-vue-doc-demo">
-		<AiChat v-if="isMounted" />
+		<AiChat v-if="isMounted" :example-questions="exampleQuestions" :models="models" selected-model-id="openai" />
 	</div>
 </template>
