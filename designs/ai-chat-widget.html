@@ -1,0 +1,1509 @@
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>文档助手 — 设计预览</title>
+		<style>
+			:root,
+			[data-theme="light"] {
+				--surface: #ffffff;
+				--muted: #f6f6f7;
+				--elevated: #ffffff;
+				--text: #213547;
+				--text-muted: #676e7b;
+				--border: rgb(60 60 67 / 12%);
+				--border-strong: rgb(60 60 67 / 29%);
+				--primary: #3b82f6;
+				--primary-hover: #2563eb;
+				--primary-soft: rgb(59 130 246 / 12%);
+				--danger: #b91c1c;
+				--success: #16a34a;
+				--shadow: rgb(0 0 0 / 18%);
+				--hover: rgb(60 60 67 / 6%);
+			}
+
+			[data-theme="dark"] {
+				--surface: #111318;
+				--muted: #171a21;
+				--elevated: #1d222b;
+				--text: #f4f7fb;
+				--text-muted: #9aa4b2;
+				--border: rgb(255 255 255 / 10%);
+				--border-strong: rgb(255 255 255 / 16%);
+				--primary: #3b82f6;
+				--primary-hover: #60a5fa;
+				--primary-soft: rgb(59 130 246 / 12%);
+				--danger: #ef4444;
+				--success: #22c55e;
+				--shadow: rgb(0 0 0 / 34%);
+				--hover: rgb(255 255 255 / 6%);
+			}
+
+			* {
+				box-sizing: border-box;
+				margin: 0;
+				padding: 0;
+			}
+
+			body {
+				font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+				font-size: 15px;
+				line-height: 1.6;
+				color: var(--text);
+				background: var(--muted);
+				height: 100dvh;
+				display: flex;
+				flex-direction: column;
+				overflow: hidden;
+			}
+
+			/* @media (prefers-reduced-motion: reduce) 下禁用位移动画 */
+			@media (prefers-reduced-motion: reduce) {
+				.panel,
+				.fab,
+				.model-menu,
+				.dock {
+					transition: none !important;
+				}
+			}
+
+			@media (prefers-reduced-motion: no-preference) {
+				.panel.is-opening {
+					animation: panel-in 0.2s ease-out;
+				}
+				.model-menu.is-opening {
+					animation: menu-in 0.15s ease-out;
+				}
+				@keyframes panel-in {
+					from {
+						opacity: 0;
+						transform: translateY(8px);
+					}
+					to {
+						opacity: 1;
+						transform: translateY(0);
+					}
+				}
+				@keyframes menu-in {
+					from {
+						opacity: 0;
+						transform: translateY(4px);
+					}
+					to {
+						opacity: 1;
+						transform: translateY(0);
+					}
+				}
+			}
+
+			.focus-ring:focus {
+				outline: none;
+			}
+
+			.focus-ring:focus-visible {
+				outline: 2px solid var(--primary);
+				outline-offset: 2px;
+			}
+
+			.preview-bar {
+				position: sticky;
+				top: 0;
+				z-index: 10;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 16px;
+				height: 48px;
+				padding: 0 20px;
+				background: var(--surface);
+				border-bottom: 1px solid var(--border);
+			}
+
+			.preview-bar__title {
+				font-size: 14px;
+				font-weight: 600;
+			}
+
+			.preview-bar__controls {
+				display: flex;
+				align-items: center;
+				gap: 16px;
+				font-size: 13px;
+			}
+
+			.toggle {
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+				cursor: pointer;
+				user-select: none;
+				color: var(--text-muted);
+			}
+
+			.toggle input {
+				width: 16px;
+				height: 16px;
+				accent-color: var(--primary);
+			}
+
+			.workspace {
+				flex: 1 1 auto;
+				min-height: 0;
+				display: flex;
+				align-items: stretch;
+			}
+
+			.doc-column {
+				position: relative;
+				flex: 1 1 auto;
+				min-width: 0;
+				display: flex;
+				flex-direction: column;
+				overflow: hidden;
+			}
+
+			.doc-main {
+				flex: 1 1 auto;
+				min-height: 0;
+				max-width: 720px;
+				width: 100%;
+				margin: 0 auto;
+				padding: 32px 24px 96px;
+				overflow: auto;
+			}
+
+			.doc-main h1 {
+				font-size: 28px;
+				line-height: 1.35;
+				margin-bottom: 16px;
+			}
+
+			.doc-main p {
+				margin-bottom: 14px;
+				color: var(--text);
+			}
+
+			.doc-main h2 {
+				font-size: 20px;
+				margin: 28px 0 12px;
+			}
+
+			.fab {
+				position: absolute;
+				right: 24px;
+				bottom: 24px;
+				z-index: 5;
+				width: 48px;
+				height: 48px;
+				border: none;
+				border-radius: 50%;
+				background: var(--primary);
+				color: #fff;
+				cursor: pointer;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				box-shadow: 0 8px 24px var(--shadow);
+			}
+
+			.fab:hover {
+				background: var(--primary-hover);
+			}
+
+			.dock {
+				position: relative;
+				flex: 0 0 auto;
+				width: 0;
+				min-width: 0;
+				height: 100%;
+				overflow: hidden;
+				background: var(--surface);
+				border-left: 0 solid var(--border);
+				transition: width 320ms cubic-bezier(0.32, 0.72, 0, 1);
+			}
+
+			.workspace.is-open .dock {
+				border-left-width: 1px;
+			}
+
+			.workspace.is-resizing .dock,
+			.workspace.is-narrow .dock {
+				transition: none;
+			}
+
+			.dock__handle {
+				position: absolute;
+				top: 0;
+				bottom: 0;
+				left: -4px;
+				z-index: 2;
+				width: 8px;
+				padding: 0;
+				border: 0;
+				background: transparent;
+				cursor: col-resize;
+				touch-action: none;
+			}
+
+			.dock__handle::after {
+				content: "";
+				position: absolute;
+				top: 0;
+				bottom: 0;
+				left: 3px;
+				width: 2px;
+				background: transparent;
+			}
+
+			.dock__handle:hover::after,
+			.dock__handle:focus-visible::after {
+				background: var(--primary);
+			}
+
+			.panel {
+				display: flex;
+				flex-direction: column;
+				width: 100%;
+				height: 100%;
+				min-width: 320px;
+				background: var(--surface);
+				overflow: hidden;
+			}
+
+			.panel__header {
+				flex-shrink: 0;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				height: 48px;
+				padding: 0 16px;
+				border-bottom: 1px solid var(--border);
+			}
+
+			.panel__title {
+				font-size: 15px;
+				font-weight: 600;
+				line-height: 20px;
+			}
+
+			.icon-btn {
+				width: 32px;
+				height: 32px;
+				border: none;
+				border-radius: 8px;
+				background: transparent;
+				color: var(--text-muted);
+				cursor: pointer;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+			}
+
+			.icon-btn:hover {
+				background: var(--hover);
+				color: var(--text);
+			}
+
+			.messages {
+				flex: 1;
+				overflow-y: auto;
+				padding: 16px;
+				display: flex;
+				flex-direction: column;
+				gap: 16px;
+				background: var(--muted);
+			}
+
+			.empty-state {
+				text-align: center;
+				padding: 24px 8px;
+			}
+
+			.empty-state__lead {
+				font-size: 15px;
+				color: var(--text-muted);
+				margin-bottom: 16px;
+			}
+
+			.example-list {
+				display: flex;
+				flex-direction: column;
+				gap: 8px;
+				align-items: stretch;
+			}
+
+			.example-btn {
+				padding: 10px 12px;
+				font-size: 13px;
+				text-align: left;
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				background: var(--elevated);
+				color: var(--text);
+				cursor: pointer;
+			}
+
+			.example-btn:hover {
+				background: var(--hover);
+			}
+
+			.msg-row {
+				display: flex;
+				width: 100%;
+			}
+
+			.msg-row--user {
+				justify-content: flex-end;
+			}
+
+			.msg-row--assistant {
+				justify-content: flex-start;
+			}
+
+			.bubble-user {
+				max-width: 80%;
+				padding: 10px 14px;
+				font-size: 15px;
+				line-height: 1.5;
+				background: var(--elevated);
+				border: 1px solid var(--border);
+				border-radius: 12px 12px 4px 12px;
+			}
+
+			.bubble-assistant {
+				max-width: 100%;
+				font-size: 15px;
+				line-height: 24px;
+				color: var(--text);
+			}
+
+			.sources {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 8px;
+				margin-top: 8px;
+			}
+
+			.sources a {
+				font-size: 12px;
+				line-height: 16px;
+				color: var(--primary);
+				text-decoration: none;
+			}
+
+			.sources a:hover {
+				text-decoration: underline;
+			}
+
+			.dock-tools {
+				display: flex;
+				flex-direction: column;
+				align-items: flex-start;
+				gap: 8px;
+				margin-bottom: 8px;
+			}
+
+			.stop-btn,
+			.notify-btn {
+				align-self: flex-start;
+				height: 28px;
+				padding: 0 10px;
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				background: var(--surface);
+				color: var(--text);
+				font: inherit;
+				font-size: 13px;
+				line-height: 20px;
+				cursor: pointer;
+			}
+
+			.stop-btn:hover,
+			.notify-btn:hover {
+				background: var(--hover);
+			}
+
+			.notify-status {
+				margin: 0;
+				padding-left: 8px;
+				font-size: 13px;
+				line-height: 20px;
+				color: var(--text-muted);
+			}
+
+			.chat-error[hidden],
+			.stop-btn[hidden],
+			.notify-btn[hidden],
+			.notify-status[hidden] {
+				display: none !important;
+			}
+
+			.chat-error {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 12px;
+				margin: 12px 12px 0;
+				padding: 8px 10px;
+				border: 1px solid color-mix(in srgb, var(--danger) 38%, transparent);
+				border-radius: 8px;
+				background: color-mix(in srgb, var(--danger) 14%, transparent);
+				color: var(--text);
+				font-size: 13px;
+				line-height: 20px;
+			}
+
+			.composer {
+				flex-shrink: 0;
+				padding: 16px;
+				border-top: 1px solid var(--border);
+				position: relative;
+			}
+
+			.composer__box {
+				background: var(--elevated);
+				border: 1px solid var(--border);
+				border-radius: 12px;
+				padding: 8px;
+			}
+
+			.composer textarea {
+				width: 100%;
+				min-height: 24px;
+				max-height: 96px;
+				resize: none;
+				border: none;
+				background: transparent;
+				font-family: inherit;
+				font-size: 15px;
+				line-height: 24px;
+				color: var(--text);
+			}
+
+			.composer textarea:focus {
+				outline: none;
+			}
+
+			.composer textarea::placeholder {
+				color: var(--text-muted);
+			}
+
+			.composer__bar {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				margin-top: 6px;
+				position: relative;
+			}
+
+			.model-trigger {
+				display: inline-flex;
+				align-items: center;
+				gap: 4px;
+				height: 28px;
+				padding: 0 4px 0 8px;
+				font-size: 13px;
+				line-height: 20px;
+				border: none;
+				border-radius: 8px;
+				background: transparent;
+				color: var(--text-muted);
+				cursor: pointer;
+				max-width: 200px;
+			}
+
+			.model-trigger:hover {
+				background: var(--hover);
+			}
+
+			.model-trigger[aria-expanded="true"] {
+				background: var(--hover);
+			}
+
+			.model-trigger__label {
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+
+			.send-btn {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				gap: 6px;
+				height: 32px;
+				padding: 0 12px;
+				font-size: 13px;
+				font-weight: 500;
+				border: none;
+				border-radius: 8px;
+				background: var(--primary);
+				color: #fff;
+				cursor: pointer;
+			}
+
+			.send-btn:hover:not(:disabled) {
+				background: var(--primary-hover);
+			}
+
+			.send-btn:disabled {
+				background: rgb(59 130 246 / 40%);
+				cursor: not-allowed;
+			}
+
+			.model-menu {
+				display: none;
+				position: absolute;
+				left: 0;
+				bottom: calc(100% + 4px);
+				min-width: 240px;
+				max-width: 320px;
+				max-height: 360px;
+				padding: 4px;
+				background: var(--elevated);
+				border: 1px solid var(--border);
+				border-radius: 12px;
+				box-shadow: 0 8px 24px var(--shadow);
+				flex-direction: column;
+				z-index: 20;
+			}
+
+			.model-menu.is-open {
+				display: flex;
+			}
+
+			.model-menu__search {
+				padding: 4px 4px 0;
+			}
+
+			.model-menu__search input {
+				width: 100%;
+				height: 32px;
+				padding: 0 8px;
+				font-size: 13px;
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				background: var(--surface);
+				color: var(--text);
+			}
+
+			.model-menu__search input:focus {
+				outline: 2px solid var(--primary);
+				outline-offset: 0;
+			}
+
+			.model-menu__scroll {
+				overflow-y: auto;
+				flex: 1;
+				min-height: 0;
+			}
+
+			.menu-group-label {
+				padding: 8px 8px 4px;
+				font-size: 12px;
+				color: var(--text-muted);
+			}
+
+			.menu-item {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				min-height: 34px;
+				padding: 5px 8px;
+				border-radius: 8px;
+				font-size: 13px;
+				line-height: 20px;
+				border: none;
+				width: 100%;
+				text-align: left;
+				background: transparent;
+				color: var(--text);
+				cursor: pointer;
+			}
+
+			.menu-item:hover:not(:disabled) {
+				background: var(--hover);
+			}
+
+			.menu-item[aria-checked="true"] {
+				background: transparent;
+			}
+
+			.menu-item.is-keyboard-target {
+				background: var(--hover);
+			}
+
+			.menu-item:focus-visible {
+				outline: 2px solid var(--primary);
+				outline-offset: -2px;
+			}
+
+			.menu-item:disabled {
+				opacity: 0.65;
+				cursor: not-allowed;
+			}
+
+			.menu-item__trail {
+				width: 14px;
+				height: 14px;
+				flex-shrink: 0;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+			}
+
+			.pending-dot {
+				width: 6px;
+				height: 6px;
+				border-radius: 50%;
+				background: var(--text-muted);
+			}
+
+			.menu-error {
+				padding: 12px 8px;
+				display: flex;
+				flex-direction: column;
+				gap: 10px;
+			}
+
+			.menu-error__text {
+				font-size: 13px;
+				color: var(--danger);
+				line-height: 20px;
+			}
+
+			.retry-btn {
+				align-self: flex-start;
+				display: inline-flex;
+				align-items: center;
+				gap: 6px;
+				height: 28px;
+				padding: 0 10px;
+				font-size: 13px;
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				background: var(--surface);
+				color: var(--text);
+				cursor: pointer;
+			}
+
+			.retry-btn:hover {
+				background: var(--hover);
+			}
+
+			.hidden {
+				display: none !important;
+			}
+		</style>
+	</head>
+	<body data-theme="light">
+		<header class="preview-bar">
+			<div class="preview-bar__controls" style="margin-right: auto; gap: 12px">
+				<span class="preview-bar__title">设计预览</span>
+				<label class="toggle focus-ring" tabindex="0">
+					<input type="checkbox" id="empty-dialog" aria-label="空对话" />
+					空对话
+				</label>
+			</div>
+			<div class="preview-bar__controls">
+				<label class="toggle focus-ring" tabindex="0">
+					<input type="checkbox" id="theme-dark" aria-label="深色模式" />
+					深色
+				</label>
+				<label class="toggle focus-ring" tabindex="0">
+					<input type="checkbox" id="catalog-fail" aria-label="模拟目录失败" />
+					模拟目录失败
+				</label>
+			</div>
+		</header>
+
+		<div class="workspace" id="workspace">
+			<div class="doc-column">
+				<main class="doc-main">
+					<h1>钻头选型与 BHA 组配要点</h1>
+					<p>
+						本页汇总陆地钻井中 PDC 钻头与牙轮钻头的适用地层、喷嘴配置及与钻铤、稳定器的组配原则。
+						读文档时应先确认区块目标层位岩性，再对照厂家推荐布齿密度与切削结构，避免在砾岩段误用过高钻压导致崩齿。
+					</p>
+					<h2>水力参数与冲蚀</h2>
+					<p>
+						排量与喷嘴直径共同决定钻头压降。排量偏低时，井底清洁不足易致托压；喷嘴过小则总压耗上升，影响 MWD 信号质量。
+						现场调整宜小步迭代，每次变更记录泵压、立管压力与返出岩屑形态，便于与邻井对比。
+					</p>
+					<h2>组配顺序</h2>
+					<p>
+						钻头之下先接近钻头稳定器，再按井眼尺寸选择钻铤长度。软地层可减少稳定器数量，硬地层则需要更密的支点，避免井斜突变。
+						右侧助手打开后，这一列仍然可以滚动，宽度会让给对话面板。
+					</p>
+				</main>
+				<button
+					type="button"
+					class="fab focus-ring"
+					id="fab-open"
+					aria-label="打开文档助手"
+					aria-expanded="false"
+					aria-controls="chat-panel"
+				>
+					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+						<path d="M7 9h10M7 13h6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+						<path
+							d="M5 5.5A2.5 2.5 0 0 1 7.5 3h9A2.5 2.5 0 0 1 19 5.5v8A2.5 2.5 0 0 1 16.5 16H11l-3.5 3v-3H7.5A2.5 2.5 0 0 1 5 13.5v-8Z"
+							stroke="currentColor"
+							stroke-width="1.75"
+							stroke-linejoin="round"
+						/>
+					</svg>
+				</button>
+			</div>
+
+			<aside class="dock" id="chat-dock">
+				<button
+					type="button"
+					class="dock__handle focus-ring"
+					id="dock-handle"
+					role="separator"
+					aria-orientation="vertical"
+					aria-label="调整对话面板宽度"
+					aria-valuemin="320"
+					aria-valuemax="720"
+					aria-valuenow="440"
+					tabindex="-1"
+				></button>
+				<div class="panel" id="chat-panel" role="region" aria-label="文档助手" aria-hidden="true">
+					<header class="panel__header">
+						<span class="panel__title">文档助手</span>
+						<button type="button" class="icon-btn focus-ring" id="panel-close" aria-label="关闭">
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+								<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+							</svg>
+						</button>
+					</header>
+
+					<div class="chat-error" id="chat-error" role="alert" hidden>
+						<span id="chat-error-text">连接中断，请重试。</span>
+						<button type="button" class="notify-btn focus-ring" id="chat-error-dismiss">关闭</button>
+					</div>
+					<div class="messages" id="messages" tabindex="-1"></div>
+
+					<div class="composer">
+						<div class="dock-tools">
+							<button type="button" class="stop-btn focus-ring" id="stop-btn" hidden>停止生成</button>
+							<div id="notify-row">
+								<button type="button" class="notify-btn focus-ring" id="notify-btn">开启回复通知</button>
+								<p class="notify-status" id="notify-status" hidden></p>
+							</div>
+						</div>
+						<div class="composer__box">
+							<textarea
+								id="message-input"
+								rows="1"
+								placeholder="请输入消息"
+								aria-label="消息输入"
+								maxlength="4000"
+							></textarea>
+							<div class="composer__bar">
+								<button
+									type="button"
+									class="model-trigger focus-ring"
+									id="model-trigger"
+									aria-haspopup="menu"
+									aria-expanded="false"
+									aria-controls="model-menu"
+								>
+									<span class="model-trigger__label" id="model-trigger-label">drill-doc</span>
+									<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+										<path
+											d="M6 9l6 6 6-6"
+											stroke="currentColor"
+											stroke-width="2"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+										/>
+									</svg>
+								</button>
+								<button type="button" class="send-btn focus-ring" id="send-btn" disabled aria-label="发送">
+									<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+										<path
+											d="M5 12h14M13 6l6 6-6 6"
+											stroke="currentColor"
+											stroke-width="2"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+										/>
+									</svg>
+									发送
+								</button>
+
+								<div class="model-menu" id="model-menu" role="menu" aria-label="选择模型" hidden>
+									<div class="model-menu__search" id="menu-search-wrap">
+										<input
+											type="search"
+											id="menu-search"
+											placeholder="搜索模型"
+											aria-label="搜索模型"
+											autocomplete="off"
+										/>
+									</div>
+									<div class="model-menu__scroll" id="menu-body"></div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</aside>
+		</div>
+
+		<script>
+			(function () {
+				/** @typedef {{ id: string, label: string, group: string, pending?: boolean }} Model */
+
+				/** @type {Model[]} */
+				const MODELS = [
+					{ id: "drill-doc", label: "drill-doc", group: "文档问答" },
+					{ id: "drill-doc-fast", label: "drill-doc-fast", group: "文档问答" },
+					{ id: "general", label: "general", group: "通用" },
+					{ id: "general-long", label: "general-long", group: "通用", pending: true },
+					{ id: "code", label: "code", group: "代码" },
+				];
+
+				const DISPLAY_NAMES = {
+					"drill-doc": "drill-doc（适合这一页）",
+					"drill-doc-fast": "drill-doc-fast",
+					general: "general",
+					"general-long": "general-long",
+					code: "code",
+				};
+
+				let selectedId = "drill-doc";
+				let menuOpen = false;
+				let panelOpen = false;
+				let catalogFail = false;
+				let emptyDialogMode = false;
+				let highlightedIndex = -1;
+				let filteredIds = [];
+
+				const body = document.body;
+				const themeDark = document.getElementById("theme-dark");
+				const emptyDialogSwitch = document.getElementById("empty-dialog");
+				const catalogFailSwitch = document.getElementById("catalog-fail");
+				const workspace = document.getElementById("workspace");
+				const dock = document.getElementById("chat-dock");
+				const dockHandle = document.getElementById("dock-handle");
+				const fab = document.getElementById("fab-open");
+				const panel = document.getElementById("chat-panel");
+				const panelClose = document.getElementById("panel-close");
+				const messagesEl = document.getElementById("messages");
+				const input = document.getElementById("message-input");
+				const sendBtn = document.getElementById("send-btn");
+				const modelTrigger = document.getElementById("model-trigger");
+				const modelTriggerLabel = document.getElementById("model-trigger-label");
+				const modelMenu = document.getElementById("model-menu");
+				const menuSearchWrap = document.getElementById("menu-search-wrap");
+				const menuSearch = document.getElementById("menu-search");
+				const menuBody = document.getElementById("menu-body");
+
+				const INITIAL_ASSISTANT =
+					"当前页强调 PDC 与牙轮钻头的地层匹配。选型时请把目标层位岩性和厂家布齿建议对齐，再决定钻压与转速窗口。";
+				const INITIAL_USER = "这页主要讲钻头选型要注意什么？";
+
+				const EXAMPLES = ["这一页在讲什么", "把步骤列成清单", "这个配置有什么风险"];
+
+				function getDisplayName(id) {
+					return DISPLAY_NAMES[id] || id;
+				}
+
+				function renderMessages() {
+					if (!panelOpen) return;
+
+					if (emptyDialogMode) {
+						if (!messagesEl.querySelector(".empty-state")) {
+							showEmptyState();
+						}
+						return;
+					}
+
+					if (messagesEl.children.length === 0) {
+						seedConversation();
+						return;
+					}
+
+					const rows = messagesEl.querySelectorAll(".msg-row");
+					if (rows.length === 0 && !messagesEl.dataset.seeded) {
+						showEmptyState();
+					}
+				}
+
+				function seedConversation() {
+					messagesEl.dataset.seeded = "1";
+					messagesEl.innerHTML = `
+          <div class="msg-row msg-row--user">
+            <div class="bubble-user">${escapeHtml(INITIAL_USER)}</div>
+          </div>
+          <div class="msg-row msg-row--assistant">
+            <div class="bubble-assistant">
+              ${escapeHtml(INITIAL_ASSISTANT)}
+              <nav class="sources" aria-label="参考资料">
+                <a href="#hydraulic">水力参数与冲蚀</a>
+              </nav>
+            </div>
+          </div>
+        `;
+				}
+
+				function showEmptyState() {
+					delete messagesEl.dataset.seeded;
+					messagesEl.innerHTML = `
+          <div class="empty-state">
+            <p class="empty-state__lead">问这一页</p>
+            <div class="example-list" role="list">
+              ${EXAMPLES.map(
+								(text) =>
+									`<button type="button" class="example-btn focus-ring" data-example="${escapeAttr(text)}">${escapeHtml(text)}</button>`,
+							).join("")}
+            </div>
+          </div>
+        `;
+					messagesEl.querySelectorAll("[data-example]").forEach((btn) => {
+						btn.addEventListener("click", () => {
+							input.value = btn.getAttribute("data-example");
+							autoResizeTextarea();
+							updateSendState();
+							input.focus();
+						});
+					});
+				}
+
+				function escapeHtml(s) {
+					return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+				}
+
+				function escapeAttr(s) {
+					return escapeHtml(s);
+				}
+
+				function autoResizeTextarea() {
+					input.style.height = "auto";
+					const lineHeight = 24;
+					const maxLines = 4;
+					const lines = Math.min(maxLines, Math.max(1, Math.ceil(input.scrollHeight / lineHeight)));
+					input.style.height = lines * lineHeight + "px";
+				}
+
+				function updateSendState() {
+					sendBtn.disabled = responding || !input.value.trim();
+				}
+
+				function updateTriggerLabel() {
+					modelTriggerLabel.textContent = selectedId;
+				}
+
+				function getFilteredModels() {
+					const q = menuSearch.value.trim().toLowerCase();
+					return MODELS.filter((m) => {
+						const name = getDisplayName(m.id).toLowerCase();
+						return !q || name.includes(q) || m.id.toLowerCase().includes(q);
+					});
+				}
+
+				function renderMenu() {
+					menuBody.innerHTML = "";
+
+					if (catalogFail) {
+						menuSearchWrap.classList.add("hidden");
+						menuBody.innerHTML = `
+            <div class="menu-error">
+              <p class="menu-error__text">模型目录没有返回</p>
+              <button type="button" class="retry-btn focus-ring" id="menu-retry">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 4v6h6M20 20v-6h-6M5 19a9 9 0 0 0 14-2M19 5a9 9 0 0 0-14 2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                重试
+              </button>
+            </div>
+          `;
+						document.getElementById("menu-retry").addEventListener("click", () => {
+							catalogFail = false;
+							catalogFailSwitch.checked = false;
+							renderMenu();
+						});
+						filteredIds = [];
+						return;
+					}
+
+					menuSearchWrap.classList.remove("hidden");
+					const list = getFilteredModels();
+					filteredIds = list.map((m) => m.id);
+
+					const groups = [];
+					list.forEach((m) => {
+						if (!groups.includes(m.group)) groups.push(m.group);
+					});
+
+					groups.forEach((group) => {
+						const label = document.createElement("div");
+						label.className = "menu-group-label";
+						label.textContent = group;
+						menuBody.appendChild(label);
+
+						list
+							.filter((m) => m.group === group)
+							.forEach((m) => {
+								const btn = document.createElement("button");
+								btn.type = "button";
+								btn.className = "menu-item focus-ring";
+								btn.setAttribute("role", "menuitemradio");
+								btn.setAttribute("aria-checked", m.id === selectedId ? "true" : "false");
+								btn.dataset.modelId = m.id;
+								if (m.pending) {
+									btn.disabled = true;
+									btn.setAttribute("aria-disabled", "true");
+									btn.setAttribute("aria-label", `${getDisplayName(m.id)}，目录刷新中`);
+								}
+
+								const text = document.createElement("span");
+								text.textContent = getDisplayName(m.id);
+								btn.appendChild(text);
+
+								const trail = document.createElement("span");
+								trail.className = "menu-item__trail";
+								if (m.pending) {
+									trail.innerHTML = '<span class="pending-dot" aria-hidden="true"></span>';
+								} else if (m.id === selectedId) {
+									trail.innerHTML =
+										'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+								}
+								btn.appendChild(trail);
+
+								btn.addEventListener("click", () => selectModel(m.id));
+								menuBody.appendChild(btn);
+							});
+					});
+
+					syncHighlight();
+				}
+
+				function syncHighlight() {
+					menuBody.querySelectorAll(".menu-item").forEach((el, i) => {
+						el.classList.toggle("is-keyboard-target", i === highlightedIndex);
+					});
+				}
+
+				function openMenu() {
+					menuOpen = true;
+					modelMenu.classList.add("is-open");
+					modelMenu.removeAttribute("hidden");
+					modelTrigger.setAttribute("aria-expanded", "true");
+					if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+						modelMenu.classList.add("is-opening");
+						modelMenu.addEventListener("animationend", () => modelMenu.classList.remove("is-opening"), { once: true });
+					}
+					highlightedIndex = filteredIds.indexOf(selectedId);
+					if (highlightedIndex < 0) highlightedIndex = 0;
+					renderMenu();
+					if (!catalogFail) menuSearch.focus();
+				}
+
+				function closeMenu(focusInput) {
+					if (!menuOpen) return;
+					menuOpen = false;
+					modelMenu.classList.remove("is-open");
+					modelMenu.setAttribute("hidden", "");
+					modelTrigger.setAttribute("aria-expanded", "false");
+					menuSearch.value = "";
+					highlightedIndex = -1;
+					if (focusInput) input.focus();
+				}
+
+				function selectModel(id) {
+					const m = MODELS.find((x) => x.id === id);
+					if (!m || m.pending) return;
+					selectedId = id;
+					updateTriggerLabel();
+					closeMenu(true);
+				}
+
+				const DOCK_DEFAULT = 440;
+				const DOCK_MIN = 320;
+				let dockWidth = DOCK_DEFAULT;
+				let dragPointer = null;
+
+				/**
+				 * 越界后的阻力。拖过最小或最大宽度时，位移按橡皮筋衰减。
+				 * @param {number} overshoot
+				 * @param {number} dimension
+				 */
+				function rubberband(overshoot, dimension) {
+					const constant = 0.55;
+					return (overshoot * dimension * constant) / (dimension + constant * Math.abs(overshoot));
+				}
+
+				/** @returns {number} */
+				function maxDockWidth() {
+					const limit = Math.min(720, Math.floor(workspace.clientWidth * 0.62));
+					return Math.max(DOCK_MIN, limit);
+				}
+
+				/** @returns {boolean} */
+				function isNarrow() {
+					return workspace.clientWidth < 720;
+				}
+
+				/** @param {number} width */
+				function clampDock(width) {
+					return Math.min(maxDockWidth(), Math.max(DOCK_MIN, width));
+				}
+
+				function applyDockWidth() {
+					workspace.classList.toggle("is-narrow", isNarrow());
+					if (!panelOpen) {
+						dock.style.width = "0px";
+						dockHandle.tabIndex = -1;
+						return;
+					}
+					if (isNarrow()) {
+						dock.style.width = "100%";
+						dockHandle.tabIndex = -1;
+						return;
+					}
+					dockWidth = clampDock(dockWidth);
+					dock.style.width = dockWidth + "px";
+					dockHandle.tabIndex = 0;
+					dockHandle.setAttribute("aria-valuenow", String(Math.round(dockWidth)));
+					dockHandle.setAttribute("aria-valuemax", String(maxDockWidth()));
+				}
+
+				function openPanel() {
+					panelOpen = true;
+					workspace.classList.add("is-open");
+					panel.setAttribute("aria-hidden", "false");
+					fab.setAttribute("aria-expanded", "true");
+					applyDockWidth();
+					if (emptyDialogMode) {
+						showEmptyState();
+					} else if (!messagesEl.dataset.seeded) {
+						seedConversation();
+					}
+					input.focus();
+				}
+
+				function closePanel() {
+					panelOpen = false;
+					closeMenu(false);
+					workspace.classList.remove("is-open");
+					panel.setAttribute("aria-hidden", "true");
+					fab.setAttribute("aria-expanded", "false");
+					applyDockWidth();
+					fab.focus();
+				}
+
+				dockHandle.addEventListener("pointerdown", (event) => {
+					if (!panelOpen || isNarrow() || event.button !== 0) return;
+					if (dragPointer !== null) return;
+					dragPointer = event.pointerId;
+					dockHandle.setPointerCapture(event.pointerId);
+					workspace.classList.add("is-resizing");
+					const startX = event.clientX;
+					const startW = dockWidth;
+
+					/** @param {PointerEvent} ev */
+					function move(ev) {
+						if (ev.pointerId !== dragPointer) return;
+						const max = maxDockWidth();
+						let next = startW + (startX - ev.clientX);
+						if (next < DOCK_MIN) next = DOCK_MIN - rubberband(DOCK_MIN - next, 160);
+						else if (next > max) next = max + rubberband(next - max, 160);
+						dock.style.width = next + "px";
+					}
+
+					/** @param {PointerEvent} ev */
+					function up(ev) {
+						if (ev.pointerId !== dragPointer) return;
+						dragPointer = null;
+						workspace.classList.remove("is-resizing");
+						dockWidth = clampDock(dock.getBoundingClientRect().width);
+						applyDockWidth();
+						dockHandle.removeEventListener("pointermove", move);
+						dockHandle.removeEventListener("pointerup", up);
+						dockHandle.removeEventListener("pointercancel", up);
+					}
+
+					dockHandle.addEventListener("pointermove", move);
+					dockHandle.addEventListener("pointerup", up);
+					dockHandle.addEventListener("pointercancel", up);
+				});
+
+				dockHandle.addEventListener("keydown", (event) => {
+					if (!panelOpen || isNarrow()) return;
+					const step = event.shiftKey ? 48 : 16;
+					if (event.key === "ArrowLeft") dockWidth += step;
+					else if (event.key === "ArrowRight") dockWidth -= step;
+					else if (event.key === "Home") dockWidth = DOCK_MIN;
+					else if (event.key === "End") dockWidth = maxDockWidth();
+					else return;
+					event.preventDefault();
+					dockWidth = clampDock(dockWidth);
+					applyDockWidth();
+				});
+
+				dockHandle.addEventListener("dblclick", () => {
+					if (!panelOpen || isNarrow()) return;
+					dockWidth = DOCK_DEFAULT;
+					applyDockWidth();
+				});
+
+				window.addEventListener("resize", () => {
+					if (panelOpen) applyDockWidth();
+				});
+
+				const stopBtn = document.getElementById("stop-btn");
+				const notifyBtn = document.getElementById("notify-btn");
+				const notifyStatus = document.getElementById("notify-status");
+				const chatError = document.getElementById("chat-error");
+				const chatErrorDismiss = document.getElementById("chat-error-dismiss");
+				let respondTimer = 0;
+				let responding = false;
+
+				/**
+				 * 读取浏览器通知权限。不支持或读取失败时按宿主一样降级为不展示入口。
+				 * @returns {"default" | "granted" | "denied" | "unsupported"}
+				 */
+				function readNotifyPermission() {
+					try {
+						if (typeof Notification === "undefined") return "unsupported";
+						return Notification.permission;
+					} catch {
+						return "unsupported";
+					}
+				}
+
+				function renderNotify() {
+					const permission = readNotifyPermission();
+					if (permission === "default") {
+						notifyBtn.hidden = false;
+						notifyStatus.hidden = true;
+						return;
+					}
+					notifyBtn.hidden = true;
+					if (permission === "granted") {
+						notifyStatus.hidden = false;
+						notifyStatus.textContent = "已开启回复通知";
+						return;
+					}
+					if (permission === "denied") {
+						notifyStatus.hidden = false;
+						notifyStatus.textContent = "已拒绝通知权限，请在浏览器站点设置中手动开启。";
+						return;
+					}
+					notifyStatus.hidden = true;
+				}
+
+				/** @param {boolean} on */
+				function setResponding(on) {
+					responding = on;
+					stopBtn.hidden = !on;
+					updateSendState();
+				}
+
+				function appendMessage(role, text) {
+					if (messagesEl.querySelector(".empty-state")) {
+						messagesEl.innerHTML = "";
+					}
+					const row = document.createElement("div");
+					row.className = "msg-row msg-row--" + role;
+					const inner = document.createElement("div");
+					inner.className = role === "user" ? "bubble-user" : "bubble-assistant";
+					inner.textContent = text;
+					if (role === "assistant") {
+						const sources = document.createElement("nav");
+						sources.className = "sources";
+						sources.setAttribute("aria-label", "参考资料");
+						const link = document.createElement("a");
+						link.href = "#hydraulic";
+						link.textContent = "水力参数与冲蚀";
+						sources.appendChild(link);
+						inner.appendChild(sources);
+					}
+					row.appendChild(inner);
+					messagesEl.appendChild(row);
+					messagesEl.scrollTop = messagesEl.scrollHeight;
+				}
+
+				/** 回复完成时改标签标题；页面不可见且已授权时才发系统通知。 */
+				function markReplyCompleted() {
+					const previousTitle = document.title;
+					document.title = "AI 回复已完成｜小爱丽丝官网";
+					window.setTimeout(() => {
+						if (document.title === "AI 回复已完成｜小爱丽丝官网") document.title = previousTitle;
+					}, 2500);
+					if (readNotifyPermission() !== "granted") return;
+					const hidden = document.visibilityState === "hidden" || !document.hasFocus();
+					if (!hidden) return;
+					try {
+						const notice = new Notification("小爱丽丝官网", {
+							body: "AI 已完成回复，点击返回继续查看。",
+						});
+						notice.onclick = () => {
+							notice.close();
+							window.focus();
+						};
+					} catch {
+						/* 通知构造失败时保持页面内回复 */
+					}
+				}
+
+				/** @param {string} text */
+				function finishReply(text) {
+					respondTimer = 0;
+					setResponding(false);
+					appendMessage("assistant", `已使用模型「${selectedId}」处理你的问题：${text}`);
+					markReplyCompleted();
+				}
+
+				function stopReply() {
+					if (!responding) return;
+					window.clearTimeout(respondTimer);
+					respondTimer = 0;
+					setResponding(false);
+				}
+
+				function sendMessage() {
+					const text = input.value.trim();
+					if (!text || responding) return;
+					messagesEl.dataset.hadUserSend = "1";
+					appendMessage("user", text);
+					input.value = "";
+					autoResizeTextarea();
+					setResponding(true);
+					respondTimer = window.setTimeout(() => finishReply(text), 900);
+				}
+
+				notifyBtn.addEventListener("click", async () => {
+					if (readNotifyPermission() !== "default") return;
+					try {
+						await Notification.requestPermission();
+					} catch {
+						/* 权限弹窗失败后重新读状态 */
+					}
+					renderNotify();
+				});
+
+				stopBtn.addEventListener("click", stopReply);
+				chatErrorDismiss.addEventListener("click", () => {
+					chatError.hidden = true;
+				});
+				renderNotify();
+
+				themeDark.addEventListener("change", () => {
+					body.setAttribute("data-theme", themeDark.checked ? "dark" : "light");
+				});
+
+				catalogFailSwitch.addEventListener("change", () => {
+					catalogFail = catalogFailSwitch.checked;
+					if (menuOpen) renderMenu();
+				});
+
+				emptyDialogSwitch.addEventListener("change", () => {
+					emptyDialogMode = emptyDialogSwitch.checked;
+					if (!panelOpen) return;
+					if (emptyDialogMode) {
+						showEmptyState();
+					} else {
+						delete messagesEl.dataset.hadUserSend;
+						seedConversation();
+					}
+				});
+
+				fab.addEventListener("click", () => {
+					if (panelOpen) closePanel();
+					else openPanel();
+				});
+
+				panelClose.addEventListener("click", closePanel);
+
+				modelTrigger.addEventListener("click", (e) => {
+					e.stopPropagation();
+					if (menuOpen) closeMenu(false);
+					else openMenu();
+				});
+
+				menuSearch.addEventListener("input", () => {
+					highlightedIndex = 0;
+					renderMenu();
+				});
+
+				menuSearch.addEventListener("keydown", (e) => {
+					if (e.key === "Escape") {
+						e.stopPropagation();
+						closeMenu(true);
+					}
+				});
+
+				document.addEventListener("click", (e) => {
+					if (!menuOpen) return;
+					if (modelMenu.contains(e.target) || modelTrigger.contains(e.target)) return;
+					closeMenu(false);
+				});
+
+				input.addEventListener("input", () => {
+					autoResizeTextarea();
+					updateSendState();
+				});
+
+				sendBtn.addEventListener("click", sendMessage);
+
+				input.addEventListener("keydown", (e) => {
+					if (e.key === "Enter" && !e.shiftKey) {
+						e.preventDefault();
+						if (!sendBtn.disabled) sendMessage();
+					}
+				});
+
+				function getMenuItems() {
+					return Array.from(menuBody.querySelectorAll(".menu-item:not(:disabled)"));
+				}
+
+				document.addEventListener("keydown", (e) => {
+					if (e.key === "Escape") {
+						if (menuOpen) {
+							e.preventDefault();
+							closeMenu(panelOpen);
+							return;
+						}
+						if (panelOpen) {
+							e.preventDefault();
+							closePanel();
+							return;
+						}
+					}
+
+					if (!menuOpen || catalogFail) return;
+
+					const items = getMenuItems();
+					if (!items.length) return;
+
+					if (e.key === "ArrowDown") {
+						e.preventDefault();
+						highlightedIndex = Math.min(highlightedIndex + 1, items.length - 1);
+						items[highlightedIndex].focus();
+						syncHighlight();
+					} else if (e.key === "ArrowUp") {
+						e.preventDefault();
+						highlightedIndex = Math.max(highlightedIndex - 1, 0);
+						items[highlightedIndex].focus();
+						syncHighlight();
+					} else if (e.key === "Enter" && document.activeElement.classList.contains("menu-item")) {
+						e.preventDefault();
+						const id = document.activeElement.dataset.modelId;
+						if (id) selectModel(id);
+					}
+				});
+
+				autoResizeTextarea();
+				updateSendState();
+				updateTriggerLabel();
+				renderMenu();
+			})();
+		</script>
+	</body>
+</html>

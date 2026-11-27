@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>模型选择 — 静态帧预览</title>
+		<style>
+			:root {
+				--surface: #ffffff;
+				--muted: #f6f6f7;
+				--elevated: #ffffff;
+				--text: #213547;
+				--text-muted: #676e7b;
+				--border: rgb(60 60 67 / 12%);
+				--border-strong: rgb(60 60 67 / 29%);
+				--primary: #3b82f6;
+				--primary-hover: #2563eb;
+				--primary-soft: rgb(59 130 246 / 12%);
+				--danger: #b91c1c;
+				--success: #16a34a;
+				--shadow: rgb(0 0 0 / 18%);
+				--hover: rgb(60 60 67 / 6%);
+			}
+
+			* {
+				box-sizing: border-box;
+				margin: 0;
+				padding: 0;
+			}
+
+			body {
+				font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+				font-size: 15px;
+				color: var(--text);
+				background: var(--muted);
+				min-height: 100dvh;
+				padding: 24px;
+			}
+
+			.page-title {
+				font-size: 18px;
+				font-weight: 600;
+				margin-bottom: 20px;
+			}
+
+			.frames {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 24px;
+				align-items: start;
+			}
+
+			@media (max-width: 1100px) {
+				.frames {
+					grid-template-columns: repeat(2, 1fr);
+				}
+			}
+
+			@media (max-width: 560px) {
+				.frames {
+					grid-template-columns: 1fr;
+				}
+			}
+
+			.frame {
+				background: var(--surface);
+				border: 1px solid var(--border);
+				border-radius: 12px;
+				padding: 16px;
+				min-height: 280px;
+			}
+
+			.frame__label {
+				font-size: 12px;
+				color: var(--text-muted);
+				margin-bottom: 24px;
+			}
+
+			.frame__stage {
+				position: relative;
+				padding-top: 8px;
+			}
+
+			.model-trigger {
+				display: inline-flex;
+				align-items: center;
+				gap: 4px;
+				height: 28px;
+				padding: 0 4px 0 8px;
+				font-size: 13px;
+				line-height: 20px;
+				border: none;
+				border-radius: 8px;
+				background: transparent;
+				color: var(--text);
+			}
+
+			.model-trigger[aria-expanded="true"] {
+				background: var(--hover);
+			}
+
+			.model-menu {
+				margin-top: 4px;
+				min-width: 240px;
+				max-width: 280px;
+				max-height: 360px;
+				padding: 4px;
+				background: var(--elevated);
+				border: 1px solid var(--border);
+				border-radius: 12px;
+				box-shadow: 0 8px 24px var(--shadow);
+			}
+
+			.model-menu--popover {
+				position: static;
+				margin-top: 8px;
+			}
+
+			.model-menu__search {
+				padding: 4px 4px 0;
+			}
+
+			.model-menu__search input {
+				width: 100%;
+				height: 32px;
+				padding: 0 8px;
+				font-size: 13px;
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				background: var(--surface);
+				color: var(--text);
+			}
+
+			.menu-group-label {
+				padding: 8px 8px 4px;
+				font-size: 12px;
+				color: var(--text-muted);
+			}
+
+			.menu-item {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				min-height: 34px;
+				padding: 5px 8px;
+				border-radius: 8px;
+				font-size: 13px;
+				line-height: 20px;
+				width: 100%;
+				text-align: left;
+				background: transparent;
+				color: var(--text);
+				border: none;
+			}
+
+			.menu-item.is-hovered {
+				background: var(--hover);
+			}
+
+			.menu-item[aria-checked="true"] {
+				background: transparent;
+			}
+
+			.menu-item__trail {
+				width: 14px;
+				height: 14px;
+				flex-shrink: 0;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+			}
+
+			.pending-dot {
+				width: 6px;
+				height: 6px;
+				border-radius: 50%;
+				background: var(--text-muted);
+			}
+
+			.menu-error {
+				padding: 12px 8px;
+				display: flex;
+				flex-direction: column;
+				gap: 10px;
+			}
+
+			.menu-error__text {
+				font-size: 13px;
+				color: var(--danger);
+				line-height: 20px;
+			}
+
+			.retry-btn {
+				display: inline-flex;
+				align-items: center;
+				gap: 6px;
+				height: 28px;
+				padding: 0 10px;
+				font-size: 13px;
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				background: var(--surface);
+				color: var(--text);
+			}
+
+			.page-footer {
+				margin-top: 24px;
+				font-size: 13px;
+				color: var(--text-muted);
+			}
+		</style>
+	</head>
+	<body>
+		<h1 class="page-title">模型选择组件 — 浅色静态帧</h1>
+
+		<div class="frames">
+			<!-- 1 收起 -->
+			<section class="frame" aria-labelledby="frame-1-label">
+				<p class="frame__label" id="frame-1-label">1. 收起</p>
+				<div class="frame__stage">
+					<button type="button" class="model-trigger" aria-expanded="false" disabled style="pointer-events: none">
+						<span>drill-doc</span>
+						<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+							<path
+								d="M6 9l6 6 6-6"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							/>
+						</svg>
+					</button>
+				</div>
+			</section>
+
+			<!-- 2 展开 -->
+			<section class="frame" aria-labelledby="frame-2-label">
+				<p class="frame__label" id="frame-2-label">2. 展开</p>
+				<div class="frame__stage">
+					<button type="button" class="model-trigger" aria-expanded="true" disabled style="pointer-events: none">
+						<span>drill-doc</span>
+						<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+							<path
+								d="M6 9l6 6 6-6"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							/>
+						</svg>
+					</button>
+					<div class="model-menu model-menu--popover" role="menu" aria-label="选择模型">
+						<div class="model-menu__search">
+							<input type="search" placeholder="搜索模型" value="" readonly tabindex="-1" aria-label="搜索模型" />
+						</div>
+						<div class="menu-group-label">文档问答</div>
+						<div class="menu-item" role="menuitemradio" aria-checked="true">
+							<span>drill-doc（适合这一页）</span>
+							<span class="menu-item__trail">
+								<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+									<path
+										d="M5 13l4 4L19 7"
+										stroke="currentColor"
+										stroke-width="2"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									/>
+								</svg>
+							</span>
+						</div>
+						<div class="menu-item" role="menuitemradio" aria-checked="false">
+							<span>drill-doc-fast</span>
+							<span class="menu-item__trail"></span>
+						</div>
+						<div class="menu-group-label">通用</div>
+						<div class="menu-item" role="menuitemradio" aria-checked="false">
+							<span>general</span>
+							<span class="menu-item__trail"></span>
+						</div>
+						<div class="menu-item" role="menuitemradio" aria-checked="false" aria-disabled="true">
+							<span>general-long</span>
+							<span class="menu-item__trail"><span class="pending-dot" title="目录刷新中"></span></span>
+						</div>
+						<div class="menu-group-label">代码</div>
+						<div class="menu-item" role="menuitemradio" aria-checked="false">
+							<span>code</span>
+							<span class="menu-item__trail"></span>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- 3 搜索 -->
+			<section class="frame" aria-labelledby="frame-3-label">
+				<p class="frame__label" id="frame-3-label">3. 搜索</p>
+				<div class="frame__stage">
+					<button type="button" class="model-trigger" aria-expanded="true" disabled style="pointer-events: none">
+						<span>drill-doc</span>
+						<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+							<path
+								d="M6 9l6 6 6-6"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							/>
+						</svg>
+					</button>
+					<div class="model-menu model-menu--popover" role="menu" aria-label="选择模型">
+						<div class="model-menu__search">
+							<input type="search" value="doc" readonly tabindex="-1" aria-label="搜索模型" />
+						</div>
+						<div class="menu-group-label">文档问答</div>
+						<div class="menu-item" role="menuitemradio" aria-checked="true">
+							<span>drill-doc（适合这一页）</span>
+							<span class="menu-item__trail">
+								<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+									<path
+										d="M5 13l4 4L19 7"
+										stroke="currentColor"
+										stroke-width="2"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									/>
+								</svg>
+							</span>
+						</div>
+						<div class="menu-item" role="menuitemradio" aria-checked="false">
+							<span>drill-doc-fast</span>
+							<span class="menu-item__trail"></span>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- 4 目录失败 -->
+			<section class="frame" aria-labelledby="frame-4-label">
+				<p class="frame__label" id="frame-4-label">4. 目录失败</p>
+				<div class="frame__stage">
+					<button type="button" class="model-trigger" aria-expanded="true" disabled style="pointer-events: none">
+						<span>drill-doc</span>
+						<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+							<path
+								d="M6 9l6 6 6-6"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							/>
+						</svg>
+					</button>
+					<div class="model-menu model-menu--popover" role="menu" aria-label="选择模型">
+						<div class="menu-error">
+							<p class="menu-error__text">模型目录没有返回</p>
+							<span class="retry-btn">
+								<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+									<path
+										d="M4 4v6h6M20 20v-6h-6M5 19a9 9 0 0 0 14-2M19 5a9 9 0 0 0-14 2"
+										stroke="currentColor"
+										stroke-width="1.75"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									/>
+								</svg>
+								重试
+							</span>
+						</div>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<p class="page-footer">活交互在 ai-chat-widget.html（文档助手完整面板）。</p>
+	</body>
+</html>

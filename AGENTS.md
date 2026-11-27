@@ -72,6 +72,14 @@ template-version: "2.0.0"
   - 参考作用：与本仓库 `do-long-task` 长任务约定配套使用。
   - 约束：每张决策票都要有可验证的完成判据；禁止一次性铺开全部票而失去焦点。
 
+## 项目设计规格
+
+仓库级右侧可拖拽对话面板与模型选择的视觉和交互规格见根目录 [`DESIGN.md`](./DESIGN.md)。可直接打开的 HTML 原型在 [`designs/`](./designs/)。
+
+- 规格覆盖 `packages/ai-vue` 的主题令牌、对话组件，以及 `packages/ai-vue-doc` 的文档站展示面。
+- 这份规格描述目标皮，不改生产组件。`elx-*` 类名属于 `vue-element-plus-x`，后续实现只能做样式覆盖或包装层。
+- 本地设计技能：`superdesign`（`.agents/skills/superdesign/SKILL.md`）、`21st-ui`（`.agents/skills/21st-ui/SKILL.md`）。`21st-ui` 的产物是 React + Tailwind，不能直接放进 `ai-vue`。
+
 ## 外部可引用的 UI 设计技能
 
 > 以下技能位于全局 `~\.agents\skills\`，本项目未本地安装，但可在任务中引用。
