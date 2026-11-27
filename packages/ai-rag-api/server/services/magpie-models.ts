@@ -10,6 +10,14 @@ export type PublicChatModel = {
 
 const MODEL_ID = /^[A-Za-z0-9_./:-]{1,200}$/;
 
+/** 本地进程环境与 Worker 请求期 `__env__` 里的 OpenAI 钥匙。Worker 的值优先。 */
+function readOpenAiApiKey(): string {
+	const workerEnv = (globalThis as { __env__?: Record<string, unknown> }).__env__;
+	const workerKey = workerEnv?.NITRO_OPENAI_API_KEY;
+	const raw = typeof workerKey === "string" && workerKey.trim() ? workerKey : process.env.NITRO_OPENAI_API_KEY;
+	return raw?.trim() ?? "";
+}
+
 /** 上游目录不可用时，退回注册表里的默认超级组。 */
 export function registryChatModels(): PublicChatModel[] {
 	return Object.entries(ragLlmConfig.providers).map(([id, config]) => ({
@@ -24,7 +32,7 @@ export function registryChatModels(): PublicChatModel[] {
  * 钥匙只留在服务端。失败时退回注册表，避免菜单空白。
  */
 export async function listMagpieChatModels(
-	apiKey = process.env.NITRO_OPENAI_API_KEY?.trim() ?? "",
+	apiKey = readOpenAiApiKey(),
 	fetchImpl: typeof fetch = fetch,
 ): Promise<PublicChatModel[]> {
 	if (!apiKey) return registryChatModels();
