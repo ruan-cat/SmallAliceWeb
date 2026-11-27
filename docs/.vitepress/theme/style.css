@@ -141,3 +141,7 @@
 	color: var(--vp-c-text-1);
 	font-family: var(--vp-font-family-base);
 }
+
+html[style*="--ai-chat-dock-width"] .VPContent.has-sidebar {
+	padding-right: var(--ai-chat-dock-width);
+}

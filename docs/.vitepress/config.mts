@@ -83,7 +83,14 @@ const userConfig = setUserConfig(
 				 * 模型切换选择器永不渲染（2026-09-29 MS-3 dev 联调 bug）。
 				 */
 				proxy: {
-					"/v1": "http://localhost:3000",
+					/**
+					 * Windows 上 localhost 先解析到 127.0.0.1。
+					 * 3000 的 IPv4 被 VS Code 预览占用时，Nitro 只听在 [::1]:3000。
+					 */
+					"/v1": {
+						target: "http://[::1]:3000",
+						changeOrigin: true,
+					},
 				},
 			},
 		},
