@@ -16,17 +16,17 @@ export type RagLlmProviderConfig = Readonly<{
 /**
  * 公开聊天 provider 注册表。
  *
- * 喜鹊网关走 Tailscale 地址，模型是默认超级组 group/super。
- * 生产也用这个地址。钥匙仍只从 Nitro runtime config 注入。
+ * 喜鹊公网网关。模型目录以该地址的 /v1/models 为准，这里只留默认超级组。
+ * 钥匙仍只从 Nitro runtime config 注入。
  */
 export const ragLlmConfig = {
 	activeProvider: "openai",
 	providers: {
 		openai: {
 			protocol: "openai-chat",
-			baseUrl: "http://100.96.162.21:3430/v1",
+			baseUrl: "https://magpie.ruan-cat.com/v1",
 			model: "group/super",
-			label: "喜鹊",
+			label: "喜鹊-超级路由组",
 		},
 	},
 } as const satisfies Readonly<{

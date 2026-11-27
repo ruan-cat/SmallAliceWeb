@@ -22,6 +22,7 @@ export const chatRequestSchema = z.object({
 	 * - 非法值由 zod enum 直接拒绝 → 400（spec 12.2 / plan 16.8 V3）
 	 * - 选中的 provider 若未配置凭据由装配层返回 500 `RAG provider not configured`（不静默回退）
 	 */
+	model: z.string().trim().min(1).max(200).optional(),
 	provider: z.enum(["anthropic", "openai"]).optional(),
 });
 
