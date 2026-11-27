@@ -516,7 +516,7 @@ export function successResponse<T>(data: T, message: string = "操作成功") {
 
 本节记录 `init-*` 全局技能对本仓库的配置基线，用于防止后续 agent 把好意"对齐"成坏路径。
 
-1. AI 记忆文件：`AGENTS.md` 是唯一事实来源；根 `CLAUDE.md` 与根 `GEMINI.md` 只保留指向 `AGENTS.md` 的一行索引，不得往里写正文。「获取技术栈对应的上下文」「代码/编码格式要求」「Neon 与 Vercel 固定资源记忆」「Vercel 双项目部署架构」「agent-browser 使用纪律」属于本仓库自定义章节，模板对齐时**必须保留**。
+1. AI 记忆文件：`AGENTS.md` 是唯一事实来源；根 `CLAUDE.md` 与根 `GEMINI.md` 只保留指向 `AGENTS.md` 的一行索引，不得往里写正文。「代码/编码格式要求」「Neon 与 Vercel 固定资源记忆」「Vercel 双项目部署架构」「agent-browser 使用纪律」属于本仓库自定义章节，模板对齐时**必须保留**。
 2. `typescript.tsdk` **有意不落地**到 `.vscode/settings.json`：本仓库是 pnpm 隔离结构，根目录不存在 `node_modules/typescript`（只有 `.pnpm/typescript@5.9.3` 与各子包各一份），模板值在此是坏路径；类型检查统一走 `vue-tsc`（`pnpm typecheck`）。
 3. `i18n-ally` 配置已整段移除：本仓库不存在任何 `locales` / `i18n` / `lang` 目录，保留只会让扩展报错刷屏。
 4. `.vscode/extensions.json` 中 `Gruntfuggly.todo-tree` 已换成 `FanaticPythoner.better-todo-tree`，并把旧 ID 写入 `unwantedRecommendations`；这只表示工作区不再推荐，不代表卸载或禁用。
