@@ -380,29 +380,58 @@
 	position: absolute;
 	top: 0;
 	bottom: 0;
-	left: -4px;
-	z-index: 2;
-	width: 8px;
+	left: -12px;
+	z-index: 5;
+	width: 24px;
 	padding: 0;
 	border: 0;
 	background: transparent;
-	cursor: col-resize;
+	cursor: col-resize !important;
 	touch-action: none;
 }
 
-.ai-chat-dock__handle::after {
+.ai-chat-dock__handle::before {
 	content: "";
 	position: absolute;
 	top: 0;
 	bottom: 0;
-	left: 3px;
+	left: 50%;
 	width: 2px;
-	background: transparent;
+	background: rgb(60 60 67 / 16%);
+	transform: translateX(-50%);
 }
 
-.ai-chat-dock__handle:hover::after,
-.ai-chat-dock__handle:focus-visible::after {
+.ai-chat-dock__grip {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 8px;
+	height: 72px;
+	background: rgb(70 76 90);
+	border: 2px solid #fff;
+	border-radius: 999px;
+	box-shadow: 0 1px 4px rgb(0 0 0 / 22%);
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+}
+
+.ai-chat-dock__handle:hover::before,
+.ai-chat-dock__handle:focus-visible::before,
+.ai-chat-floating-button__dock--resizing .ai-chat-dock__handle::before {
+	background: color-mix(in srgb, var(--ai-chat-primary, #3b82f6) 70%, transparent);
+}
+
+.ai-chat-dock__handle:hover .ai-chat-dock__grip,
+.ai-chat-dock__handle:focus-visible .ai-chat-dock__grip,
+.ai-chat-floating-button__dock--resizing .ai-chat-dock__grip {
+	width: 6px;
+	height: 64px;
 	background: var(--ai-chat-primary, #3b82f6);
+	border-color: rgb(255 255 255 / 90%);
+}
+
+.ai-chat-dock__handle:focus-visible {
+	outline: none;
 }
 
 .ai-chat-floating-button--open .ai-chat-floating-button__dock {
@@ -414,7 +443,7 @@
 	flex-direction: column;
 	height: 100dvh;
 	max-height: none;
-	overflow: hidden;
+	overflow: visible;
 	background: var(--ai-chat-surface, #ffffff);
 	border-left: 1px solid var(--ai-chat-border, rgb(60 60 67 / 12%));
 }
@@ -424,6 +453,7 @@
 	height: auto;
 	min-height: 0;
 	max-height: none;
+	overflow: hidden;
 	background: transparent;
 	border: 0;
 	border-radius: 0;

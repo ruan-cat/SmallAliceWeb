@@ -6,6 +6,7 @@ import {
 	canResizeDock,
 	dragDockWidth,
 	keyboardDockWidth,
+	maxDockWidth,
 	releaseDockWidth,
 } from "../../composables/useDockResize";
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
@@ -150,9 +151,14 @@ function onHandleKeydown(event: KeyboardEvent) {
 				role="separator"
 				aria-orientation="vertical"
 				aria-label="调整对话面板宽度"
+				:aria-valuenow="dockWidth"
+				:aria-valuemin="320"
+				:aria-valuemax="maxDockWidth(workspaceWidth)"
 				@pointerdown="onHandlePointerDown"
 				@keydown="onHandleKeydown"
-			/>
+			>
+				<span class="ai-chat-dock__grip" aria-hidden="true"></span>
+			</button>
 			<div class="ai-chat-floating-button__dock-shell">
 				<header class="ai-chat-floating-button__header">
 					<div class="ai-chat-floating-button__title-group">
