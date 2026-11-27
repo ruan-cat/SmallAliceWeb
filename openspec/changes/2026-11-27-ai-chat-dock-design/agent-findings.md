@@ -76,5 +76,19 @@
 
 - 结论：本地和后续生产都走 Tailscale 上的喜鹊页面端口 `http://100.96.162.21:3430/v1`，模型是 `group/super`。网关本体仍听 `127.0.0.1:3425`，局域网共享打开后，这个 Tailscale 地址才接受网关钥匙。
 - 证据：`packages/ai-rag-api/src/llm-config.ts`。直连该地址的 `group/super` 返回 200，正文是 `ok`。
+- 状态：superseded
+- 后续：生产 Worker 访问不了 Tailscale。见下一条。不要再把线上上游指回 `100.96.162.21`。
+
+### 12. 生产对话等喜鹊公网域名
+
+- 结论：`https://drill.ruan-cat.com/` 发消息得到「知识库服务尚未配置，请稍后再试。」Cloudflare 到不了 Tailscale 上的喜鹊。另一名独立子代理会把喜鹊做成公网域名。拿到域名和可访问的钥匙后再替换注册表与 Worker 密钥。`smallalice-web` 网关钥匙先保留，面板登录钥匙维持原钥匙。
+- 证据：使用者 2026-11-28 在生产页的截图。本地 `127.0.0.1:4173` 走 Tailscale 仍然能回复。
+- 状态：superseded
+- 后续：公网地址已经写入注册表。见下一条。不要再把线上上游指回 `100.96.162.21`。
+
+### 13. 喜鹊公网模型目录
+
+- 结论：上游基址是 `https://magpie.ruan-cat.com/v1`。菜单向该地址的 `/v1/models` 取当前钥匙可见的模型，钥匙只留在服务端。dev 与 `http://localhost:4174/` 已用 `group/chat` 完成对话。生产要等这次提交的 Worker 部署。
+- 证据：`packages/ai-rag-api/server/services/magpie-models.ts`。使用者 2026-11-28 在 dev 和 preview 的截图。
 - 状态：active
-- 后续：生产环境变量里的钥匙用喜鹊网关钥匙，地址不要改回本机转发。13425 转发不再被注册表使用。
+- 后续：部署后在 `https://drill.ruan-cat.com/` 与 `https://small-alice-web.ruan-cat.com/` 复测对话。

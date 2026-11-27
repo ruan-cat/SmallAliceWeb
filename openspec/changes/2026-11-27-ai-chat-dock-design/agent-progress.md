@@ -2,13 +2,13 @@
 
 ## 1. 当前快照
 
-- 当前 checkpoint：注册表已改为 Tailscale 喜鹊地址和 group/super
-- 当前 task：7.3 未授权推送
-- 状态：进行中，33/34 已勾选
-- 最近验证：`/v1/models` 返回 `group/super`；`/v1/chat` 200
-- 阻塞：不能推送
-- 下一步：7.3 等明确授权
-- 证据索引：`evidence/2026-11-27-dev-browser.md`
+- 当前 checkpoint：聊天上游已换成喜鹊公网，模型菜单来自 `/v1/models`
+- 当前 task：推送后验收生产对话
+- 状态：34/34 已勾选；dev 与本地 preview 已通过
+- 最近验证：`http://localhost:4174/` 用 `group/chat` 完成对话
+- 阻塞：生产 Worker 还没有这次提交
+- 下一步：推送 `dev`，等两个 Cloudflare workflow 成功后再测生产
+- 证据索引：`evidence/2026-11-27-preview-browser.md`
 
 ## 2. 最近验证
 
