@@ -25,7 +25,7 @@ const {
 	clearError,
 	models,
 	modelsError,
-	headerStatus,
+	modelsLoading,
 	selectedProvider,
 	selectModel,
 	refreshModels,
@@ -35,7 +35,7 @@ const {
 	getPageContext: collectPageContext,
 });
 
-/** 在客户端挂载后渲染对话入口，保持 VitePress SSR 输出稳定。 */
+const exampleQuestions = ["这一页在讲什么", "把步骤列成清单", "这个配置有什么风险"];
 onMounted(() => {
 	isMounted.value = true;
 });
@@ -49,10 +49,12 @@ onMounted(() => {
 			:is-responding="isResponding"
 			:error-message="errorMessage"
 			variant="no-shadow"
+			header-title="文档助手"
+			:example-questions="exampleQuestions"
 			:models="models"
 			:selected-model-id="selectedProvider"
 			:models-error="modelsError"
-			:header-status="headerStatus"
+			:models-loading="modelsLoading"
 			@send="send"
 			@stop="stop"
 			@clear-error="clearError"

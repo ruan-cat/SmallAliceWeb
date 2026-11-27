@@ -53,6 +53,10 @@
 	--ai-chat-shadow-color: var(--vp-shadow-3, rgb(0 0 0 / 18%));
 	--ai-chat-success-color: var(--vp-c-green-1, #16a34a);
 	--ai-chat-danger-color: var(--vp-c-danger-1, #b91c1c);
+	--ai-chat-radius-panel: 16px;
+	--ai-chat-radius-menu: 12px;
+	--ai-chat-radius-control: 8px;
+	--ai-chat-model-trigger-height: 28px;
 
 	position: relative;
 	z-index: var(--ai-chat-floating-z-index);
@@ -72,6 +76,10 @@ html.dark .ai-chat-vitepress-shell {
 	--ai-chat-text-muted-color: var(--vp-c-text-2, #a0a0a0);
 	--ai-chat-border-color: var(--vp-c-divider, rgb(255 255 255 / 12%));
 	--ai-chat-border-strong-color: var(--vp-c-divider, rgb(255 255 255 / 29%));
+	--ai-chat-radius-panel: 16px;
+	--ai-chat-radius-menu: 12px;
+	--ai-chat-radius-control: 8px;
+	--ai-chat-model-trigger-height: 28px;
 }
 
 @media (width <= 36rem) {

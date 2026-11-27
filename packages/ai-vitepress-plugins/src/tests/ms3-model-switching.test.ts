@@ -144,10 +144,10 @@ describe("MS-3 useKnowledgeChat /v1/models 拉取行为", () => {
 	});
 
 	test("不传 api（生产场景）必须发起 fetch /v1/models", async () => {
-		const fetchMock = vi.fn(async () => ({
-			ok: true,
-			json: async () => ({ success: true, code: 200, data: { models: fakeModels } }),
-		}));
+		const fetchMock = vi.fn(
+			async () =>
+				new Response(JSON.stringify({ success: true, code: 200, data: { models: fakeModels } }), { status: 200 }),
+		);
 		const scope = effectScope();
 		scope.run(() =>
 			useKnowledgeChat("ms3-production", {
@@ -191,12 +191,7 @@ describe("MS-3 useKnowledgeChat /v1/models 拉取行为", () => {
 	});
 
 	test("models 拉取返回 200 但 body 非法 JSON 时 modelsError 上报 MODELS_LOAD_FAILED", async () => {
-		const fetchMock = vi.fn(async () => ({
-			ok: true,
-			json: async () => {
-				throw new SyntaxError("invalid JSON");
-			},
-		}));
+		const fetchMock = vi.fn(async () => new Response("not-json", { status: 200 }));
 		const scope = effectScope();
 		const chat = scope.run(() =>
 			useKnowledgeChat("ms3-bad-json", {
@@ -213,11 +208,7 @@ describe("MS-3 useKnowledgeChat /v1/models 拉取行为", () => {
 	});
 
 	test("models 拉取返回非 ok 状态码时 modelsError 携带 statusCode", async () => {
-		const fetchMock = vi.fn(async () => ({
-			ok: false,
-			status: 503,
-			text: async () => "service unavailable",
-		}));
+		const fetchMock = vi.fn(async () => new Response("service unavailable", { status: 503 }));
 		const scope = effectScope();
 		const chat = scope.run(() =>
 			useKnowledgeChat("ms3-not-ok", {
@@ -237,10 +228,10 @@ describe("MS-3 useKnowledgeChat /v1/models 拉取行为", () => {
 	});
 
 	test("models 拉取成功后 selectedProvider 优先级：localStorage 命中 → list[0]", async () => {
-		const fetchMock = vi.fn(async () => ({
-			ok: true,
-			json: async () => ({ success: true, code: 200, data: { models: fakeModels } }),
-		}));
+		const fetchMock = vi.fn(
+			async () =>
+				new Response(JSON.stringify({ success: true, code: 200, data: { models: fakeModels } }), { status: 200 }),
+		);
 		localStorage.setItem("ai-chat-provider", "openai");
 
 		const scope = effectScope();
@@ -260,10 +251,10 @@ describe("MS-3 useKnowledgeChat /v1/models 拉取行为", () => {
 	});
 
 	test("models 拉取成功后 localStorage 脏值回退 list[0]", async () => {
-		const fetchMock = vi.fn(async () => ({
-			ok: true,
-			json: async () => ({ success: true, code: 200, data: { models: fakeModels } }),
-		}));
+		const fetchMock = vi.fn(
+			async () =>
+				new Response(JSON.stringify({ success: true, code: 200, data: { models: fakeModels } }), { status: 200 }),
+		);
 		localStorage.setItem("ai-chat-provider", "google"); // 脏值：注册表变更后残留
 
 		const scope = effectScope();
@@ -284,10 +275,10 @@ describe("MS-3 useKnowledgeChat /v1/models 拉取行为", () => {
 	});
 
 	test("models 拉取后无 localStorage 时 selectedProvider 回退 list[0]", async () => {
-		const fetchMock = vi.fn(async () => ({
-			ok: true,
-			json: async () => ({ success: true, code: 200, data: { models: fakeModels } }),
-		}));
+		const fetchMock = vi.fn(
+			async () =>
+				new Response(JSON.stringify({ success: true, code: 200, data: { models: fakeModels } }), { status: 200 }),
+		);
 
 		const scope = effectScope();
 		const chat = scope.run(() =>
@@ -304,10 +295,10 @@ describe("MS-3 useKnowledgeChat /v1/models 拉取行为", () => {
 	});
 
 	test("/v1/models URL 由默认 chat api 派生：/v1/chat → /v1/models", async () => {
-		const fetchMock = vi.fn(async () => ({
-			ok: true,
-			json: async () => ({ success: true, code: 200, data: { models: fakeModels } }),
-		}));
+		const fetchMock = vi.fn(
+			async () =>
+				new Response(JSON.stringify({ success: true, code: 200, data: { models: fakeModels } }), { status: 200 }),
+		);
 
 		const scope = effectScope();
 		scope.run(() =>
@@ -334,10 +325,9 @@ describe("MS-3 useKnowledgeChat refreshModels 暴露", () => {
 		let callCount = 0;
 		const fetchMock = vi.fn(async () => {
 			callCount += 1;
-			return {
-				ok: true,
-				json: async () => ({ success: true, code: 200, data: { models: fakeModels } }),
-			};
+			return new Response(JSON.stringify({ success: true, code: 200, data: { models: fakeModels } }), {
+				status: 200,
+			});
 		});
 
 		const scope = effectScope();

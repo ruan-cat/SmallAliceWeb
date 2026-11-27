@@ -2,10 +2,16 @@ import ElementPlus from "element-plus";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { createApp, nextTick, type App } from "vue";
 
-const chatMocks = vi.hoisted(() => ({
-	onResponseComplete: undefined as undefined | (() => void),
-	getPageContext: undefined as undefined | (() => unknown),
-}));
+const chatMocks = vi.hoisted(() => {
+	const mocks: {
+		onResponseComplete: (() => void) | undefined;
+		getPageContext: (() => unknown) | undefined;
+	} = {
+		onResponseComplete: undefined,
+		getPageContext: undefined,
+	};
+	return mocks;
+});
 const vitepressMocks = vi.hoisted(() => ({
 	withBase: vi.fn((path: string) => `/docs${path}`),
 	// shell 经 usePageContextCollector 在 setup 期取 VitePress 注入，桩需提供 route 与 data refs
@@ -161,10 +167,13 @@ describe("ai-vitepress client plugin", () => {
 		// 旧实现把它们推迟到 send() 回调，运行时抛 "useRouter() is called without provider."
 		expect(vitepressMocks.useRoute).toHaveBeenCalledTimes(1);
 		expect(vitepressMocks.useData).toHaveBeenCalledTimes(1);
-		expect(typeof chatMocks.getPageContext).toBe("function");
 
 		const injectCalls = vitepressMocks.useRoute.mock.calls.length;
-		expect(chatMocks.getPageContext?.()).toEqual({ pagePath: "/guide/intro", title: "指南" });
+		const readPageContext = chatMocks.getPageContext as (() => unknown) | undefined;
+		if (typeof readPageContext !== "function") {
+			throw new Error("getPageContext 未在 setup 注入");
+		}
+		expect(readPageContext()).toEqual({ pagePath: "/guide/intro", title: "指南" });
 		expect(vitepressMocks.useRoute.mock.calls.length).toBe(injectCalls);
 	});
 

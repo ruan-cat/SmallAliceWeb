@@ -176,6 +176,8 @@ export function useKnowledgeChat(conversationId = "knowledge-chat", options: Kno
 
 	/** 错误处理增强：模型列表加载失败的结构化错误；成功加载后清空（spec 第四节第 3 点）。 */
 	const modelsError = ref<AiChatUiError | undefined>();
+	/** 目录请求未完成且列表仍可能为空时为真。 */
+	const modelsLoading = ref(false);
 	/**
 	 * 错误处理增强：sourceAwareFetch 拦截到的非 2xx 语境（statusCode + 正文摘要）。
 	 * statusCode 的唯一可靠来源——AI SDK 对非 2xx 会吞掉 fetch 层 Error 自建 `Error(body)`（无 statusCode）。
@@ -223,10 +225,12 @@ export function useKnowledgeChat(conversationId = "knowledge-chat", options: Kno
 		 */
 		if (options.api !== undefined) return;
 		const modelsUrl = chatApi.replace(/\/chat$/, "/models");
+		modelsLoading.value = true;
 		let response: Response;
 		try {
 			response = await fetcher(modelsUrl);
 		} catch (error) {
+			modelsLoading.value = false;
 			modelsError.value = {
 				code: "MODELS_NETWORK_ERROR",
 				message: "模型列表加载失败（网络异常）",
@@ -240,6 +244,7 @@ export function useKnowledgeChat(conversationId = "knowledge-chat", options: Kno
 			try {
 				detail = await response.text();
 			} catch {}
+			modelsLoading.value = false;
 			modelsError.value = {
 				code: "MODELS_LOAD_FAILED",
 				message: `模型列表加载失败（HTTP ${response.status}）`,
@@ -253,6 +258,7 @@ export function useKnowledgeChat(conversationId = "knowledge-chat", options: Kno
 		try {
 			payload = (await response.json()) as { data?: { models?: unknown } };
 		} catch (error) {
+			modelsLoading.value = false;
 			modelsError.value = {
 				code: "MODELS_LOAD_FAILED",
 				message: "模型列表加载失败（响应解析异常）",
@@ -264,6 +270,7 @@ export function useKnowledgeChat(conversationId = "knowledge-chat", options: Kno
 		const list: AiChatModelOption[] = Array.isArray(payload?.data?.models) ? payload.data.models : [];
 		modelsError.value = undefined;
 		models.value = list;
+		modelsLoading.value = false;
 		if (options.initialProvider && list.some((item) => item.id === options.initialProvider)) {
 			selectedProvider.value = options.initialProvider;
 			return;
@@ -524,6 +531,7 @@ export function useKnowledgeChat(conversationId = "knowledge-chat", options: Kno
 		clearError,
 		models,
 		modelsError,
+		modelsLoading,
 		headerStatus,
 		selectedProvider,
 		selectModel,

@@ -8,6 +8,59 @@ vi.mock("@ai-sdk/vue", () => chat);
 import { resolveKnowledgeChatApi, useKnowledgeChat } from "../client/composables/useKnowledgeChat";
 
 describe("useKnowledgeChat", () => {
+	test("modelsLoading 在目录请求期间为真，成功后为假", async () => {
+		let resolveFetch: (response: Response) => void = () => {};
+		const pending = new Promise<Response>((resolve) => {
+			resolveFetch = resolve;
+		});
+		chat.useChat.mockReturnValue({
+			messages: ref([]),
+			error: ref(undefined),
+			input: ref(""),
+			append: vi.fn(),
+			stop: vi.fn(),
+			status: ref("ready"),
+			data: ref(undefined),
+			setData: vi.fn(),
+		});
+		const knowledgeChat = useKnowledgeChat("models-loading", {
+			fetch: vi.fn(() => pending),
+		});
+		await nextTick();
+		expect(knowledgeChat.modelsLoading.value).toBe(true);
+
+		resolveFetch(
+			new Response(JSON.stringify({ data: { models: [{ id: "a", label: "甲", model: "a" }] } }), { status: 200 }),
+		);
+		await vi.waitFor(() => {
+			expect(knowledgeChat.modelsLoading.value).toBe(false);
+			expect(knowledgeChat.models.value).toHaveLength(1);
+		});
+		expect(knowledgeChat.modelsError.value).toBeUndefined();
+		chat.useChat.mockClear();
+	});
+
+	test("目录请求失败后 modelsLoading 为假并保留 modelsError", async () => {
+		chat.useChat.mockReturnValue({
+			messages: ref([]),
+			error: ref(undefined),
+			input: ref(""),
+			append: vi.fn(),
+			stop: vi.fn(),
+			status: ref("ready"),
+			data: ref(undefined),
+			setData: vi.fn(),
+		});
+		const knowledgeChat = useKnowledgeChat("models-failed", {
+			fetch: vi.fn(async () => new Response("nope", { status: 500 })),
+		});
+		await vi.waitFor(() => {
+			expect(knowledgeChat.modelsLoading.value).toBe(false);
+			expect(knowledgeChat.modelsError.value?.message).toContain("HTTP 500");
+		});
+		chat.useChat.mockClear();
+	});
+
 	test("使用 VITE_RAG_API_BASE 将文档站请求指向绝对 Nitro API 域名", () => {
 		vi.stubEnv("VITE_RAG_API_BASE", "https://api.example.com/");
 		try {
