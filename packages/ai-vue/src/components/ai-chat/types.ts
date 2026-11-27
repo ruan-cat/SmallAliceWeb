@@ -151,7 +151,7 @@ export interface AiChatProps {
 	models?: AiChatModelOption[];
 	/**
 	 * MS-4 接入：当前选中模型的 id（与 models 某项 id 对应）。
-	 * 仅控制 el-segmented 的视觉选中态，实际 provider 切换由宿主通过 select-model 事件接收后回写到下一次请求。
+	 * 仅控制模型菜单的视觉选中态，实际 provider 切换由宿主通过 select-model 事件接收后回写到下一次请求。
 	 */
 	selectedModelId?: string;
 	/**
@@ -159,12 +159,14 @@ export interface AiChatProps {
 	 * 存在且 models 为空时渲染模型加载失败条（不冒充「无可用模型」业务结论）；缺省时维持原 UI。
 	 */
 	modelsError?: { message: string; statusCode?: number };
+	/** 目录请求未完成且尚无候选时，菜单显示不可选占位行。 */
+	modelsLoading?: boolean;
 	/**
 	 * 错误处理增强接入：dock header 主标题；缺省「AI 对话」（向后兼容）。
 	 */
 	headerTitle?: string;
 	/**
-	 * 错误处理增强接入：dock header 状态位文案；缺省「本地助手」，chat 失败期间宿主下发「连接异常」。
+	 * 错误处理增强接入：dock header 状态位文案。只有传入非空字符串时才显示状态行。
 	 */
 	headerStatus?: string;
 }
@@ -177,6 +179,10 @@ export interface AiChatModelOption {
 	id: string;
 	label: string;
 	model: string;
+	/** 单层分组标题。缺省时菜单归入「模型」。 */
+	group?: string;
+	/** 为真时该行不可选，用圆点代替勾。 */
+	pending?: boolean;
 }
 
 /** AiChat emit 事件扩展 */

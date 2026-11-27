@@ -35,6 +35,12 @@ describe("AiChatExampleQuestions", () => {
 		expect(host.querySelector(".ai-chat__examples")).toBeNull();
 	});
 
+	test("标题为问这一页", async () => {
+		const host = mountExamples({ questions: ["怎么用？"] });
+		await nextTick();
+		expect(host.querySelector(".ai-chat__examples-title")?.textContent).toBe("问这一页");
+	});
+
 	test("传入 N 个问题渲染 N 个按钮", async () => {
 		const host = mountExamples({ questions: ["怎么用？", "为什么？"] });
 		await nextTick();

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { ElSegmented } from "element-plus";
 import MarkdownRender from "markstream-vue";
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import type { Component } from "vue";
@@ -16,6 +15,7 @@ import AiChatCustomRenderer from "./parts/AiChatCustomRenderer.vue";
 import AiChatExampleQuestions from "./parts/AiChatExampleQuestions.vue";
 import AiChatFeedback from "./parts/AiChatFeedback.vue";
 import AiChatMessageActions from "./parts/AiChatMessageActions.vue";
+import AiModelSelect from "./parts/AiModelSelect.vue";
 import type { AiChatEmits, AiChatMessage, AiChatProps, FeedbackPayload, MessageAction } from "./types";
 
 type AiChatBubbleItem = AiChatMessage & {
@@ -224,7 +224,11 @@ defineSlots<{
 							关闭
 						</button>
 					</div>
-					<Bubble v-if="displayedMessages.length === 0 && !displayedResponding" class="ai-chat__empty" content="">
+					<Bubble
+						v-if="displayedMessages.length === 0 && !displayedResponding && !props.exampleQuestions?.length"
+						class="ai-chat__empty"
+						content=""
+					>
 						<template #content>
 							<div class="ai-chat__empty-mark" aria-hidden="true">AI</div>
 							<p v-if="props.introMessage" class="ai-chat__empty-title">{{ props.introMessage }}</p>
@@ -293,50 +297,43 @@ defineSlots<{
 					</BubbleList>
 				</div>
 
-				<button
-					v-if="props.mode === 'external' && displayedResponding"
-					type="button"
-					class="ai-chat__stop"
-					aria-label="停止生成"
-					@click="handleStop"
-				>
-					停止生成
-				</button>
+				<div class="ai-chat__footer">
+					<div class="ai-chat__dock-tools">
+						<button
+							v-if="props.mode === 'external' && displayedResponding"
+							type="button"
+							class="ai-chat__stop"
+							aria-label="停止生成"
+							@click="handleStop"
+						>
+							停止生成
+						</button>
+						<div class="ai-chat__notification-control">
+							<slot name="notification-control" />
+						</div>
+					</div>
 
-				<slot name="notification-control" />
-
-				<!--
-				  MS-4 接入：模型选择器（el-segmented）。
-				  - models 为空或缺省时整块不渲染（向后兼容；mock 模式无网络也能保持原 UI）
-				  - 选择器在 XSender 上方右对齐，样式走 --ai-chat-* 变量
-				  - responding 中不禁用（plan 16.8 Q1 拍板：当前流继续，下条消息生效）
-				-->
-				<div v-if="props.models?.length" class="ai-chat__model-picker">
-					<el-segmented
-						:model-value="props.selectedModelId"
-						:options="props.models.map((item) => ({ label: item.label, value: item.id }))"
-						size="small"
-						:disabled="false"
-						aria-label="切换问答模型"
-						title="切换后下一条消息生效"
-						@update:model-value="emit('select-model', String($event))"
-					/>
+					<div class="ai-chat__composer" data-ai-chat-composer>
+						<XSender
+							ref="senderRef"
+							:loading="displayedResponding"
+							:placeholder="placeholder"
+							submit-type="enter"
+							@submit="handleXSenderSubmit"
+							@cancel="handleStop"
+						/>
+						<div class="ai-chat__composer-bar">
+							<AiModelSelect
+								:models="props.models"
+								:selected-id="props.selectedModelId"
+								:error-message="props.models?.length ? '' : props.modelsError?.message"
+								:loading="props.modelsLoading"
+								@select="emit('select-model', $event)"
+								@retry="emit('retry-models')"
+							/>
+						</div>
+					</div>
 				</div>
-				<!-- 错误处理增强：模型加载失败条——仅 models 为空且 modelsError 存在时渲染（不冒充「无可用模型」），「重试」emit retry-models 由宿主接 refreshModels -->
-				<div v-else-if="props.modelsError" class="ai-chat__models-error" role="alert">
-					<span class="ai-chat__models-error-dot" aria-hidden="true"></span>
-					<span class="ai-chat__models-error-message">{{ props.modelsError.message }}</span>
-					<button type="button" class="ai-chat__models-error-retry" @click="emit('retry-models')">重试</button>
-				</div>
-
-				<XSender
-					ref="senderRef"
-					:loading="displayedResponding"
-					:placeholder="placeholder"
-					submit-type="enter"
-					@submit="handleXSenderSubmit"
-					@cancel="handleStop"
-				/>
 			</section>
 		</AiShadowRoot>
 
@@ -349,7 +346,11 @@ defineSlots<{
 						关闭
 					</button>
 				</div>
-				<Bubble v-if="displayedMessages.length === 0 && !displayedResponding" class="ai-chat__empty" content="">
+				<Bubble
+					v-if="displayedMessages.length === 0 && !displayedResponding && !props.exampleQuestions?.length"
+					class="ai-chat__empty"
+					content=""
+				>
 					<template #content>
 						<div class="ai-chat__empty-mark" aria-hidden="true">AI</div>
 						<p v-if="props.introMessage" class="ai-chat__empty-title">{{ props.introMessage }}</p>
@@ -418,50 +419,43 @@ defineSlots<{
 				</BubbleList>
 			</div>
 
-			<button
-				v-if="props.mode === 'external' && displayedResponding"
-				type="button"
-				class="ai-chat__stop"
-				aria-label="停止生成"
-				@click="handleStop"
-			>
-				停止生成
-			</button>
+			<div class="ai-chat__footer">
+				<div class="ai-chat__dock-tools">
+					<button
+						v-if="props.mode === 'external' && displayedResponding"
+						type="button"
+						class="ai-chat__stop"
+						aria-label="停止生成"
+						@click="handleStop"
+					>
+						停止生成
+					</button>
+					<div class="ai-chat__notification-control">
+						<slot name="notification-control" />
+					</div>
+				</div>
 
-			<slot name="notification-control" />
-
-			<!--
-			  MS-4 接入：模型选择器（el-segmented）。
-			  - models 为空或缺省时整块不渲染（向后兼容；mock 模式无网络也能保持原 UI）
-			  - 选择器在 XSender 上方右对齐，样式走 --ai-chat-* 变量
-			  - responding 中不禁用（plan 16.8 Q1 拍板：当前流继续，下条消息生效）
-			-->
-			<div v-if="props.models?.length" class="ai-chat__model-picker">
-				<el-segmented
-					:model-value="props.selectedModelId"
-					:options="props.models.map((item) => ({ label: item.label, value: item.id }))"
-					size="small"
-					:disabled="false"
-					aria-label="切换问答模型"
-					title="切换后下一条消息生效"
-					@update:model-value="emit('select-model', String($event))"
-				/>
+				<div class="ai-chat__composer" data-ai-chat-composer>
+					<XSender
+						ref="senderRef"
+						:loading="displayedResponding"
+						:placeholder="placeholder"
+						submit-type="enter"
+						@submit="handleXSenderSubmit"
+						@cancel="handleStop"
+					/>
+					<div class="ai-chat__composer-bar">
+						<AiModelSelect
+							:models="props.models"
+							:selected-id="props.selectedModelId"
+							:error-message="props.models?.length ? '' : props.modelsError?.message"
+							:loading="props.modelsLoading"
+							@select="emit('select-model', $event)"
+							@retry="emit('retry-models')"
+						/>
+					</div>
+				</div>
 			</div>
-			<!-- 错误处理增强：模型加载失败条——仅 models 为空且 modelsError 存在时渲染（不冒充「无可用模型」），「重试」emit retry-models 由宿主接 refreshModels -->
-			<div v-else-if="props.modelsError" class="ai-chat__models-error" role="alert">
-				<span class="ai-chat__models-error-dot" aria-hidden="true"></span>
-				<span class="ai-chat__models-error-message">{{ props.modelsError.message }}</span>
-				<button type="button" class="ai-chat__models-error-retry" @click="emit('retry-models')">重试</button>
-			</div>
-
-			<XSender
-				ref="senderRef"
-				:loading="displayedResponding"
-				:placeholder="placeholder"
-				submit-type="enter"
-				@submit="handleXSenderSubmit"
-				@cancel="handleStop"
-			/>
 		</section>
 	</ConfigProvider>
 </template>

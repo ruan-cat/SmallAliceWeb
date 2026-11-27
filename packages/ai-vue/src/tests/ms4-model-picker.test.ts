@@ -66,7 +66,10 @@ function mountAiChat(props: Record<string, unknown>, listeners: Record<string, (
 	return host;
 }
 
-function mountFloatingButton(props: Record<string, unknown>, listeners: Record<string, (...args: unknown[]) => void> = {}) {
+function mountFloatingButton(
+	props: Record<string, unknown>,
+	listeners: Record<string, (...args: unknown[]) => void> = {},
+) {
 	const host = document.createElement("div");
 	document.body.append(host);
 	const app = createApp({
@@ -90,33 +93,34 @@ const sampleModels = [
 describe("MS-4 AiChat 模型选择器条件渲染", () => {
 	test("models 缺省时整块选择器不渲染（向后兼容）", () => {
 		const host = mountAiChat({ mode: "external" });
-		expect(host.querySelector(".ai-chat__model-picker")).toBeNull();
+		expect(host.querySelector(".ai-model-select__trigger")).toBeNull();
 	});
 
 	test("models 为空数组时整块选择器不渲染（mock 模式无网络也能保持原 UI）", () => {
 		const host = mountAiChat({ mode: "external", models: [] });
-		expect(host.querySelector(".ai-chat__model-picker")).toBeNull();
+		expect(host.querySelector(".ai-model-select__trigger")).toBeNull();
 	});
 
-	test("传 models 后选择器渲染：容器类名 + 选项 label/value 映射正确", () => {
+	test("传 models 后选择器渲染：容器类名 + 选项 label/value 映射正确", async () => {
 		const host = mountAiChat({
 			mode: "external",
 			models: sampleModels,
 			selectedModelId: "anthropic",
 		});
 
-		const picker = host.querySelector(".ai-chat__model-picker");
-		expect(picker).not.toBeNull();
-
-		const items = picker?.querySelectorAll(".el-segmented__item");
-		expect(items?.length).toBe(2);
-		expect(items?.[0]?.textContent?.trim()).toContain("Claude Sonnet 5");
-		expect(items?.[1]?.textContent?.trim()).toContain("GPT-5.6 Luna");
-		expect(items?.[0]?.getAttribute("data-value")).toBe("anthropic");
-		expect(items?.[1]?.getAttribute("data-value")).toBe("openai");
+		const trigger = host.querySelector<HTMLButtonElement>(".ai-model-select__trigger");
+		expect(trigger).not.toBeNull();
+		trigger?.click();
+		await nextTick();
+		const items = host.querySelectorAll(".ai-model-select__option");
+		expect(items.length).toBe(2);
+		expect(items[0]?.textContent?.trim()).toContain("Claude Sonnet 5");
+		expect(items[1]?.textContent?.trim()).toContain("GPT-5.6 Luna");
+		expect(items[0]?.getAttribute("data-id")).toBe("anthropic");
+		expect(items[1]?.getAttribute("data-id")).toBe("openai");
 	});
 
-	test("选择器始终不处于 disabled 状态（plan 16.8 Q1 拍板：responding 中允许切换）", () => {
+	test("选择器始终不处于 disabled 状态（plan 16.8 Q1 拍板：responding 中允许切换）", async () => {
 		const host = mountAiChat({
 			mode: "external",
 			models: sampleModels,
@@ -124,8 +128,11 @@ describe("MS-4 AiChat 模型选择器条件渲染", () => {
 			isResponding: true,
 		});
 
-		const segmented = host.querySelector(".el-segmented");
-		expect(segmented?.getAttribute("data-disabled")).toBe("false");
+		const trigger = host.querySelector<HTMLButtonElement>(".ai-model-select__trigger");
+		expect(trigger?.disabled).toBe(false);
+		trigger?.click();
+		await nextTick();
+		expect(host.querySelector(".ai-model-select__menu")).not.toBeNull();
 	});
 });
 
@@ -137,7 +144,9 @@ describe("MS-4 AiChat 模型选择器事件", () => {
 			{ "onSelect-model": onSelectModel },
 		);
 
-		const items = host.querySelectorAll(".el-segmented__item");
+		host.querySelector<HTMLButtonElement>(".ai-model-select__trigger")?.click();
+		await nextTick();
+		const items = host.querySelectorAll(".ai-model-select__option");
 		expect(items.length).toBe(2);
 		(items[1] as HTMLElement).click();
 
@@ -150,12 +159,11 @@ describe("MS-4 AiChat 模型选择器事件", () => {
 
 	test("selectedModelId 缺省时切换仍触发 select-model", async () => {
 		const onSelectModel = vi.fn();
-		const host = mountAiChat(
-			{ mode: "external", models: sampleModels },
-			{ "onSelect-model": onSelectModel },
-		);
+		const host = mountAiChat({ mode: "external", models: sampleModels }, { "onSelect-model": onSelectModel });
 
-		const items = host.querySelectorAll(".el-segmented__item");
+		host.querySelector<HTMLButtonElement>(".ai-model-select__trigger")?.click();
+		await nextTick();
+		const items = host.querySelectorAll(".ai-model-select__option");
 		(items[0] as HTMLElement).click();
 		await Promise.resolve();
 		await Promise.resolve();
@@ -177,7 +185,7 @@ describe("MS-4 AiChatFloatingButton 透传", () => {
 		);
 
 		// 默认 dock 关闭 → 选择器不在文档树
-		expect(host.querySelector(".ai-chat__model-picker")).toBeNull();
+		expect(host.querySelector(".ai-model-select__trigger")).toBeNull();
 
 		// 等待 onMounted 触发 isMounted → trigger 出现
 		await nextTick();
@@ -197,10 +205,11 @@ describe("MS-4 AiChatFloatingButton 透传", () => {
 			throw new Error(`dock 未渲染。当前 HTML: ${host.innerHTML.slice(0, 800)}`);
 		}
 
-		const picker = host.querySelector(".ai-chat__model-picker");
-		expect(picker).not.toBeNull();
+		expect(host.querySelector(".ai-model-select__trigger")).not.toBeNull();
 
-		const items = host.querySelectorAll(".el-segmented__item");
+		host.querySelector<HTMLButtonElement>(".ai-model-select__trigger")?.click();
+		await nextTick();
+		const items = host.querySelectorAll(".ai-model-select__option");
 		expect(items.length).toBe(2);
 		(items[0] as HTMLElement).click();
 		await Promise.resolve();
@@ -218,6 +227,6 @@ describe("MS-4 AiChatFloatingButton 透传", () => {
 		await Promise.resolve();
 		await Promise.resolve();
 
-		expect(host.querySelector(".ai-chat__model-picker")).toBeNull();
+		expect(host.querySelector(".ai-model-select__trigger")).toBeNull();
 	});
 });

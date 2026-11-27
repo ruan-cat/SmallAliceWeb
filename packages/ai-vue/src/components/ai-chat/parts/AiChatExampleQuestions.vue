@@ -14,7 +14,7 @@ const emit = defineEmits<{
 
 <template>
 	<div v-if="questions.length" class="ai-chat__examples">
-		<p class="ai-chat__examples-title">试试这些问题：</p>
+		<p class="ai-chat__examples-title">问这一页</p>
 		<div class="ai-chat__examples-list">
 			<button
 				v-for="(question, index) in questions"
