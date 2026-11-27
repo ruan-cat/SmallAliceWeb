@@ -165,7 +165,7 @@ async function buildModelAdapters(
 	for (const id of Object.keys(ragLlmConfig.providers) as RagLlmProviderId[]) {
 		const apiKey = config[`${id}ApiKey`];
 		if (!apiKey?.trim()) continue;
-		const providerConfig = ragLlmConfig.providers[id];
+		const providerConfig = ragLlmConfig.providers[id as keyof typeof ragLlmConfig.providers];
 		adapters[id] = assertProviderFunction(
 			await initializeProvider("createModel", () =>
 				factories.createModel({

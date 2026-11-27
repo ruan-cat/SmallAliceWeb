@@ -190,7 +190,7 @@ export async function createRagRuntime(
 		}),
 		createModel: ({ apiKey, provider }) => ({
 			stream:
-				provider.id === "anthropic"
+				provider.protocol === "anthropic-messages"
 					? createAnthropicChatStream({ ...provider, apiKey })
 					: createOpenAiChatStream({ ...provider, apiKey }),
 		}),

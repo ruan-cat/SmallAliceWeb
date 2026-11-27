@@ -17,19 +17,14 @@ describe("GET /v1/models 真实 Nitro/H3 HTTP harness", () => {
 		expect(Array.isArray(body.data.models)).toBe(true);
 	});
 
-	test("返回两个条目，id 与 label 与注册表一致，不含 baseUrl 与凭据", async () => {
+	test("返回注册表里的唯一渠道，不含 baseUrl 与凭据", async () => {
 		const app = createApp();
 		app.use("/v1/models", modelsRoute);
 		const response = await app.fetch(new Request("http://localhost/v1/models", { method: "GET" }));
 		const body = await response.json();
 
-		expect(body.data.models).toHaveLength(2);
-		expect(body.data.models).toEqual(
-			expect.arrayContaining([
-				{ id: "anthropic", label: "Claude Sonnet 5", model: "claude-sonnet-5[1m]" },
-				{ id: "openai", label: "GPT-5.6 Luna", model: "gpt-5.6-luna" },
-			]),
-		);
+		expect(body.data.models).toHaveLength(1);
+		expect(body.data.models).toEqual([{ id: "openai", label: "喜鹊", model: "group/super" }]);
 	});
 
 	test("整份响应序列化结果不出现 baseUrl / apiKey / token / secret 字样", async () => {

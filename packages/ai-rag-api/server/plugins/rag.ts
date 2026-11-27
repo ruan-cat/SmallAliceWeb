@@ -22,6 +22,14 @@ const envFieldMap = {
 	repositoryRoot: "NITRO_REPOSITORY_ROOT",
 } as const;
 
+/** 本地 `nitro dev` 从进程环境读 NITRO_*。Worker 的 __env__ 覆盖同名键。 */
+function readProcessEnv(): Record<string, string> {
+	if (typeof process === "undefined" || !process.env) return {};
+	return Object.fromEntries(
+		Object.entries(process.env).filter((entry): entry is [string, string] => typeof entry[1] === "string"),
+	);
+}
+
 /** Worker 的变量在请求期才挂到 __env__，不能依赖启动时缓存的空 runtime config。 */
 function readWorkerEnv(): Record<string, string> {
 	const env = (globalThis as { __env__?: Record<string, unknown> }).__env__;
@@ -33,7 +41,7 @@ function readWorkerEnv(): Record<string, string> {
 
 /** 在请求时惰性装配 runtime；本地 CLI 直接导入 runtime 模块，不触发 Nitro hook。 */
 async function tryInitialize() {
-	const env = readWorkerEnv();
+	const env = { ...readProcessEnv(), ...readWorkerEnv() };
 	try {
 		const base = useRuntimeConfig() as Record<string, unknown>;
 		const overlay = Object.fromEntries(

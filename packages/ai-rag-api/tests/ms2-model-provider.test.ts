@@ -1,10 +1,6 @@
 import { createApp, defineEventHandler } from "nitro/h3";
 import { describe, expect, test } from "vitest";
-import {
-	chatRequestSchema,
-	handleChatRequest,
-	type ChatStreamRequest,
-} from "../server/contracts/chat";
+import { chatRequestSchema, handleChatRequest, type ChatStreamRequest } from "../server/contracts/chat";
 import {
 	createRagRuntimeContext,
 	RagProviderNotConfiguredError,
@@ -77,11 +73,7 @@ const fakeSource = {
 	imageUrls: [],
 };
 
-async function installRuntime(
-	app: ReturnType<typeof createApp>,
-	path: string,
-	context: RagRuntimeContext,
-) {
+async function installRuntime(app: ReturnType<typeof createApp>, path: string, context: RagRuntimeContext) {
 	app.use(
 		path,
 		defineEventHandler((event) => {
@@ -112,26 +104,12 @@ describe("MS-2 模型切换 schema 校验", () => {
 describe("MS-2 双 adapter 装配与分发", () => {
 	test("装配阶段为所有有 key 的 provider 构造 adapter；缺 key 的 provider 不构造", async () => {
 		const { calls, factories } = makeDualModelFactories();
-		const context = await createRagRuntimeContext(
-			makeFullConfig(),
-			factories,
-		);
-		// activeProvider=anthropic + openai 都有 key → 两个 adapter 都构造
-		expect(calls.sort()).toEqual(["model:anthropic", "model:openai"]);
+		const context = await createRagRuntimeContext(makeFullConfig(), factories);
+		expect(calls.sort()).toEqual(["model:openai"]);
 
-		// 缺 openaiApiKey 时只构造 anthropic adapter
 		const partialConfig: RagRuntimeConfig = { ...makeFullConfig(), openaiApiKey: "" };
-		const partial = await createRagRuntimeContext(partialConfig, makeDualModelFactories().factories);
-		const streamRequest: ChatStreamRequest = {
-			message: "hi",
-			sources: [],
-			system: "",
-		};
-		const anthropicText = await (await partial.stream({ ...streamRequest, provider: "anthropic" })).text();
-		expect(anthropicText).toBe('0:"anthropic:anthropic"\n');
-		// 缺 key 的 provider 请求应抛 RagProviderNotConfiguredError
-		await expect(partial.stream({ ...streamRequest, provider: "openai" })).rejects.toBeInstanceOf(
-			RagProviderNotConfiguredError,
+		await expect(createRagRuntimeContext(partialConfig, makeDualModelFactories().factories)).rejects.toBeInstanceOf(
+			RagRuntimeNotConfiguredError,
 		);
 	});
 
@@ -143,9 +121,8 @@ describe("MS-2 双 adapter 装配与分发", () => {
 			sources: [],
 			system: "",
 		};
-		// request.provider 缺省时由装配层回退到 activeProvider="anthropic"
 		const text = await (await context.stream(streamRequest)).text();
-		expect(text).toBe('0:"anthropic:default"\n');
+		expect(text).toBe('0:"openai:default"\n');
 	});
 
 	test("显式 provider 字段正确路由到对应 adapter", async () => {
@@ -158,8 +135,9 @@ describe("MS-2 双 adapter 装配与分发", () => {
 		};
 		const openaiText = await (await context.stream({ ...streamRequest, provider: "openai" })).text();
 		expect(openaiText).toBe('0:"openai:openai"\n');
-		const anthropicText = await (await context.stream({ ...streamRequest, provider: "anthropic" })).text();
-		expect(anthropicText).toBe('0:"anthropic:anthropic"\n');
+		await expect(context.stream({ ...streamRequest, provider: "anthropic" })).rejects.toBeInstanceOf(
+			RagProviderNotConfiguredError,
+		);
 	});
 
 	test("RagProviderNotConfiguredError 携带 provider id 与 status 500", () => {
@@ -232,14 +210,12 @@ describe("MS-2 chat HTTP 路由与契约集成", () => {
 			}),
 		);
 		expect(response.status).toBe(200);
-		expect(await response.text()).toBe('0:"anthropic:default"\n');
+		expect(await response.text()).toBe('0:"openai:default"\n');
 	});
 
-	test("POST /v1/chat 选择未配置 key 的 provider → 500 + 可识别 message（spec Requirement 8）", async () => {
+	test("POST /v1/chat 选择未登记的 provider → 500 + 可识别 message（spec Requirement 8）", async () => {
 		const { factories } = makeDualModelFactories();
-		// 只配 anthropic key，openai adapter 不构造
-		const partialConfig: RagRuntimeConfig = { ...makeFullConfig(), openaiApiKey: "" };
-		const context = await createRagRuntimeContext(partialConfig, factories);
+		const context = await createRagRuntimeContext(makeFullConfig(), factories);
 
 		const app = createApp();
 		await installRuntime(app, "/v1/chat", context);
@@ -249,22 +225,21 @@ describe("MS-2 chat HTTP 路由与契约集成", () => {
 			new Request("http://localhost/v1/chat", {
 				method: "POST",
 				headers: { "content-type": "application/json" },
-				body: JSON.stringify({ message: "RAG", provider: "openai" }),
+				body: JSON.stringify({ message: "RAG", provider: "anthropic" }),
 			}),
 		);
 		expect(response.status).toBe(500);
 		expect(await response.json()).toEqual({
 			success: false,
 			code: 500,
-			message: "RAG provider openai not configured",
+			message: "RAG provider anthropic not configured",
 			data: null,
 		});
 	});
 
 	test("缺 activeProvider key 时仍抛 RagRuntimeNotConfiguredError（503 守卫行为不变）", async () => {
 		const { factories } = makeDualModelFactories();
-		// activeProvider=anthropic 缺 key → 必须 503（保留装配守卫纪律）
-		const noActiveConfig: RagRuntimeConfig = { ...makeFullConfig(), anthropicApiKey: "" };
+		const noActiveConfig: RagRuntimeConfig = { ...makeFullConfig(), openaiApiKey: "" };
 		await expect(createRagRuntimeContext(noActiveConfig, factories)).rejects.toBeInstanceOf(
 			RagRuntimeNotConfiguredError,
 		);

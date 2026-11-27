@@ -18,6 +18,7 @@ export function createOpenAiChatStream(config: RagLlmProviderConfig & { apiKey: 
 		apiKey: config.apiKey,
 		baseURL: normalizeOpenAIBaseUrl(config.baseUrl),
 	});
+	const model = config.protocol === "openai-chat" ? provider.chat(config.model) : provider.responses(config.model);
 	return (request) => {
 		const data = new StreamData();
 		for (const source of request.sources) {
@@ -33,7 +34,7 @@ export function createOpenAiChatStream(config: RagLlmProviderConfig & { apiKey: 
 		data.close();
 
 		return streamText({
-			model: provider.responses(config.model),
+			model,
 			system: request.system,
 			prompt: request.message,
 			abortSignal: request.abortSignal,

@@ -1,5 +1,5 @@
-/** RAG 聊天上游协议标识。 */
-export type RagLlmProtocol = "openai-responses" | "anthropic-messages";
+/** RAG 聊天上游协议标识。喜鹊 new-api 走 OpenAI chat completions。 */
+export type RagLlmProtocol = "openai-responses" | "openai-chat" | "anthropic-messages";
 
 /** RAG 聊天 provider 标识。 */
 export type RagLlmProviderId = "openai" | "anthropic";
@@ -16,27 +16,22 @@ export type RagLlmProviderConfig = Readonly<{
 /**
  * 公开聊天 provider 注册表。
  *
- * API key 只能通过 Nitro runtime config 注入，禁止加入此对象。
+ * 喜鹊网关走 Tailscale 地址，模型是默认超级组 group/super。
+ * 生产也用这个地址。钥匙仍只从 Nitro runtime config 注入。
  */
 export const ragLlmConfig = {
-	activeProvider: "anthropic",
+	activeProvider: "openai",
 	providers: {
 		openai: {
-			protocol: "openai-responses",
-			baseUrl: "https://api.code-tab.com/v1",
-			model: "gpt-5.6-luna",
-			label: "GPT-5.6 Luna",
-		},
-		anthropic: {
-			protocol: "anthropic-messages",
-			baseUrl: "https://api.code-tab.com/v1",
-			model: "claude-sonnet-5[1m]",
-			label: "Claude Sonnet 5",
+			protocol: "openai-chat",
+			baseUrl: "http://100.96.162.21:3430/v1",
+			model: "group/super",
+			label: "喜鹊",
 		},
 	},
 } as const satisfies Readonly<{
-	activeProvider: RagLlmProviderId;
-	providers: Record<RagLlmProviderId, RagLlmProviderConfig>;
+	activeProvider: "openai";
+	providers: { openai: RagLlmProviderConfig };
 }>;
 
 /** 获取当前激活的公开 provider 配置。 */
@@ -55,7 +50,7 @@ export function getActiveRagLlmConfig(): RagLlmProviderConfig & { id: RagLlmProv
  */
 export function getRagLlmConfigById(id: string): (RagLlmProviderConfig & { id: RagLlmProviderId }) | undefined {
 	if (!(id in ragLlmConfig.providers)) return undefined;
-	const key = id as RagLlmProviderId;
+	const key = id as keyof typeof ragLlmConfig.providers;
 	return { id: key, ...ragLlmConfig.providers[key] };
 }
 
