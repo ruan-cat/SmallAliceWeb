@@ -1,5 +1,8 @@
 import { readFile, writeFile as writeFileToDisk } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+import postgres from "postgres";
+import { createCloudflareEmbeddingProvider } from "../server/providers/cloudflare-embedding";
+import { createPostgresSearchProvider } from "../server/search/postgres-search";
 import { parseGoldSetJsonl, type GoldSetRecord } from "../server/evaluation/gold-set";
 import { computeDatasetVersion, recordEvaluationRunFromEnv } from "../server/evaluation/runs-repository";
 import {
@@ -9,6 +12,7 @@ import {
 	type EvaluationOptions,
 	type EvaluationProviders,
 } from "../server/evaluation/evaluator";
+import { createQueryVectorCache } from "../server/evaluation/query-vector-cache";
 
 export type RagEvaluationMode = "dry" | "local" | "external";
 
@@ -81,7 +85,16 @@ export async function runRagEvaluation(options: RagEvaluationRunOptions = {}): P
 			);
 		}
 
-		const report = await runRetrievalEvaluation(questions, options.providers, {
+		/** local 模式的查询向量缓存：模型名优先取 NITRO_EMBEDDING_MODEL，缺省时回退到稳定常量，避免重复调用 embedding provider。 */
+		const cache = createQueryVectorCache({
+			filePath: fileURLToPath(new URL("../data/query-vector-cache.jsonl", import.meta.url)),
+			model: process.env.NITRO_EMBEDDING_MODEL?.trim() || "default-embedding-model",
+		});
+		const providers: EvaluationProviders = {
+			...options.providers,
+			createEmbedding: cache.wrapCreateEmbedding(options.providers.createEmbedding),
+		};
+		const report = await runRetrievalEvaluation(questions, providers, {
 			candidateLimit: options.candidateLimit,
 			finalLimit: options.finalLimit,
 			limit: options.finalLimit,
@@ -224,12 +237,40 @@ function sanitizeError(error: unknown): string {
 		.slice(0, 500);
 }
 
+/**
+ * 从 env 构造 local 模式所需三件套 provider（参照 run-real-evaluation.ts:12-20）。
+ * 缺任一凭证时抛出可识别错误，调用方编码为 failed 结果，绝不静默回退 dry。
+ */
+export function buildLocalProvidersFromEnv(env: NodeJS.ProcessEnv = process.env): EvaluationProviders {
+	const missing = ["NITRO_DATABASE_URL", "NITRO_CLOUDFLARE_ACCOUNT_ID", "NITRO_CLOUDFLARE_API_TOKEN"].filter(
+		(key) => !env[key]?.trim(),
+	);
+	if (missing.length > 0) {
+		throw new Error(`local 模式缺少凭证: ${missing.join(", ")}`);
+	}
+	const sql = postgres(env.NITRO_DATABASE_URL!);
+	const embedding = createCloudflareEmbeddingProvider({
+		accountId: env.NITRO_CLOUDFLARE_ACCOUNT_ID!,
+		apiToken: env.NITRO_CLOUDFLARE_API_TOKEN!,
+		model: env.NITRO_EMBEDDING_MODEL?.trim() || undefined,
+	});
+	const search = createPostgresSearchProvider({
+		execute: (statement, parameters) => sql.unsafe(statement, [...parameters] as Parameters<typeof sql.unsafe>[1]),
+	});
+	return {
+		createEmbedding: (query) => embedding.createEmbedding(query).then((value) => [...value]),
+		lexicalSearch: search.lexicalSearch,
+		vectorSearch: search.vectorSearch,
+	};
+}
+
 async function main(argv: readonly string[]) {
 	const mode = argv.includes("--local") ? "local" : argv.includes("--external") ? "external" : "dry";
 	const outputIndex = argv.indexOf("--output");
 	const outputPath = outputIndex >= 0 ? argv[outputIndex + 1] : undefined;
 	const goldSetText = await readFile(new URL("../data/rag-gold-set.jsonl", import.meta.url), "utf8");
-	const result = await runRagEvaluation({ mode, goldSetText, outputPath });
+	const providers = mode === "local" ? buildLocalProvidersFromEnv() : undefined;
+	const result = await runRagEvaluation({ mode, goldSetText, outputPath, providers });
 	process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
 	process.exitCode = result.exitCode;
 }
