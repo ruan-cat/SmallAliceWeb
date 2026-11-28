@@ -52,6 +52,22 @@
 - **THEN** 报告 MUST 能与基线快照按同一 datasetVersion 与配置状态对照
 - **AND** 指标差异 SHALL 可归因到被调优的配置项
 
+### Requirement: 9. 生成侧答案级评估（LLM-as-Judge）
+
+系统 SHALL 支持对已固定的 `question + retrievedContext + answer` 进行答案级评估：Faithfulness（答案是否由检索上下文支撑）与 Answer Relevancy（答案是否切题，可参照 gold-set 的 `referenceAnswer` / `requiredClaims`）。评分 MUST 记录评分来源、模型与版本、请求数、token、延迟与失败原因；答案级评分 MUST NOT 覆盖或改写检索层确定性指标。judge 调用失败或输出无法解析时 SHALL 标记失败并保留可审计原因，不得伪造分数；报告 MUST NOT 包含密钥或连接串。
+
+#### Scenario: 答案级评分不覆盖检索指标
+
+- **WHEN** 生成侧评估产出 Faithfulness / Answer Relevancy
+- **THEN** 检索层 Recall/Precision/MRR/NDCG@K MUST 保持原值
+- **AND** 报告 MUST 区分检索指标与答案级指标的来源与口径
+
+#### Scenario: judge 失败不伪造分数
+
+- **WHEN** judge 超时、报错或返回无法解析的评分
+- **THEN** 系统 SHALL 记录失败原因并跳过该题答案级评分
+- **AND** MUST NOT 以默认高分或猜测值填充
+
 ### Requirement: 8. 查询向量本地缓存
 
 评估链路 MUST 为查询向量提供本地缓存：同一问题集重复评估时 MUST 命中本地缓存复用查询向量，MUST NOT 为相同查询文本重复调用 embedding provider 消耗额度；缓存命中 SHALL 以查询文本与 embedding 模型标识为键保持确定性。同问题集在配置不变时二次运行，检索指标 MUST 与首次运行一致（结果可复现）。

@@ -1,0 +1,122 @@
+{
+	"schemaVersion": 1,
+	"checkpoint": "U0-baseline",
+	"capturedAt": "2026-11-28T14:49:38.720Z",
+	"gitCommit": "8d4b87059dc8744353a84f157cc3e3a63f40243a",
+	"datasetVersion": "f38a6d057dfe",
+	"configState": {
+		"top_k": 5,
+		"reranker": "noop/disabled",
+		"scoreThreshold": "off",
+		"embeddingModel": "@cf/baai/bge-m3",
+		"embeddingDimensions": 1024,
+		"candidateLimit": 5,
+		"rrfK": 60
+	},
+	"questionCount": 25,
+	"aggregations": [
+		{
+			"strategy": "lexical",
+			"goldLabeledQuestions": 20,
+			"final": {
+				"recallAtK": {
+					"5": 0,
+					"10": 0,
+					"30": 0
+				},
+				"precisionAtK": {
+					"5": 0,
+					"10": 0,
+					"30": 0
+				},
+				"mrrAtK": {
+					"5": 0,
+					"10": 0,
+					"30": 0
+				},
+				"ndcgAtK": {
+					"5": 0,
+					"10": 0,
+					"30": 0
+				}
+			}
+		},
+		{
+			"strategy": "vector",
+			"goldLabeledQuestions": 20,
+			"final": {
+				"recallAtK": {
+					"5": 0.85,
+					"10": 0.85,
+					"30": 0.85
+				},
+				"precisionAtK": {
+					"5": 0.22,
+					"10": 0.22,
+					"30": 0.22
+				},
+				"mrrAtK": {
+					"5": 0.85,
+					"10": 0.85,
+					"30": 0.85
+				},
+				"ndcgAtK": {
+					"5": 0.8213,
+					"10": 0.8213,
+					"30": 0.8213
+				}
+			}
+		},
+		{
+			"strategy": "hybrid",
+			"goldLabeledQuestions": 20,
+			"final": {
+				"recallAtK": {
+					"5": 0.85,
+					"10": 0.85,
+					"30": 0.85
+				},
+				"precisionAtK": {
+					"5": 0.22,
+					"10": 0.22,
+					"30": 0.22
+				},
+				"mrrAtK": {
+					"5": 0.85,
+					"10": 0.85,
+					"30": 0.85
+				},
+				"ndcgAtK": {
+					"5": 0.8213,
+					"10": 0.8213,
+					"30": 0.8213
+				}
+			}
+		}
+	],
+	"summaries": [
+		{
+			"strategy": "lexical",
+			"questionCount": 25,
+			"questionHitCount": 0,
+			"questionHitRate": 0,
+			"meanExpectedKeywordCoverage": 0
+		},
+		{
+			"strategy": "vector",
+			"questionCount": 25,
+			"questionHitCount": 2,
+			"questionHitRate": 0.08,
+			"meanExpectedKeywordCoverage": 0.04
+		},
+		{
+			"strategy": "hybrid",
+			"questionCount": 25,
+			"questionHitCount": 2,
+			"questionHitRate": 0.08,
+			"meanExpectedKeywordCoverage": 0.04
+		}
+	],
+	"sourceEvidence": "openspec/changes/2026-10-31-ai-rag-phase4/evidence/2026-11-28-u0-local-run1.json",
+	"notes": "metric 为每个 gold 标注题 goldMetrics.final 的算术平均；15 条 unanswerable 负样本无 goldMetrics，不进入 IR 均值，但计入 questionCount 与 summaries。"
+}

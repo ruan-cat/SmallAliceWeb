@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"timestamp": "2026-11-28T21:30:27.912Z",
+	"checkpoint": "U3-go-no-go-reopened",
+	"evidence": "evidence/2026-11-29-u3-generation-judge.json",
+	"data": {
+		"answerableQuestions": 20,
+		"scoredCount": 20,
+		"failedCount": 0,
+		"meanFaithfulness": 1,
+		"meanAnswerRelevancy": 0.95,
+		"perfectRelevancy": 17,
+		"partialRelevancy": 3,
+		"belowThresholdCount": 0,
+		"threshold": 0.7,
+		"judgeRequests": 20,
+		"judgeTokens": 54356
+	},
+	"verdict": "BLOCKED-有理据",
+	"rationale": "Answer Relevancy 均值 0.95 高于判据线 0.7；17/20 满分，3 题 2/3（0.667）均为「遗漏参考答案具体要点」而非答非所问；Faithfulness 全部 1.0（无幻觉）。4.1 判据要求「检索正常但答案相关性差」的系统性失效，实测不成立。按规则 4.2~4.6 保持 BLOCKED——但这次是有生成侧证据的 BLOCKED，不再是「无证据可判」。",
+	"nextOption": "如要解锁 4.2~4.6，需要把判据从 0.7 改为更严格口径（如单题 < 0.7 即触发）或另立 change 做答案完整性优化；属产品决策，不在本 change 自行修改判据。"
+}

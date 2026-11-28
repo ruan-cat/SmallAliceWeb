@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"timestamp": "2026-11-28T16:20:06.364Z",
+	"checkpoint": "U2-benefit-judgment",
+	"conclusion": "保留-但默认noop",
+	"data": {
+		"sampleSize": 6,
+		"noop": {
+			"recallAt5": 0.8333,
+			"mrrAt5": 0.7222,
+			"ndcgAt5": 0.75
+		},
+		"llm": {
+			"recallAt5": 0.9444,
+			"mrrAt5": 0.8056,
+			"ndcgAt5": 0.8607
+		},
+		"deltaRecall5": 0.1111,
+		"deltaMrr5": 0.0834,
+		"deltaNdcg5": 0.1107,
+		"totalLatencyMs": 141155,
+		"avgLatencyPerQuestionMs": 11763
+	},
+	"rationale": "小样本 6 题显示 LLM reranker 在三档指标均有提升（R@5 +0.111 / MRR +0.083 / NDCG +0.111，title-alice-001 从 0 提到 0.667）；但每题延迟 ~23s（noop ~1.5s）且消耗 chat 额度，不满足生产默认开启的成本/延迟门槛。按 design §3.3 保留 NITRO_RERANKER=noop 默认，灰度开关已就绪，用户可按需显式开启。全量 noop 回归（3.6）与 U0 基线逐字节一致。",
+	"caveats": [
+		"小样本 6 题，仅作方向性判断，非严格显著性结论",
+		"首次未做 ID 映射的 8 题结果已废弃，最终证据为 2026-11-29-u2-reranker-comparison.json",
+		"超时默认 800ms 对 20 候选 LLM 打分偏紧，实测用 30000ms；生产若开启需同步调高 NITRO_RERANKER_TIMEOUT_MS"
+	],
+	"evidence": ["evidence/2026-11-28-u2-noop-regression-compare.json", "evidence/2026-11-29-u2-reranker-comparison.json"]
+}

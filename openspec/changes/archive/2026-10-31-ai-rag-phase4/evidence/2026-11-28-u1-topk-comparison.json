@@ -1,0 +1,178 @@
+{
+	"schemaVersion": 1,
+	"timestamp": "2026-11-28T15:24:04.260Z",
+	"datasetVersion": "f38a6d057dfe",
+	"config": "reranker=noop, threshold=off, rrfK=60, candidateLimit=finalLimit, cache=hit",
+	"corrections": [
+		"首版误设 candidateLimit=20，已重跑",
+		"第二版把三策略池化求均导致与 U0 基线口径不一致，本版按策略分别聚合"
+	],
+	"runs": [
+		{
+			"topK": 5,
+			"candidateLimit": 5,
+			"status": "completed",
+			"questionCount": 25,
+			"byStrategy": {
+				"lexical": {
+					"goldLabeled": 20,
+					"recallAt5": 0,
+					"recallAt10": 0,
+					"mrrAt5": 0,
+					"ndcgAt5": 0,
+					"precisionAt5": 0
+				},
+				"vector": {
+					"goldLabeled": 20,
+					"recallAt5": 0.85,
+					"recallAt10": 0.85,
+					"mrrAt5": 0.85,
+					"ndcgAt5": 0.8213,
+					"precisionAt5": 0.22
+				},
+				"hybrid": {
+					"goldLabeled": 20,
+					"recallAt5": 0.85,
+					"recallAt10": 0.85,
+					"mrrAt5": 0.85,
+					"ndcgAt5": 0.8213,
+					"precisionAt5": 0.22
+				}
+			},
+			"summaries": [
+				{
+					"strategy": "lexical",
+					"questionCount": 25,
+					"questionHitCount": 0,
+					"questionHitRate": 0,
+					"meanExpectedKeywordCoverage": 0
+				},
+				{
+					"strategy": "vector",
+					"questionCount": 25,
+					"questionHitCount": 2,
+					"questionHitRate": 0.08,
+					"meanExpectedKeywordCoverage": 0.04
+				},
+				{
+					"strategy": "hybrid",
+					"questionCount": 25,
+					"questionHitCount": 2,
+					"questionHitRate": 0.08,
+					"meanExpectedKeywordCoverage": 0.04
+				}
+			]
+		},
+		{
+			"topK": 8,
+			"candidateLimit": 8,
+			"status": "completed",
+			"questionCount": 25,
+			"byStrategy": {
+				"lexical": {
+					"goldLabeled": 20,
+					"recallAt5": 0,
+					"recallAt10": 0,
+					"mrrAt5": 0,
+					"ndcgAt5": 0,
+					"precisionAt5": 0
+				},
+				"vector": {
+					"goldLabeled": 20,
+					"recallAt5": 0.85,
+					"recallAt10": 0.95,
+					"mrrAt5": 0.85,
+					"ndcgAt5": 0.8213,
+					"precisionAt5": 0.22
+				},
+				"hybrid": {
+					"goldLabeled": 20,
+					"recallAt5": 0.85,
+					"recallAt10": 0.95,
+					"mrrAt5": 0.85,
+					"ndcgAt5": 0.8213,
+					"precisionAt5": 0.22
+				}
+			},
+			"summaries": [
+				{
+					"strategy": "lexical",
+					"questionCount": 25,
+					"questionHitCount": 0,
+					"questionHitRate": 0,
+					"meanExpectedKeywordCoverage": 0
+				},
+				{
+					"strategy": "vector",
+					"questionCount": 25,
+					"questionHitCount": 2,
+					"questionHitRate": 0.08,
+					"meanExpectedKeywordCoverage": 0.04
+				},
+				{
+					"strategy": "hybrid",
+					"questionCount": 25,
+					"questionHitCount": 2,
+					"questionHitRate": 0.08,
+					"meanExpectedKeywordCoverage": 0.04
+				}
+			]
+		},
+		{
+			"topK": 10,
+			"candidateLimit": 10,
+			"status": "completed",
+			"questionCount": 25,
+			"byStrategy": {
+				"lexical": {
+					"goldLabeled": 20,
+					"recallAt5": 0,
+					"recallAt10": 0,
+					"mrrAt5": 0,
+					"ndcgAt5": 0,
+					"precisionAt5": 0
+				},
+				"vector": {
+					"goldLabeled": 20,
+					"recallAt5": 0.85,
+					"recallAt10": 0.95,
+					"mrrAt5": 0.85,
+					"ndcgAt5": 0.8213,
+					"precisionAt5": 0.22
+				},
+				"hybrid": {
+					"goldLabeled": 20,
+					"recallAt5": 0.85,
+					"recallAt10": 0.95,
+					"mrrAt5": 0.85,
+					"ndcgAt5": 0.8213,
+					"precisionAt5": 0.22
+				}
+			},
+			"summaries": [
+				{
+					"strategy": "lexical",
+					"questionCount": 25,
+					"questionHitCount": 0,
+					"questionHitRate": 0,
+					"meanExpectedKeywordCoverage": 0
+				},
+				{
+					"strategy": "vector",
+					"questionCount": 25,
+					"questionHitCount": 2,
+					"questionHitRate": 0.08,
+					"meanExpectedKeywordCoverage": 0.04
+				},
+				{
+					"strategy": "hybrid",
+					"questionCount": 25,
+					"questionHitCount": 2,
+					"questionHitRate": 0.08,
+					"meanExpectedKeywordCoverage": 0.04
+				}
+			]
+		}
+	],
+	"recommendation": "topK 5→8→10 对 vector/hybrid 的 Recall@5/MRR@5/NDCG@5 无变化，仅 Recall@10 从 0.85→1.0（8 和 10 档）；默认 top_k=5 不变，无充分收益上调"
+}

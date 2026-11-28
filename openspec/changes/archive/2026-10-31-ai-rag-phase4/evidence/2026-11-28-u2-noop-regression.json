@@ -1,0 +1,5308 @@
+{
+	"schemaVersion": 1,
+	"mode": "local",
+	"status": "completed",
+	"exitCode": 0,
+	"questionCount": 25,
+	"configVersion": "ai-rag-phase3",
+	"report": {
+		"schemaVersion": 1,
+		"questionCount": 25,
+		"results": [
+			{
+				"questionId": "title-alice-001",
+				"category": "标题型实体",
+				"strategy": "lexical",
+				"retrievedIds": [],
+				"matchedKeywords": [],
+				"missingKeywords": ["小爱丽丝与人类区别不大", "小爱丽丝拥有奇特科技"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [],
+				"finalIds": [],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					},
+					"final": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "title-alice-001",
+				"category": "标题型实体",
+				"strategy": "vector",
+				"retrievedIds": [
+					"926bacc2cc675e158baf5663626528f51a344e6fc70ce956ce624521bc4ffef6",
+					"e3e88e068cb94c55b67976ece1578d3c6abbf44cd248f858cd8bf591404d0887",
+					"8abc2f1b0b3fbc0a60e6a5912ba740d8ad5dfa56b1e3f41a13ebaaa5e2339a83",
+					"9b6a81b9413142b4c9f8fb6c7bfa8413c95cd4cf106c3a7de9e9fa06ad2a5e65",
+					"20e0d0826715c7a028e3c77f53d05fbaca2b8171441f864bd84ddda5e0f8e9fb"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["小爱丽丝与人类区别不大", "小爱丽丝拥有奇特科技"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"926bacc2cc675e158baf5663626528f51a344e6fc70ce956ce624521bc4ffef6",
+					"e3e88e068cb94c55b67976ece1578d3c6abbf44cd248f858cd8bf591404d0887",
+					"8abc2f1b0b3fbc0a60e6a5912ba740d8ad5dfa56b1e3f41a13ebaaa5e2339a83",
+					"9b6a81b9413142b4c9f8fb6c7bfa8413c95cd4cf106c3a7de9e9fa06ad2a5e65",
+					"20e0d0826715c7a028e3c77f53d05fbaca2b8171441f864bd84ddda5e0f8e9fb"
+				],
+				"finalIds": [
+					"926bacc2cc675e158baf5663626528f51a344e6fc70ce956ce624521bc4ffef6",
+					"e3e88e068cb94c55b67976ece1578d3c6abbf44cd248f858cd8bf591404d0887",
+					"8abc2f1b0b3fbc0a60e6a5912ba740d8ad5dfa56b1e3f41a13ebaaa5e2339a83",
+					"9b6a81b9413142b4c9f8fb6c7bfa8413c95cd4cf106c3a7de9e9fa06ad2a5e65",
+					"20e0d0826715c7a028e3c77f53d05fbaca2b8171441f864bd84ddda5e0f8e9fb"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#56",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#0",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#51",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#44",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#50"
+						],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#56",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#0",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#51",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#44",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#50"
+						],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "title-alice-001",
+				"category": "标题型实体",
+				"strategy": "hybrid",
+				"retrievedIds": [
+					"926bacc2cc675e158baf5663626528f51a344e6fc70ce956ce624521bc4ffef6",
+					"e3e88e068cb94c55b67976ece1578d3c6abbf44cd248f858cd8bf591404d0887",
+					"8abc2f1b0b3fbc0a60e6a5912ba740d8ad5dfa56b1e3f41a13ebaaa5e2339a83",
+					"9b6a81b9413142b4c9f8fb6c7bfa8413c95cd4cf106c3a7de9e9fa06ad2a5e65",
+					"20e0d0826715c7a028e3c77f53d05fbaca2b8171441f864bd84ddda5e0f8e9fb"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["小爱丽丝与人类区别不大", "小爱丽丝拥有奇特科技"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"926bacc2cc675e158baf5663626528f51a344e6fc70ce956ce624521bc4ffef6",
+					"e3e88e068cb94c55b67976ece1578d3c6abbf44cd248f858cd8bf591404d0887",
+					"8abc2f1b0b3fbc0a60e6a5912ba740d8ad5dfa56b1e3f41a13ebaaa5e2339a83",
+					"9b6a81b9413142b4c9f8fb6c7bfa8413c95cd4cf106c3a7de9e9fa06ad2a5e65",
+					"20e0d0826715c7a028e3c77f53d05fbaca2b8171441f864bd84ddda5e0f8e9fb"
+				],
+				"finalIds": [
+					"926bacc2cc675e158baf5663626528f51a344e6fc70ce956ce624521bc4ffef6",
+					"e3e88e068cb94c55b67976ece1578d3c6abbf44cd248f858cd8bf591404d0887",
+					"8abc2f1b0b3fbc0a60e6a5912ba740d8ad5dfa56b1e3f41a13ebaaa5e2339a83",
+					"9b6a81b9413142b4c9f8fb6c7bfa8413c95cd4cf106c3a7de9e9fa06ad2a5e65",
+					"20e0d0826715c7a028e3c77f53d05fbaca2b8171441f864bd84ddda5e0f8e9fb"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#56",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#0",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#51",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#44",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#50"
+						],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#56",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#0",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#51",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#44",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#50"
+						],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-002",
+				"category": "基本定义",
+				"strategy": "lexical",
+				"retrievedIds": [],
+				"matchedKeywords": [],
+				"missingKeywords": ["作用域指插件的作用范围", "不同作用域的插件互不干扰"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [],
+				"finalIds": [],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					},
+					"final": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-002",
+				"category": "基本定义",
+				"strategy": "vector",
+				"retrievedIds": [
+					"e88773754d3bcd350046d25116e663c47c2f2389c9bee0d036711b4b36fc4094",
+					"a2f9a53e55d2509899ff31f03702969d70f742b2d6e5ee7e3f1a7dd47b5e268e",
+					"8381fb7adfcc3b315935a24b83bb547b991f3a186b2325b61b4d8558e41c846e",
+					"17156755e971de0855cb740ff79845daae3c39aa52f8dc6740251a0f632d34ba",
+					"7bdd44428a2062642af6db1181966347e9209f20afc1b86e9aa839d016664716"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["作用域指插件的作用范围", "不同作用域的插件互不干扰"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"e88773754d3bcd350046d25116e663c47c2f2389c9bee0d036711b4b36fc4094",
+					"a2f9a53e55d2509899ff31f03702969d70f742b2d6e5ee7e3f1a7dd47b5e268e",
+					"8381fb7adfcc3b315935a24b83bb547b991f3a186b2325b61b4d8558e41c846e",
+					"17156755e971de0855cb740ff79845daae3c39aa52f8dc6740251a0f632d34ba",
+					"7bdd44428a2062642af6db1181966347e9209f20afc1b86e9aa839d016664716"
+				],
+				"finalIds": [
+					"e88773754d3bcd350046d25116e663c47c2f2389c9bee0d036711b4b36fc4094",
+					"a2f9a53e55d2509899ff31f03702969d70f742b2d6e5ee7e3f1a7dd47b5e268e",
+					"8381fb7adfcc3b315935a24b83bb547b991f3a186b2325b61b4d8558e41c846e",
+					"17156755e971de0855cb740ff79845daae3c39aa52f8dc6740251a0f632d34ba",
+					"7bdd44428a2062642af6db1181966347e9209f20afc1b86e9aa839d016664716"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/插件详细手册/0.基本定义/作用域.md#0",
+							"docs/docx/插件详细手册/0.基本定义/作用域.md#1",
+							"docs/docx/插件详细手册/0.基本定义/插件类型.md#9",
+							"docs/docx/插件详细手册/0.基本定义/界面.md#29",
+							"docs/docx/插件详细手册/0.基本定义/兼容性.md#1"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.4,
+							"10": 0.4,
+							"30": 0.4
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/插件详细手册/0.基本定义/作用域.md#0",
+							"docs/docx/插件详细手册/0.基本定义/作用域.md#1",
+							"docs/docx/插件详细手册/0.基本定义/插件类型.md#9",
+							"docs/docx/插件详细手册/0.基本定义/界面.md#29",
+							"docs/docx/插件详细手册/0.基本定义/兼容性.md#1"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.4,
+							"10": 0.4,
+							"30": 0.4
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-002",
+				"category": "基本定义",
+				"strategy": "hybrid",
+				"retrievedIds": [
+					"e88773754d3bcd350046d25116e663c47c2f2389c9bee0d036711b4b36fc4094",
+					"a2f9a53e55d2509899ff31f03702969d70f742b2d6e5ee7e3f1a7dd47b5e268e",
+					"8381fb7adfcc3b315935a24b83bb547b991f3a186b2325b61b4d8558e41c846e",
+					"17156755e971de0855cb740ff79845daae3c39aa52f8dc6740251a0f632d34ba",
+					"7bdd44428a2062642af6db1181966347e9209f20afc1b86e9aa839d016664716"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["作用域指插件的作用范围", "不同作用域的插件互不干扰"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"e88773754d3bcd350046d25116e663c47c2f2389c9bee0d036711b4b36fc4094",
+					"a2f9a53e55d2509899ff31f03702969d70f742b2d6e5ee7e3f1a7dd47b5e268e",
+					"8381fb7adfcc3b315935a24b83bb547b991f3a186b2325b61b4d8558e41c846e",
+					"17156755e971de0855cb740ff79845daae3c39aa52f8dc6740251a0f632d34ba",
+					"7bdd44428a2062642af6db1181966347e9209f20afc1b86e9aa839d016664716"
+				],
+				"finalIds": [
+					"e88773754d3bcd350046d25116e663c47c2f2389c9bee0d036711b4b36fc4094",
+					"a2f9a53e55d2509899ff31f03702969d70f742b2d6e5ee7e3f1a7dd47b5e268e",
+					"8381fb7adfcc3b315935a24b83bb547b991f3a186b2325b61b4d8558e41c846e",
+					"17156755e971de0855cb740ff79845daae3c39aa52f8dc6740251a0f632d34ba",
+					"7bdd44428a2062642af6db1181966347e9209f20afc1b86e9aa839d016664716"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/插件详细手册/0.基本定义/作用域.md#0",
+							"docs/docx/插件详细手册/0.基本定义/作用域.md#1",
+							"docs/docx/插件详细手册/0.基本定义/插件类型.md#9",
+							"docs/docx/插件详细手册/0.基本定义/界面.md#29",
+							"docs/docx/插件详细手册/0.基本定义/兼容性.md#1"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.4,
+							"10": 0.4,
+							"30": 0.4
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/插件详细手册/0.基本定义/作用域.md#0",
+							"docs/docx/插件详细手册/0.基本定义/作用域.md#1",
+							"docs/docx/插件详细手册/0.基本定义/插件类型.md#9",
+							"docs/docx/插件详细手册/0.基本定义/界面.md#29",
+							"docs/docx/插件详细手册/0.基本定义/兼容性.md#1"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.4,
+							"10": 0.4,
+							"30": 0.4
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-003",
+				"category": "基本定义",
+				"strategy": "lexical",
+				"retrievedIds": [],
+				"matchedKeywords": [],
+				"missingKeywords": ["界面类型分为战斗、地图、菜单", "作用域分为战斗界面、地图界面、菜单界面"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [],
+				"finalIds": [],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					},
+					"final": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-003",
+				"category": "基本定义",
+				"strategy": "vector",
+				"retrievedIds": [
+					"884edae35acb05bc0ffa2995039b86dba7b64a0dc09826dbfb96f3a3aee09863",
+					"65d1a6af00f3c82fc3466ea85566261a6027648bef7055b01ef5a67b0e80d203",
+					"a2f9a53e55d2509899ff31f03702969d70f742b2d6e5ee7e3f1a7dd47b5e268e",
+					"9316ce143b623e9049cd987ed644a78bf34ce5d36a31d34260b6ef164c4cf772",
+					"c9931371e54d4482c67e3b5b86c93f337a8bf129a204fabe0d3ecaebc2a4efaf"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["界面类型分为战斗、地图、菜单", "作用域分为战斗界面、地图界面、菜单界面"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"884edae35acb05bc0ffa2995039b86dba7b64a0dc09826dbfb96f3a3aee09863",
+					"65d1a6af00f3c82fc3466ea85566261a6027648bef7055b01ef5a67b0e80d203",
+					"a2f9a53e55d2509899ff31f03702969d70f742b2d6e5ee7e3f1a7dd47b5e268e",
+					"9316ce143b623e9049cd987ed644a78bf34ce5d36a31d34260b6ef164c4cf772",
+					"c9931371e54d4482c67e3b5b86c93f337a8bf129a204fabe0d3ecaebc2a4efaf"
+				],
+				"finalIds": [
+					"884edae35acb05bc0ffa2995039b86dba7b64a0dc09826dbfb96f3a3aee09863",
+					"65d1a6af00f3c82fc3466ea85566261a6027648bef7055b01ef5a67b0e80d203",
+					"a2f9a53e55d2509899ff31f03702969d70f742b2d6e5ee7e3f1a7dd47b5e268e",
+					"9316ce143b623e9049cd987ed644a78bf34ce5d36a31d34260b6ef164c4cf772",
+					"c9931371e54d4482c67e3b5b86c93f337a8bf129a204fabe0d3ecaebc2a4efaf"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#17",
+							"docs/docx/萌新索引（必看）.md#29",
+							"docs/docx/插件详细手册/0.基本定义/作用域.md#1",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#20",
+							"docs/docx/插件详细手册/99.插件开发教程/工具箱/给脚本开发者的建议.md#20"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 0.3333333333333333,
+							"10": 0.3333333333333333,
+							"30": 0.3333333333333333
+						},
+						"ndcgAtK": {
+							"5": 0.5,
+							"10": 0.5,
+							"30": 0.5
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#17",
+							"docs/docx/萌新索引（必看）.md#29",
+							"docs/docx/插件详细手册/0.基本定义/作用域.md#1",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#20",
+							"docs/docx/插件详细手册/99.插件开发教程/工具箱/给脚本开发者的建议.md#20"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 0.3333333333333333,
+							"10": 0.3333333333333333,
+							"30": 0.3333333333333333
+						},
+						"ndcgAtK": {
+							"5": 0.5,
+							"10": 0.5,
+							"30": 0.5
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-003",
+				"category": "基本定义",
+				"strategy": "hybrid",
+				"retrievedIds": [
+					"884edae35acb05bc0ffa2995039b86dba7b64a0dc09826dbfb96f3a3aee09863",
+					"65d1a6af00f3c82fc3466ea85566261a6027648bef7055b01ef5a67b0e80d203",
+					"a2f9a53e55d2509899ff31f03702969d70f742b2d6e5ee7e3f1a7dd47b5e268e",
+					"9316ce143b623e9049cd987ed644a78bf34ce5d36a31d34260b6ef164c4cf772",
+					"c9931371e54d4482c67e3b5b86c93f337a8bf129a204fabe0d3ecaebc2a4efaf"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["界面类型分为战斗、地图、菜单", "作用域分为战斗界面、地图界面、菜单界面"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"884edae35acb05bc0ffa2995039b86dba7b64a0dc09826dbfb96f3a3aee09863",
+					"65d1a6af00f3c82fc3466ea85566261a6027648bef7055b01ef5a67b0e80d203",
+					"a2f9a53e55d2509899ff31f03702969d70f742b2d6e5ee7e3f1a7dd47b5e268e",
+					"9316ce143b623e9049cd987ed644a78bf34ce5d36a31d34260b6ef164c4cf772",
+					"c9931371e54d4482c67e3b5b86c93f337a8bf129a204fabe0d3ecaebc2a4efaf"
+				],
+				"finalIds": [
+					"884edae35acb05bc0ffa2995039b86dba7b64a0dc09826dbfb96f3a3aee09863",
+					"65d1a6af00f3c82fc3466ea85566261a6027648bef7055b01ef5a67b0e80d203",
+					"a2f9a53e55d2509899ff31f03702969d70f742b2d6e5ee7e3f1a7dd47b5e268e",
+					"9316ce143b623e9049cd987ed644a78bf34ce5d36a31d34260b6ef164c4cf772",
+					"c9931371e54d4482c67e3b5b86c93f337a8bf129a204fabe0d3ecaebc2a4efaf"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#17",
+							"docs/docx/萌新索引（必看）.md#29",
+							"docs/docx/插件详细手册/0.基本定义/作用域.md#1",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#20",
+							"docs/docx/插件详细手册/99.插件开发教程/工具箱/给脚本开发者的建议.md#20"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 0.3333333333333333,
+							"10": 0.3333333333333333,
+							"30": 0.3333333333333333
+						},
+						"ndcgAtK": {
+							"5": 0.5,
+							"10": 0.5,
+							"30": 0.5
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#17",
+							"docs/docx/萌新索引（必看）.md#29",
+							"docs/docx/插件详细手册/0.基本定义/作用域.md#1",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#20",
+							"docs/docx/插件详细手册/99.插件开发教程/工具箱/给脚本开发者的建议.md#20"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 0.3333333333333333,
+							"10": 0.3333333333333333,
+							"30": 0.3333333333333333
+						},
+						"ndcgAtK": {
+							"5": 0.5,
+							"10": 0.5,
+							"30": 0.5
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-004",
+				"category": "FAQ 报错",
+				"strategy": "lexical",
+				"retrievedIds": [],
+				"matchedKeywords": [],
+				"missingKeywords": ["Fail to load 说明文件名配置不对", "按路径加上图片即可"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [],
+				"finalIds": [],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					},
+					"final": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-004",
+				"category": "FAQ 报错",
+				"strategy": "vector",
+				"retrievedIds": [
+					"75465f182dde56cc787ef98cc1ba49d5759bb5aea982b1bfe59db94bcd0a28b3",
+					"eedb3f3d5309c2ed8bfafec760147d57df56e1dcb32a3bded2abdf13191656b0",
+					"1a7c92e1456b878c2a2a19adf873047043ca05617a89d823bab165c1c25b472a",
+					"05affe893552e8ef262f3bee53d63a5726736887c20dbd46bdb73f52e727241a",
+					"c87d1d62ef7ad718a9a1588d166b615d1e5768394d1fb34bab016b9d07d3da45"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["Fail to load 说明文件名配置不对", "按路径加上图片即可"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"75465f182dde56cc787ef98cc1ba49d5759bb5aea982b1bfe59db94bcd0a28b3",
+					"eedb3f3d5309c2ed8bfafec760147d57df56e1dcb32a3bded2abdf13191656b0",
+					"1a7c92e1456b878c2a2a19adf873047043ca05617a89d823bab165c1c25b472a",
+					"05affe893552e8ef262f3bee53d63a5726736887c20dbd46bdb73f52e727241a",
+					"c87d1d62ef7ad718a9a1588d166b615d1e5768394d1fb34bab016b9d07d3da45"
+				],
+				"finalIds": [
+					"75465f182dde56cc787ef98cc1ba49d5759bb5aea982b1bfe59db94bcd0a28b3",
+					"eedb3f3d5309c2ed8bfafec760147d57df56e1dcb32a3bded2abdf13191656b0",
+					"1a7c92e1456b878c2a2a19adf873047043ca05617a89d823bab165c1c25b472a",
+					"05affe893552e8ef262f3bee53d63a5726736887c20dbd46bdb73f52e727241a",
+					"c87d1d62ef7ad718a9a1588d166b615d1e5768394d1fb34bab016b9d07d3da45"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#0",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#0",
+							"docs/docx/插件详细手册/21.管理器/游戏部署说明（浏览器）.md#32",
+							"docs/docx/插件详细手册/21.管理器/游戏部署说明（浏览器）.md#12",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#3"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#0",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#0",
+							"docs/docx/插件详细手册/21.管理器/游戏部署说明（浏览器）.md#32",
+							"docs/docx/插件详细手册/21.管理器/游戏部署说明（浏览器）.md#12",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#3"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-004",
+				"category": "FAQ 报错",
+				"strategy": "hybrid",
+				"retrievedIds": [
+					"75465f182dde56cc787ef98cc1ba49d5759bb5aea982b1bfe59db94bcd0a28b3",
+					"eedb3f3d5309c2ed8bfafec760147d57df56e1dcb32a3bded2abdf13191656b0",
+					"1a7c92e1456b878c2a2a19adf873047043ca05617a89d823bab165c1c25b472a",
+					"05affe893552e8ef262f3bee53d63a5726736887c20dbd46bdb73f52e727241a",
+					"c87d1d62ef7ad718a9a1588d166b615d1e5768394d1fb34bab016b9d07d3da45"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["Fail to load 说明文件名配置不对", "按路径加上图片即可"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"75465f182dde56cc787ef98cc1ba49d5759bb5aea982b1bfe59db94bcd0a28b3",
+					"eedb3f3d5309c2ed8bfafec760147d57df56e1dcb32a3bded2abdf13191656b0",
+					"1a7c92e1456b878c2a2a19adf873047043ca05617a89d823bab165c1c25b472a",
+					"05affe893552e8ef262f3bee53d63a5726736887c20dbd46bdb73f52e727241a",
+					"c87d1d62ef7ad718a9a1588d166b615d1e5768394d1fb34bab016b9d07d3da45"
+				],
+				"finalIds": [
+					"75465f182dde56cc787ef98cc1ba49d5759bb5aea982b1bfe59db94bcd0a28b3",
+					"eedb3f3d5309c2ed8bfafec760147d57df56e1dcb32a3bded2abdf13191656b0",
+					"1a7c92e1456b878c2a2a19adf873047043ca05617a89d823bab165c1c25b472a",
+					"05affe893552e8ef262f3bee53d63a5726736887c20dbd46bdb73f52e727241a",
+					"c87d1d62ef7ad718a9a1588d166b615d1e5768394d1fb34bab016b9d07d3da45"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#0",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#0",
+							"docs/docx/插件详细手册/21.管理器/游戏部署说明（浏览器）.md#32",
+							"docs/docx/插件详细手册/21.管理器/游戏部署说明（浏览器）.md#12",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#3"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#0",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#0",
+							"docs/docx/插件详细手册/21.管理器/游戏部署说明（浏览器）.md#32",
+							"docs/docx/插件详细手册/21.管理器/游戏部署说明（浏览器）.md#12",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#3"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-005",
+				"category": "FAQ 报错",
+				"strategy": "lexical",
+				"retrievedIds": [],
+				"matchedKeywords": [],
+				"missingKeywords": ["原因是旧存档没有插件数据空间", "删除旧存档即可"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [],
+				"finalIds": [],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					},
+					"final": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-005",
+				"category": "FAQ 报错",
+				"strategy": "vector",
+				"retrievedIds": [
+					"757b24182de83b5987011f7d209e66270499a927f6c1b28e5f11d9f8cc4fb39e",
+					"d76596bce7a86fa5efe89f132a05253ae2d9d6a5235b115233f4e901cf09387b",
+					"c87d1d62ef7ad718a9a1588d166b615d1e5768394d1fb34bab016b9d07d3da45",
+					"d5e8c36fec9eecd9d17a636b321e2f11dc6b25e529c522288433f3225f45e7ce",
+					"d94e55cfe9f852020e07d68975756b721bbdf6163df1f077689e9ac776cc7de3"
+				],
+				"matchedKeywords": ["删除旧存档即可"],
+				"missingKeywords": ["原因是旧存档没有插件数据空间"],
+				"hasExpectedKeyword": true,
+				"expectedKeywordCoverage": 0.5,
+				"candidateIds": [
+					"757b24182de83b5987011f7d209e66270499a927f6c1b28e5f11d9f8cc4fb39e",
+					"d76596bce7a86fa5efe89f132a05253ae2d9d6a5235b115233f4e901cf09387b",
+					"c87d1d62ef7ad718a9a1588d166b615d1e5768394d1fb34bab016b9d07d3da45",
+					"d5e8c36fec9eecd9d17a636b321e2f11dc6b25e529c522288433f3225f45e7ce",
+					"d94e55cfe9f852020e07d68975756b721bbdf6163df1f077689e9ac776cc7de3"
+				],
+				"finalIds": [
+					"757b24182de83b5987011f7d209e66270499a927f6c1b28e5f11d9f8cc4fb39e",
+					"d76596bce7a86fa5efe89f132a05253ae2d9d6a5235b115233f4e901cf09387b",
+					"c87d1d62ef7ad718a9a1588d166b615d1e5768394d1fb34bab016b9d07d3da45",
+					"d5e8c36fec9eecd9d17a636b321e2f11dc6b25e529c522288433f3225f45e7ce",
+					"d94e55cfe9f852020e07d68975756b721bbdf6163df1f077689e9ac776cc7de3"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#1",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#2",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#3",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#4",
+							"docs/docx/插件详细手册/99.插件开发教程/a.初步尝试 - 修改存档上限/修改存档上限.md#16"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.4,
+							"10": 0.4,
+							"30": 0.4
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#1",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#2",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#3",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#4",
+							"docs/docx/插件详细手册/99.插件开发教程/a.初步尝试 - 修改存档上限/修改存档上限.md#16"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.4,
+							"10": 0.4,
+							"30": 0.4
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-005",
+				"category": "FAQ 报错",
+				"strategy": "hybrid",
+				"retrievedIds": [
+					"757b24182de83b5987011f7d209e66270499a927f6c1b28e5f11d9f8cc4fb39e",
+					"d76596bce7a86fa5efe89f132a05253ae2d9d6a5235b115233f4e901cf09387b",
+					"c87d1d62ef7ad718a9a1588d166b615d1e5768394d1fb34bab016b9d07d3da45",
+					"d5e8c36fec9eecd9d17a636b321e2f11dc6b25e529c522288433f3225f45e7ce",
+					"d94e55cfe9f852020e07d68975756b721bbdf6163df1f077689e9ac776cc7de3"
+				],
+				"matchedKeywords": ["删除旧存档即可"],
+				"missingKeywords": ["原因是旧存档没有插件数据空间"],
+				"hasExpectedKeyword": true,
+				"expectedKeywordCoverage": 0.5,
+				"candidateIds": [
+					"757b24182de83b5987011f7d209e66270499a927f6c1b28e5f11d9f8cc4fb39e",
+					"d76596bce7a86fa5efe89f132a05253ae2d9d6a5235b115233f4e901cf09387b",
+					"c87d1d62ef7ad718a9a1588d166b615d1e5768394d1fb34bab016b9d07d3da45",
+					"d5e8c36fec9eecd9d17a636b321e2f11dc6b25e529c522288433f3225f45e7ce",
+					"d94e55cfe9f852020e07d68975756b721bbdf6163df1f077689e9ac776cc7de3"
+				],
+				"finalIds": [
+					"757b24182de83b5987011f7d209e66270499a927f6c1b28e5f11d9f8cc4fb39e",
+					"d76596bce7a86fa5efe89f132a05253ae2d9d6a5235b115233f4e901cf09387b",
+					"c87d1d62ef7ad718a9a1588d166b615d1e5768394d1fb34bab016b9d07d3da45",
+					"d5e8c36fec9eecd9d17a636b321e2f11dc6b25e529c522288433f3225f45e7ce",
+					"d94e55cfe9f852020e07d68975756b721bbdf6163df1f077689e9ac776cc7de3"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#1",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#2",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#3",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#4",
+							"docs/docx/插件详细手册/99.插件开发教程/a.初步尝试 - 修改存档上限/修改存档上限.md#16"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.4,
+							"10": 0.4,
+							"30": 0.4
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#1",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#2",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#3",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#4",
+							"docs/docx/插件详细手册/99.插件开发教程/a.初步尝试 - 修改存档上限/修改存档上限.md#16"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.4,
+							"10": 0.4,
+							"30": 0.4
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-006",
+				"category": "FAQ 部署",
+				"strategy": "lexical",
+				"retrievedIds": [],
+				"matchedKeywords": [],
+				"missingKeywords": ["文件名含 # 号会导致部署失败", "资源文件夹下含快捷方式会导致部署失败"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [],
+				"finalIds": [],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					},
+					"final": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-006",
+				"category": "FAQ 部署",
+				"strategy": "vector",
+				"retrievedIds": [
+					"e8045a9d0bf588ebb8750b31a9d89e4ed3507820de3ed783c0af2e5d3e17a30c",
+					"7a8ec21855f2f813399cda02854df318a987ff873beda11e9878fd8deb4f9959",
+					"d2fb918a7d45a1b558dc4ce8f29499423bfd765032a12bacc0fd74517d9e77ff",
+					"2593c3b9b73a13ab9d5db9b3e62d0ca768da87efa36b0b68d09de89a8bb18e83",
+					"fe813f63366fdef9b5522a5735fe1a2c50898637d88ceedb40ba2ac400a19b39"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["文件名含 # 号会导致部署失败", "资源文件夹下含快捷方式会导致部署失败"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"e8045a9d0bf588ebb8750b31a9d89e4ed3507820de3ed783c0af2e5d3e17a30c",
+					"7a8ec21855f2f813399cda02854df318a987ff873beda11e9878fd8deb4f9959",
+					"d2fb918a7d45a1b558dc4ce8f29499423bfd765032a12bacc0fd74517d9e77ff",
+					"2593c3b9b73a13ab9d5db9b3e62d0ca768da87efa36b0b68d09de89a8bb18e83",
+					"fe813f63366fdef9b5522a5735fe1a2c50898637d88ceedb40ba2ac400a19b39"
+				],
+				"finalIds": [
+					"e8045a9d0bf588ebb8750b31a9d89e4ed3507820de3ed783c0af2e5d3e17a30c",
+					"7a8ec21855f2f813399cda02854df318a987ff873beda11e9878fd8deb4f9959",
+					"d2fb918a7d45a1b558dc4ce8f29499423bfd765032a12bacc0fd74517d9e77ff",
+					"2593c3b9b73a13ab9d5db9b3e62d0ca768da87efa36b0b68d09de89a8bb18e83",
+					"fe813f63366fdef9b5522a5735fe1a2c50898637d88ceedb40ba2ac400a19b39"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#9",
+							"docs/docx/rmmv软件版本（必看）.md#17",
+							"docs/docx/rmmv软件版本（必看）.md#14",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#7",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#15"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#9",
+							"docs/docx/rmmv软件版本（必看）.md#17",
+							"docs/docx/rmmv软件版本（必看）.md#14",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#7",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#15"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-006",
+				"category": "FAQ 部署",
+				"strategy": "hybrid",
+				"retrievedIds": [
+					"e8045a9d0bf588ebb8750b31a9d89e4ed3507820de3ed783c0af2e5d3e17a30c",
+					"7a8ec21855f2f813399cda02854df318a987ff873beda11e9878fd8deb4f9959",
+					"d2fb918a7d45a1b558dc4ce8f29499423bfd765032a12bacc0fd74517d9e77ff",
+					"2593c3b9b73a13ab9d5db9b3e62d0ca768da87efa36b0b68d09de89a8bb18e83",
+					"fe813f63366fdef9b5522a5735fe1a2c50898637d88ceedb40ba2ac400a19b39"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["文件名含 # 号会导致部署失败", "资源文件夹下含快捷方式会导致部署失败"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"e8045a9d0bf588ebb8750b31a9d89e4ed3507820de3ed783c0af2e5d3e17a30c",
+					"7a8ec21855f2f813399cda02854df318a987ff873beda11e9878fd8deb4f9959",
+					"d2fb918a7d45a1b558dc4ce8f29499423bfd765032a12bacc0fd74517d9e77ff",
+					"2593c3b9b73a13ab9d5db9b3e62d0ca768da87efa36b0b68d09de89a8bb18e83",
+					"fe813f63366fdef9b5522a5735fe1a2c50898637d88ceedb40ba2ac400a19b39"
+				],
+				"finalIds": [
+					"e8045a9d0bf588ebb8750b31a9d89e4ed3507820de3ed783c0af2e5d3e17a30c",
+					"7a8ec21855f2f813399cda02854df318a987ff873beda11e9878fd8deb4f9959",
+					"d2fb918a7d45a1b558dc4ce8f29499423bfd765032a12bacc0fd74517d9e77ff",
+					"2593c3b9b73a13ab9d5db9b3e62d0ca768da87efa36b0b68d09de89a8bb18e83",
+					"fe813f63366fdef9b5522a5735fe1a2c50898637d88ceedb40ba2ac400a19b39"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#9",
+							"docs/docx/rmmv软件版本（必看）.md#17",
+							"docs/docx/rmmv软件版本（必看）.md#14",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#7",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#15"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#9",
+							"docs/docx/rmmv软件版本（必看）.md#17",
+							"docs/docx/rmmv软件版本（必看）.md#14",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#7",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#15"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-007",
+				"category": "FAQ 部署",
+				"strategy": "lexical",
+				"retrievedIds": [],
+				"matchedKeywords": [],
+				"missingKeywords": ["安卓部署只能用 m4a 和 mp4", "ogg 需转 m4a、webm 需转 mp4"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [],
+				"finalIds": [],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					},
+					"final": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-007",
+				"category": "FAQ 部署",
+				"strategy": "vector",
+				"retrievedIds": [
+					"5aefdc8af35754d6e9adfe1d2038d204ca4b91a758abbff069ab1381b733e944",
+					"e8045a9d0bf588ebb8750b31a9d89e4ed3507820de3ed783c0af2e5d3e17a30c",
+					"75465f182dde56cc787ef98cc1ba49d5759bb5aea982b1bfe59db94bcd0a28b3",
+					"f62daa993d6764729b70d65e8ad4a7c8c62887e631745c374420517b54c633e4",
+					"796bdcbc1c1f9cbeedb4b6d2ca0f6baca9dad20c1bbe7a884fff11484a48ed7d"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["安卓部署只能用 m4a 和 mp4", "ogg 需转 m4a、webm 需转 mp4"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"5aefdc8af35754d6e9adfe1d2038d204ca4b91a758abbff069ab1381b733e944",
+					"e8045a9d0bf588ebb8750b31a9d89e4ed3507820de3ed783c0af2e5d3e17a30c",
+					"75465f182dde56cc787ef98cc1ba49d5759bb5aea982b1bfe59db94bcd0a28b3",
+					"f62daa993d6764729b70d65e8ad4a7c8c62887e631745c374420517b54c633e4",
+					"796bdcbc1c1f9cbeedb4b6d2ca0f6baca9dad20c1bbe7a884fff11484a48ed7d"
+				],
+				"finalIds": [
+					"5aefdc8af35754d6e9adfe1d2038d204ca4b91a758abbff069ab1381b733e944",
+					"e8045a9d0bf588ebb8750b31a9d89e4ed3507820de3ed783c0af2e5d3e17a30c",
+					"75465f182dde56cc787ef98cc1ba49d5759bb5aea982b1bfe59db94bcd0a28b3",
+					"f62daa993d6764729b70d65e8ad4a7c8c62887e631745c374420517b54c633e4",
+					"796bdcbc1c1f9cbeedb4b6d2ca0f6baca9dad20c1bbe7a884fff11484a48ed7d"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#10",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#9",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#0",
+							"docs/docx/rmmv软件版本（必看）.md#15",
+							"docs/docx/插件详细手册/99.插件开发教程/工具箱/插件注释参数集合.md#23"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#10",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#9",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#0",
+							"docs/docx/rmmv软件版本（必看）.md#15",
+							"docs/docx/插件详细手册/99.插件开发教程/工具箱/插件注释参数集合.md#23"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-007",
+				"category": "FAQ 部署",
+				"strategy": "hybrid",
+				"retrievedIds": [
+					"5aefdc8af35754d6e9adfe1d2038d204ca4b91a758abbff069ab1381b733e944",
+					"e8045a9d0bf588ebb8750b31a9d89e4ed3507820de3ed783c0af2e5d3e17a30c",
+					"75465f182dde56cc787ef98cc1ba49d5759bb5aea982b1bfe59db94bcd0a28b3",
+					"f62daa993d6764729b70d65e8ad4a7c8c62887e631745c374420517b54c633e4",
+					"796bdcbc1c1f9cbeedb4b6d2ca0f6baca9dad20c1bbe7a884fff11484a48ed7d"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["安卓部署只能用 m4a 和 mp4", "ogg 需转 m4a、webm 需转 mp4"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"5aefdc8af35754d6e9adfe1d2038d204ca4b91a758abbff069ab1381b733e944",
+					"e8045a9d0bf588ebb8750b31a9d89e4ed3507820de3ed783c0af2e5d3e17a30c",
+					"75465f182dde56cc787ef98cc1ba49d5759bb5aea982b1bfe59db94bcd0a28b3",
+					"f62daa993d6764729b70d65e8ad4a7c8c62887e631745c374420517b54c633e4",
+					"796bdcbc1c1f9cbeedb4b6d2ca0f6baca9dad20c1bbe7a884fff11484a48ed7d"
+				],
+				"finalIds": [
+					"5aefdc8af35754d6e9adfe1d2038d204ca4b91a758abbff069ab1381b733e944",
+					"e8045a9d0bf588ebb8750b31a9d89e4ed3507820de3ed783c0af2e5d3e17a30c",
+					"75465f182dde56cc787ef98cc1ba49d5759bb5aea982b1bfe59db94bcd0a28b3",
+					"f62daa993d6764729b70d65e8ad4a7c8c62887e631745c374420517b54c633e4",
+					"796bdcbc1c1f9cbeedb4b6d2ca0f6baca9dad20c1bbe7a884fff11484a48ed7d"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#10",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#9",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#0",
+							"docs/docx/rmmv软件版本（必看）.md#15",
+							"docs/docx/插件详细手册/99.插件开发教程/工具箱/插件注释参数集合.md#23"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#10",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#9",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#0",
+							"docs/docx/rmmv软件版本（必看）.md#15",
+							"docs/docx/插件详细手册/99.插件开发教程/工具箱/插件注释参数集合.md#23"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-008",
+				"category": "FAQ 报错",
+				"strategy": "lexical",
+				"retrievedIds": [],
+				"matchedKeywords": [],
+				"missingKeywords": ["图标占领由 Windows 图标缓存机制导致", "可修改 package.json 的 name 或删除图标缓存"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [],
+				"finalIds": [],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					},
+					"final": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-008",
+				"category": "FAQ 报错",
+				"strategy": "vector",
+				"retrievedIds": [
+					"4cf0534ae6c63e1f14358ba3b0347d0d45155f27ebbff6ce865eaf50387ae93a",
+					"2e5e9d6ab5ce766878d1a876308d5460037b61a1b68972ba4e8d8c4e59a8f5ce",
+					"da224d9fc42b50b31a486e42507cdab82f73317150adafa308ded840f94a1aca",
+					"7b952b3a5992acd725d4305b324821528c72bb116f37e34c0a61329f9b2beb7c",
+					"019f06e91f29bd6ba4ec5b8fa0f890a787756eebf6799a0b24e4d44c2f990017"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["图标占领由 Windows 图标缓存机制导致", "可修改 package.json 的 name 或删除图标缓存"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"4cf0534ae6c63e1f14358ba3b0347d0d45155f27ebbff6ce865eaf50387ae93a",
+					"2e5e9d6ab5ce766878d1a876308d5460037b61a1b68972ba4e8d8c4e59a8f5ce",
+					"da224d9fc42b50b31a486e42507cdab82f73317150adafa308ded840f94a1aca",
+					"7b952b3a5992acd725d4305b324821528c72bb116f37e34c0a61329f9b2beb7c",
+					"019f06e91f29bd6ba4ec5b8fa0f890a787756eebf6799a0b24e4d44c2f990017"
+				],
+				"finalIds": [
+					"4cf0534ae6c63e1f14358ba3b0347d0d45155f27ebbff6ce865eaf50387ae93a",
+					"2e5e9d6ab5ce766878d1a876308d5460037b61a1b68972ba4e8d8c4e59a8f5ce",
+					"da224d9fc42b50b31a486e42507cdab82f73317150adafa308ded840f94a1aca",
+					"7b952b3a5992acd725d4305b324821528c72bb116f37e34c0a61329f9b2beb7c",
+					"019f06e91f29bd6ba4ec5b8fa0f890a787756eebf6799a0b24e4d44c2f990017"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#8",
+							"docs/docx/插件详细手册/99.插件开发教程/d.进阶控制 - 在任意界面中放一个GIF/在任意界面中放一个GIF.md#118",
+							"docs/docx/关于插件优化.md#37",
+							"docs/docx/插件详细手册/9.物体触发/物体设计-复制事件的批量管理.md#15",
+							"docs/docx/插件详细手册/7.行走图/动画序列设计-小爱丽丝办公.md#7"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#8",
+							"docs/docx/插件详细手册/99.插件开发教程/d.进阶控制 - 在任意界面中放一个GIF/在任意界面中放一个GIF.md#118",
+							"docs/docx/关于插件优化.md#37",
+							"docs/docx/插件详细手册/9.物体触发/物体设计-复制事件的批量管理.md#15",
+							"docs/docx/插件详细手册/7.行走图/动画序列设计-小爱丽丝办公.md#7"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-008",
+				"category": "FAQ 报错",
+				"strategy": "hybrid",
+				"retrievedIds": [
+					"4cf0534ae6c63e1f14358ba3b0347d0d45155f27ebbff6ce865eaf50387ae93a",
+					"2e5e9d6ab5ce766878d1a876308d5460037b61a1b68972ba4e8d8c4e59a8f5ce",
+					"da224d9fc42b50b31a486e42507cdab82f73317150adafa308ded840f94a1aca",
+					"7b952b3a5992acd725d4305b324821528c72bb116f37e34c0a61329f9b2beb7c",
+					"019f06e91f29bd6ba4ec5b8fa0f890a787756eebf6799a0b24e4d44c2f990017"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["图标占领由 Windows 图标缓存机制导致", "可修改 package.json 的 name 或删除图标缓存"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"4cf0534ae6c63e1f14358ba3b0347d0d45155f27ebbff6ce865eaf50387ae93a",
+					"2e5e9d6ab5ce766878d1a876308d5460037b61a1b68972ba4e8d8c4e59a8f5ce",
+					"da224d9fc42b50b31a486e42507cdab82f73317150adafa308ded840f94a1aca",
+					"7b952b3a5992acd725d4305b324821528c72bb116f37e34c0a61329f9b2beb7c",
+					"019f06e91f29bd6ba4ec5b8fa0f890a787756eebf6799a0b24e4d44c2f990017"
+				],
+				"finalIds": [
+					"4cf0534ae6c63e1f14358ba3b0347d0d45155f27ebbff6ce865eaf50387ae93a",
+					"2e5e9d6ab5ce766878d1a876308d5460037b61a1b68972ba4e8d8c4e59a8f5ce",
+					"da224d9fc42b50b31a486e42507cdab82f73317150adafa308ded840f94a1aca",
+					"7b952b3a5992acd725d4305b324821528c72bb116f37e34c0a61329f9b2beb7c",
+					"019f06e91f29bd6ba4ec5b8fa0f890a787756eebf6799a0b24e4d44c2f990017"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#8",
+							"docs/docx/插件详细手册/99.插件开发教程/d.进阶控制 - 在任意界面中放一个GIF/在任意界面中放一个GIF.md#118",
+							"docs/docx/关于插件优化.md#37",
+							"docs/docx/插件详细手册/9.物体触发/物体设计-复制事件的批量管理.md#15",
+							"docs/docx/插件详细手册/7.行走图/动画序列设计-小爱丽丝办公.md#7"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#8",
+							"docs/docx/插件详细手册/99.插件开发教程/d.进阶控制 - 在任意界面中放一个GIF/在任意界面中放一个GIF.md#118",
+							"docs/docx/关于插件优化.md#37",
+							"docs/docx/插件详细手册/9.物体触发/物体设计-复制事件的批量管理.md#15",
+							"docs/docx/插件详细手册/7.行走图/动画序列设计-小爱丽丝办公.md#7"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-009",
+				"category": "FAQ 性能",
+				"strategy": "lexical",
+				"retrievedIds": [],
+				"matchedKeywords": [],
+				"missingKeywords": ["卡顿是运行性能问题", "闪退是内存问题或系统恶性 bug"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [],
+				"finalIds": [],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					},
+					"final": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-009",
+				"category": "FAQ 性能",
+				"strategy": "vector",
+				"retrievedIds": [
+					"b351c338b31e409b50d0f897fbd7c1e94261b0f41abe9364e51dd5135996d78d",
+					"b2a090afa8b67ea87a8bf0d369122d59919021946e375ca2d0f0a24327f65b75",
+					"806b083cbcd634fc1ec8d025ef7822bca5ac039af1809f3f43c3a7c31c0bc2db",
+					"0472558bf04c6d8d733857d6257a0847188c21f297276cf66ed4f86902b07806",
+					"76c142f5f187db800d575a480b4006bbf4dfbdef20897d83959e86bd887fe806"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["卡顿是运行性能问题", "闪退是内存问题或系统恶性 bug"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"b351c338b31e409b50d0f897fbd7c1e94261b0f41abe9364e51dd5135996d78d",
+					"b2a090afa8b67ea87a8bf0d369122d59919021946e375ca2d0f0a24327f65b75",
+					"806b083cbcd634fc1ec8d025ef7822bca5ac039af1809f3f43c3a7c31c0bc2db",
+					"0472558bf04c6d8d733857d6257a0847188c21f297276cf66ed4f86902b07806",
+					"76c142f5f187db800d575a480b4006bbf4dfbdef20897d83959e86bd887fe806"
+				],
+				"finalIds": [
+					"b351c338b31e409b50d0f897fbd7c1e94261b0f41abe9364e51dd5135996d78d",
+					"b2a090afa8b67ea87a8bf0d369122d59919021946e375ca2d0f0a24327f65b75",
+					"806b083cbcd634fc1ec8d025ef7822bca5ac039af1809f3f43c3a7c31c0bc2db",
+					"0472558bf04c6d8d733857d6257a0847188c21f297276cf66ed4f86902b07806",
+					"76c142f5f187db800d575a480b4006bbf4dfbdef20897d83959e86bd887fe806"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#11",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的罕见问题.md#15",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的罕见问题.md#14",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#7",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的罕见问题.md#5"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#11",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的罕见问题.md#15",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的罕见问题.md#14",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#7",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的罕见问题.md#5"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-009",
+				"category": "FAQ 性能",
+				"strategy": "hybrid",
+				"retrievedIds": [
+					"b351c338b31e409b50d0f897fbd7c1e94261b0f41abe9364e51dd5135996d78d",
+					"b2a090afa8b67ea87a8bf0d369122d59919021946e375ca2d0f0a24327f65b75",
+					"806b083cbcd634fc1ec8d025ef7822bca5ac039af1809f3f43c3a7c31c0bc2db",
+					"0472558bf04c6d8d733857d6257a0847188c21f297276cf66ed4f86902b07806",
+					"76c142f5f187db800d575a480b4006bbf4dfbdef20897d83959e86bd887fe806"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["卡顿是运行性能问题", "闪退是内存问题或系统恶性 bug"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"b351c338b31e409b50d0f897fbd7c1e94261b0f41abe9364e51dd5135996d78d",
+					"b2a090afa8b67ea87a8bf0d369122d59919021946e375ca2d0f0a24327f65b75",
+					"806b083cbcd634fc1ec8d025ef7822bca5ac039af1809f3f43c3a7c31c0bc2db",
+					"0472558bf04c6d8d733857d6257a0847188c21f297276cf66ed4f86902b07806",
+					"76c142f5f187db800d575a480b4006bbf4dfbdef20897d83959e86bd887fe806"
+				],
+				"finalIds": [
+					"b351c338b31e409b50d0f897fbd7c1e94261b0f41abe9364e51dd5135996d78d",
+					"b2a090afa8b67ea87a8bf0d369122d59919021946e375ca2d0f0a24327f65b75",
+					"806b083cbcd634fc1ec8d025ef7822bca5ac039af1809f3f43c3a7c31c0bc2db",
+					"0472558bf04c6d8d733857d6257a0847188c21f297276cf66ed4f86902b07806",
+					"76c142f5f187db800d575a480b4006bbf4dfbdef20897d83959e86bd887fe806"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#11",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的罕见问题.md#15",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的罕见问题.md#14",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#7",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的罕见问题.md#5"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#11",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的罕见问题.md#15",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的罕见问题.md#14",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#7",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的罕见问题.md#5"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-010",
+				"category": "FAQ 报错",
+				"strategy": "lexical",
+				"retrievedIds": [],
+				"matchedKeywords": [],
+				"missingKeywords": ["按 F8 打开控制台", "从报错信息定位出错插件"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [],
+				"finalIds": [],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					},
+					"final": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-010",
+				"category": "FAQ 报错",
+				"strategy": "vector",
+				"retrievedIds": [
+					"2f55f343edc02a185d19e1acd8ff1219e85ba21045b2d9e1d960e30d5d65f476",
+					"74468afcfb6ed000c1c1eb776a1069dfc0eef986601509ecb744551a57bad68f",
+					"8b5643b3f0421091cdb27ca006738acb9dca3eddf03a4fe9d98df02687c95fbb",
+					"c969fec1e9ec1a694537c0493f2aa6b51a8026def321c5028bc0215793c49e63",
+					"6218d6c1d47cf5bdaf5feb9e3277203336b66e5bfad6c17f6d9e38ca4702b1e6"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["按 F8 打开控制台", "从报错信息定位出错插件"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"2f55f343edc02a185d19e1acd8ff1219e85ba21045b2d9e1d960e30d5d65f476",
+					"74468afcfb6ed000c1c1eb776a1069dfc0eef986601509ecb744551a57bad68f",
+					"8b5643b3f0421091cdb27ca006738acb9dca3eddf03a4fe9d98df02687c95fbb",
+					"c969fec1e9ec1a694537c0493f2aa6b51a8026def321c5028bc0215793c49e63",
+					"6218d6c1d47cf5bdaf5feb9e3277203336b66e5bfad6c17f6d9e38ca4702b1e6"
+				],
+				"finalIds": [
+					"2f55f343edc02a185d19e1acd8ff1219e85ba21045b2d9e1d960e30d5d65f476",
+					"74468afcfb6ed000c1c1eb776a1069dfc0eef986601509ecb744551a57bad68f",
+					"8b5643b3f0421091cdb27ca006738acb9dca3eddf03a4fe9d98df02687c95fbb",
+					"c969fec1e9ec1a694537c0493f2aa6b51a8026def321c5028bc0215793c49e63",
+					"6218d6c1d47cf5bdaf5feb9e3277203336b66e5bfad6c17f6d9e38ca4702b1e6"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#6",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#4",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#5",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#8",
+							"docs/docx/插件详细手册/0.基本定义/兼容性.md#3"
+						],
+						"recallAtK": {
+							"5": 0.5,
+							"10": 0.5,
+							"30": 0.5
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 0.3333333333333333,
+							"10": 0.3333333333333333,
+							"30": 0.3333333333333333
+						},
+						"ndcgAtK": {
+							"5": 0.3935773014954859,
+							"10": 0.3935773014954859,
+							"30": 0.3935773014954859
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#6",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#4",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#5",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#8",
+							"docs/docx/插件详细手册/0.基本定义/兼容性.md#3"
+						],
+						"recallAtK": {
+							"5": 0.5,
+							"10": 0.5,
+							"30": 0.5
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 0.3333333333333333,
+							"10": 0.3333333333333333,
+							"30": 0.3333333333333333
+						},
+						"ndcgAtK": {
+							"5": 0.3935773014954859,
+							"10": 0.3935773014954859,
+							"30": 0.3935773014954859
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-010",
+				"category": "FAQ 报错",
+				"strategy": "hybrid",
+				"retrievedIds": [
+					"2f55f343edc02a185d19e1acd8ff1219e85ba21045b2d9e1d960e30d5d65f476",
+					"74468afcfb6ed000c1c1eb776a1069dfc0eef986601509ecb744551a57bad68f",
+					"8b5643b3f0421091cdb27ca006738acb9dca3eddf03a4fe9d98df02687c95fbb",
+					"c969fec1e9ec1a694537c0493f2aa6b51a8026def321c5028bc0215793c49e63",
+					"6218d6c1d47cf5bdaf5feb9e3277203336b66e5bfad6c17f6d9e38ca4702b1e6"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["按 F8 打开控制台", "从报错信息定位出错插件"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"2f55f343edc02a185d19e1acd8ff1219e85ba21045b2d9e1d960e30d5d65f476",
+					"74468afcfb6ed000c1c1eb776a1069dfc0eef986601509ecb744551a57bad68f",
+					"8b5643b3f0421091cdb27ca006738acb9dca3eddf03a4fe9d98df02687c95fbb",
+					"c969fec1e9ec1a694537c0493f2aa6b51a8026def321c5028bc0215793c49e63",
+					"6218d6c1d47cf5bdaf5feb9e3277203336b66e5bfad6c17f6d9e38ca4702b1e6"
+				],
+				"finalIds": [
+					"2f55f343edc02a185d19e1acd8ff1219e85ba21045b2d9e1d960e30d5d65f476",
+					"74468afcfb6ed000c1c1eb776a1069dfc0eef986601509ecb744551a57bad68f",
+					"8b5643b3f0421091cdb27ca006738acb9dca3eddf03a4fe9d98df02687c95fbb",
+					"c969fec1e9ec1a694537c0493f2aa6b51a8026def321c5028bc0215793c49e63",
+					"6218d6c1d47cf5bdaf5feb9e3277203336b66e5bfad6c17f6d9e38ca4702b1e6"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#6",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#4",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#5",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#8",
+							"docs/docx/插件详细手册/0.基本定义/兼容性.md#3"
+						],
+						"recallAtK": {
+							"5": 0.5,
+							"10": 0.5,
+							"30": 0.5
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 0.3333333333333333,
+							"10": 0.3333333333333333,
+							"30": 0.3333333333333333
+						},
+						"ndcgAtK": {
+							"5": 0.3935773014954859,
+							"10": 0.3935773014954859,
+							"30": 0.3935773014954859
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#6",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#4",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#5",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#8",
+							"docs/docx/插件详细手册/0.基本定义/兼容性.md#3"
+						],
+						"recallAtK": {
+							"5": 0.5,
+							"10": 0.5,
+							"30": 0.5
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 0.3333333333333333,
+							"10": 0.3333333333333333,
+							"30": 0.3333333333333333
+						},
+						"ndcgAtK": {
+							"5": 0.3935773014954859,
+							"10": 0.3935773014954859,
+							"30": 0.3935773014954859
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-011",
+				"category": "版本与兼容性",
+				"strategy": "lexical",
+				"retrievedIds": [],
+				"matchedKeywords": [],
+				"missingKeywords": ["点击帮助、关于查看软件版本", "1.50 以下算旧版本"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [],
+				"finalIds": [],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					},
+					"final": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-011",
+				"category": "版本与兼容性",
+				"strategy": "vector",
+				"retrievedIds": [
+					"68454acecb0848e8e9ab466e8b2ebf278add597f58ea746b7d0ca16aeb17c4d3",
+					"b487d21c0ef6971db9689593626383d240b502013c2a0d8c71b981f8c4db06be",
+					"52a964fd6f65bfd2de7a406fc3f024ba5c728cc601f1c47e5aa1396ff3eaefed",
+					"cfc6638651e540a2f23624aed903bf3d89636130a0019d30f3113d799cbc6db0",
+					"5580659121c40bab93cf24456b7b3fd2a8d92cc69ec71b9d7a600a652ab3b383"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["点击帮助、关于查看软件版本", "1.50 以下算旧版本"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"68454acecb0848e8e9ab466e8b2ebf278add597f58ea746b7d0ca16aeb17c4d3",
+					"b487d21c0ef6971db9689593626383d240b502013c2a0d8c71b981f8c4db06be",
+					"52a964fd6f65bfd2de7a406fc3f024ba5c728cc601f1c47e5aa1396ff3eaefed",
+					"cfc6638651e540a2f23624aed903bf3d89636130a0019d30f3113d799cbc6db0",
+					"5580659121c40bab93cf24456b7b3fd2a8d92cc69ec71b9d7a600a652ab3b383"
+				],
+				"finalIds": [
+					"68454acecb0848e8e9ab466e8b2ebf278add597f58ea746b7d0ca16aeb17c4d3",
+					"b487d21c0ef6971db9689593626383d240b502013c2a0d8c71b981f8c4db06be",
+					"52a964fd6f65bfd2de7a406fc3f024ba5c728cc601f1c47e5aa1396ff3eaefed",
+					"cfc6638651e540a2f23624aed903bf3d89636130a0019d30f3113d799cbc6db0",
+					"5580659121c40bab93cf24456b7b3fd2a8d92cc69ec71b9d7a600a652ab3b383"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/rmmv软件版本（必看）.md#1",
+							"docs/docx/rmmv软件版本（必看）.md#8",
+							"docs/docx/rmmv软件版本（必看）.md#2",
+							"docs/docx/rmmv软件版本（必看）.md#7",
+							"docs/docx/rmmv软件版本（必看）.md#5"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/rmmv软件版本（必看）.md#1",
+							"docs/docx/rmmv软件版本（必看）.md#8",
+							"docs/docx/rmmv软件版本（必看）.md#2",
+							"docs/docx/rmmv软件版本（必看）.md#7",
+							"docs/docx/rmmv软件版本（必看）.md#5"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-011",
+				"category": "版本与兼容性",
+				"strategy": "hybrid",
+				"retrievedIds": [
+					"68454acecb0848e8e9ab466e8b2ebf278add597f58ea746b7d0ca16aeb17c4d3",
+					"b487d21c0ef6971db9689593626383d240b502013c2a0d8c71b981f8c4db06be",
+					"52a964fd6f65bfd2de7a406fc3f024ba5c728cc601f1c47e5aa1396ff3eaefed",
+					"cfc6638651e540a2f23624aed903bf3d89636130a0019d30f3113d799cbc6db0",
+					"5580659121c40bab93cf24456b7b3fd2a8d92cc69ec71b9d7a600a652ab3b383"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["点击帮助、关于查看软件版本", "1.50 以下算旧版本"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"68454acecb0848e8e9ab466e8b2ebf278add597f58ea746b7d0ca16aeb17c4d3",
+					"b487d21c0ef6971db9689593626383d240b502013c2a0d8c71b981f8c4db06be",
+					"52a964fd6f65bfd2de7a406fc3f024ba5c728cc601f1c47e5aa1396ff3eaefed",
+					"cfc6638651e540a2f23624aed903bf3d89636130a0019d30f3113d799cbc6db0",
+					"5580659121c40bab93cf24456b7b3fd2a8d92cc69ec71b9d7a600a652ab3b383"
+				],
+				"finalIds": [
+					"68454acecb0848e8e9ab466e8b2ebf278add597f58ea746b7d0ca16aeb17c4d3",
+					"b487d21c0ef6971db9689593626383d240b502013c2a0d8c71b981f8c4db06be",
+					"52a964fd6f65bfd2de7a406fc3f024ba5c728cc601f1c47e5aa1396ff3eaefed",
+					"cfc6638651e540a2f23624aed903bf3d89636130a0019d30f3113d799cbc6db0",
+					"5580659121c40bab93cf24456b7b3fd2a8d92cc69ec71b9d7a600a652ab3b383"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/rmmv软件版本（必看）.md#1",
+							"docs/docx/rmmv软件版本（必看）.md#8",
+							"docs/docx/rmmv软件版本（必看）.md#2",
+							"docs/docx/rmmv软件版本（必看）.md#7",
+							"docs/docx/rmmv软件版本（必看）.md#5"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/rmmv软件版本（必看）.md#1",
+							"docs/docx/rmmv软件版本（必看）.md#8",
+							"docs/docx/rmmv软件版本（必看）.md#2",
+							"docs/docx/rmmv软件版本（必看）.md#7",
+							"docs/docx/rmmv软件版本（必看）.md#5"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-012",
+				"category": "版本与兼容性",
+				"strategy": "lexical",
+				"retrievedIds": [],
+				"matchedKeywords": [],
+				"missingKeywords": ["旧版本不稳定、工程有未知问题", "只能修改文本看不到参数结构"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [],
+				"finalIds": [],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					},
+					"final": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-012",
+				"category": "版本与兼容性",
+				"strategy": "vector",
+				"retrievedIds": [
+					"52a964fd6f65bfd2de7a406fc3f024ba5c728cc601f1c47e5aa1396ff3eaefed",
+					"d5202cba09daaec25c0e0a403791fef0a2f0c505736366dddb0313bc974d507e",
+					"fec3fe39f404d57396133c09089ec602aa041701e73120519a480c87ac5e4c04",
+					"4781705a561e4c99ee2249cca3a10d11546ae6042ad02b40c69b97949efdb11e",
+					"3ef9ed93d380f021eb59044e8cbe6cc1f4e4c6f8d531f7fbfffc80776c1ce6f4"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["旧版本不稳定、工程有未知问题", "只能修改文本看不到参数结构"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"52a964fd6f65bfd2de7a406fc3f024ba5c728cc601f1c47e5aa1396ff3eaefed",
+					"d5202cba09daaec25c0e0a403791fef0a2f0c505736366dddb0313bc974d507e",
+					"fec3fe39f404d57396133c09089ec602aa041701e73120519a480c87ac5e4c04",
+					"4781705a561e4c99ee2249cca3a10d11546ae6042ad02b40c69b97949efdb11e",
+					"3ef9ed93d380f021eb59044e8cbe6cc1f4e4c6f8d531f7fbfffc80776c1ce6f4"
+				],
+				"finalIds": [
+					"52a964fd6f65bfd2de7a406fc3f024ba5c728cc601f1c47e5aa1396ff3eaefed",
+					"d5202cba09daaec25c0e0a403791fef0a2f0c505736366dddb0313bc974d507e",
+					"fec3fe39f404d57396133c09089ec602aa041701e73120519a480c87ac5e4c04",
+					"4781705a561e4c99ee2249cca3a10d11546ae6042ad02b40c69b97949efdb11e",
+					"3ef9ed93d380f021eb59044e8cbe6cc1f4e4c6f8d531f7fbfffc80776c1ce6f4"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/rmmv软件版本（必看）.md#2",
+							"docs/docx/rmmv软件版本（必看）.md#10",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#8",
+							"docs/docx/rmmv软件版本（必看）.md#9",
+							"docs/docx/插件详细手册/99.插件开发教程/工具箱/给脚本开发者的建议.md#28"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/rmmv软件版本（必看）.md#2",
+							"docs/docx/rmmv软件版本（必看）.md#10",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#8",
+							"docs/docx/rmmv软件版本（必看）.md#9",
+							"docs/docx/插件详细手册/99.插件开发教程/工具箱/给脚本开发者的建议.md#28"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-012",
+				"category": "版本与兼容性",
+				"strategy": "hybrid",
+				"retrievedIds": [
+					"52a964fd6f65bfd2de7a406fc3f024ba5c728cc601f1c47e5aa1396ff3eaefed",
+					"d5202cba09daaec25c0e0a403791fef0a2f0c505736366dddb0313bc974d507e",
+					"fec3fe39f404d57396133c09089ec602aa041701e73120519a480c87ac5e4c04",
+					"4781705a561e4c99ee2249cca3a10d11546ae6042ad02b40c69b97949efdb11e",
+					"3ef9ed93d380f021eb59044e8cbe6cc1f4e4c6f8d531f7fbfffc80776c1ce6f4"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["旧版本不稳定、工程有未知问题", "只能修改文本看不到参数结构"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"52a964fd6f65bfd2de7a406fc3f024ba5c728cc601f1c47e5aa1396ff3eaefed",
+					"d5202cba09daaec25c0e0a403791fef0a2f0c505736366dddb0313bc974d507e",
+					"fec3fe39f404d57396133c09089ec602aa041701e73120519a480c87ac5e4c04",
+					"4781705a561e4c99ee2249cca3a10d11546ae6042ad02b40c69b97949efdb11e",
+					"3ef9ed93d380f021eb59044e8cbe6cc1f4e4c6f8d531f7fbfffc80776c1ce6f4"
+				],
+				"finalIds": [
+					"52a964fd6f65bfd2de7a406fc3f024ba5c728cc601f1c47e5aa1396ff3eaefed",
+					"d5202cba09daaec25c0e0a403791fef0a2f0c505736366dddb0313bc974d507e",
+					"fec3fe39f404d57396133c09089ec602aa041701e73120519a480c87ac5e4c04",
+					"4781705a561e4c99ee2249cca3a10d11546ae6042ad02b40c69b97949efdb11e",
+					"3ef9ed93d380f021eb59044e8cbe6cc1f4e4c6f8d531f7fbfffc80776c1ce6f4"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/rmmv软件版本（必看）.md#2",
+							"docs/docx/rmmv软件版本（必看）.md#10",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#8",
+							"docs/docx/rmmv软件版本（必看）.md#9",
+							"docs/docx/插件详细手册/99.插件开发教程/工具箱/给脚本开发者的建议.md#28"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/rmmv软件版本（必看）.md#2",
+							"docs/docx/rmmv软件版本（必看）.md#10",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#8",
+							"docs/docx/rmmv软件版本（必看）.md#9",
+							"docs/docx/插件详细手册/99.插件开发教程/工具箱/给脚本开发者的建议.md#28"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-013",
+				"category": "版本与兼容性",
+				"strategy": "lexical",
+				"retrievedIds": [],
+				"matchedKeywords": [],
+				"missingKeywords": ["核心脚本在 js 文件夹下", "1.62 和 1.61 脚本基本无区别"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [],
+				"finalIds": [],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					},
+					"final": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-013",
+				"category": "版本与兼容性",
+				"strategy": "vector",
+				"retrievedIds": [
+					"cfc6638651e540a2f23624aed903bf3d89636130a0019d30f3113d799cbc6db0",
+					"d35313b4e5572652e066c900e344bdcf147110ef4460cb498b581d268f805c33",
+					"890cd7fc7c82b5802b13c665b45429243f6c5d31ad5d4bd52ef1c02878917931",
+					"b487d21c0ef6971db9689593626383d240b502013c2a0d8c71b981f8c4db06be",
+					"7e9fa61d9fde2c9378dabf51a150fbca340857f8d589c82efc21e57a7f5ad9a6"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["核心脚本在 js 文件夹下", "1.62 和 1.61 脚本基本无区别"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"cfc6638651e540a2f23624aed903bf3d89636130a0019d30f3113d799cbc6db0",
+					"d35313b4e5572652e066c900e344bdcf147110ef4460cb498b581d268f805c33",
+					"890cd7fc7c82b5802b13c665b45429243f6c5d31ad5d4bd52ef1c02878917931",
+					"b487d21c0ef6971db9689593626383d240b502013c2a0d8c71b981f8c4db06be",
+					"7e9fa61d9fde2c9378dabf51a150fbca340857f8d589c82efc21e57a7f5ad9a6"
+				],
+				"finalIds": [
+					"cfc6638651e540a2f23624aed903bf3d89636130a0019d30f3113d799cbc6db0",
+					"d35313b4e5572652e066c900e344bdcf147110ef4460cb498b581d268f805c33",
+					"890cd7fc7c82b5802b13c665b45429243f6c5d31ad5d4bd52ef1c02878917931",
+					"b487d21c0ef6971db9689593626383d240b502013c2a0d8c71b981f8c4db06be",
+					"7e9fa61d9fde2c9378dabf51a150fbca340857f8d589c82efc21e57a7f5ad9a6"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/rmmv软件版本（必看）.md#7",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#21",
+							"docs/docx/萌新索引（必看）.md#33",
+							"docs/docx/rmmv软件版本（必看）.md#8",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#23"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/rmmv软件版本（必看）.md#7",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#21",
+							"docs/docx/萌新索引（必看）.md#33",
+							"docs/docx/rmmv软件版本（必看）.md#8",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#23"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-013",
+				"category": "版本与兼容性",
+				"strategy": "hybrid",
+				"retrievedIds": [
+					"cfc6638651e540a2f23624aed903bf3d89636130a0019d30f3113d799cbc6db0",
+					"d35313b4e5572652e066c900e344bdcf147110ef4460cb498b581d268f805c33",
+					"890cd7fc7c82b5802b13c665b45429243f6c5d31ad5d4bd52ef1c02878917931",
+					"b487d21c0ef6971db9689593626383d240b502013c2a0d8c71b981f8c4db06be",
+					"7e9fa61d9fde2c9378dabf51a150fbca340857f8d589c82efc21e57a7f5ad9a6"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["核心脚本在 js 文件夹下", "1.62 和 1.61 脚本基本无区别"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"cfc6638651e540a2f23624aed903bf3d89636130a0019d30f3113d799cbc6db0",
+					"d35313b4e5572652e066c900e344bdcf147110ef4460cb498b581d268f805c33",
+					"890cd7fc7c82b5802b13c665b45429243f6c5d31ad5d4bd52ef1c02878917931",
+					"b487d21c0ef6971db9689593626383d240b502013c2a0d8c71b981f8c4db06be",
+					"7e9fa61d9fde2c9378dabf51a150fbca340857f8d589c82efc21e57a7f5ad9a6"
+				],
+				"finalIds": [
+					"cfc6638651e540a2f23624aed903bf3d89636130a0019d30f3113d799cbc6db0",
+					"d35313b4e5572652e066c900e344bdcf147110ef4460cb498b581d268f805c33",
+					"890cd7fc7c82b5802b13c665b45429243f6c5d31ad5d4bd52ef1c02878917931",
+					"b487d21c0ef6971db9689593626383d240b502013c2a0d8c71b981f8c4db06be",
+					"7e9fa61d9fde2c9378dabf51a150fbca340857f8d589c82efc21e57a7f5ad9a6"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/rmmv软件版本（必看）.md#7",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#21",
+							"docs/docx/萌新索引（必看）.md#33",
+							"docs/docx/rmmv软件版本（必看）.md#8",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#23"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/rmmv软件版本（必看）.md#7",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#21",
+							"docs/docx/萌新索引（必看）.md#33",
+							"docs/docx/rmmv软件版本（必看）.md#8",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#23"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-014",
+				"category": "版本与兼容性",
+				"strategy": "lexical",
+				"retrievedIds": [],
+				"matchedKeywords": [],
+				"missingKeywords": ["先备份工程", "新建 1.6 工程后覆盖", "只覆盖 plugin.js 和 plugin 文件夹"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [],
+				"finalIds": [],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					},
+					"final": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-014",
+				"category": "版本与兼容性",
+				"strategy": "vector",
+				"retrievedIds": [
+					"fe94f8ad4b23e1ff94ff1da732f036c037337a154b772a0c54b9d9b78bcf2f3e",
+					"69b15d856a4ba791c07624c07c6d73a611905c537a6ec0212fab0b3549865b66",
+					"bfcc420dfa98fcdda16030ecc81e52ec4f20041bbeb45a5441bcdefc17a42d83",
+					"19a23b903973b459c7baf5ce25a9aff06296426a5f89ab828fcbebba075a009b",
+					"55ced17594f039106d727e6535faaeea92df60b02ce5cc022205c47dde7789e0"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["先备份工程", "新建 1.6 工程后覆盖", "只覆盖 plugin.js 和 plugin 文件夹"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"fe94f8ad4b23e1ff94ff1da732f036c037337a154b772a0c54b9d9b78bcf2f3e",
+					"69b15d856a4ba791c07624c07c6d73a611905c537a6ec0212fab0b3549865b66",
+					"bfcc420dfa98fcdda16030ecc81e52ec4f20041bbeb45a5441bcdefc17a42d83",
+					"19a23b903973b459c7baf5ce25a9aff06296426a5f89ab828fcbebba075a009b",
+					"55ced17594f039106d727e6535faaeea92df60b02ce5cc022205c47dde7789e0"
+				],
+				"finalIds": [
+					"fe94f8ad4b23e1ff94ff1da732f036c037337a154b772a0c54b9d9b78bcf2f3e",
+					"69b15d856a4ba791c07624c07c6d73a611905c537a6ec0212fab0b3549865b66",
+					"bfcc420dfa98fcdda16030ecc81e52ec4f20041bbeb45a5441bcdefc17a42d83",
+					"19a23b903973b459c7baf5ce25a9aff06296426a5f89ab828fcbebba075a009b",
+					"55ced17594f039106d727e6535faaeea92df60b02ce5cc022205c47dde7789e0"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/rmmv软件版本（必看）.md#11",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#9",
+							"docs/docx/rmmv软件版本（必看）.md#12",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#10",
+							"docs/docx/萌新索引（必看）.md#35"
+						],
+						"recallAtK": {
+							"5": 0.6666666666666666,
+							"10": 0.6666666666666666,
+							"30": 0.6666666666666666
+						},
+						"precisionAtK": {
+							"5": 0.4,
+							"10": 0.4,
+							"30": 0.4
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 0.7039180890341348,
+							"10": 0.7039180890341348,
+							"30": 0.7039180890341348
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/rmmv软件版本（必看）.md#11",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#9",
+							"docs/docx/rmmv软件版本（必看）.md#12",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#10",
+							"docs/docx/萌新索引（必看）.md#35"
+						],
+						"recallAtK": {
+							"5": 0.6666666666666666,
+							"10": 0.6666666666666666,
+							"30": 0.6666666666666666
+						},
+						"precisionAtK": {
+							"5": 0.4,
+							"10": 0.4,
+							"30": 0.4
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 0.7039180890341348,
+							"10": 0.7039180890341348,
+							"30": 0.7039180890341348
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-014",
+				"category": "版本与兼容性",
+				"strategy": "hybrid",
+				"retrievedIds": [
+					"fe94f8ad4b23e1ff94ff1da732f036c037337a154b772a0c54b9d9b78bcf2f3e",
+					"69b15d856a4ba791c07624c07c6d73a611905c537a6ec0212fab0b3549865b66",
+					"bfcc420dfa98fcdda16030ecc81e52ec4f20041bbeb45a5441bcdefc17a42d83",
+					"19a23b903973b459c7baf5ce25a9aff06296426a5f89ab828fcbebba075a009b",
+					"55ced17594f039106d727e6535faaeea92df60b02ce5cc022205c47dde7789e0"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["先备份工程", "新建 1.6 工程后覆盖", "只覆盖 plugin.js 和 plugin 文件夹"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"fe94f8ad4b23e1ff94ff1da732f036c037337a154b772a0c54b9d9b78bcf2f3e",
+					"69b15d856a4ba791c07624c07c6d73a611905c537a6ec0212fab0b3549865b66",
+					"bfcc420dfa98fcdda16030ecc81e52ec4f20041bbeb45a5441bcdefc17a42d83",
+					"19a23b903973b459c7baf5ce25a9aff06296426a5f89ab828fcbebba075a009b",
+					"55ced17594f039106d727e6535faaeea92df60b02ce5cc022205c47dde7789e0"
+				],
+				"finalIds": [
+					"fe94f8ad4b23e1ff94ff1da732f036c037337a154b772a0c54b9d9b78bcf2f3e",
+					"69b15d856a4ba791c07624c07c6d73a611905c537a6ec0212fab0b3549865b66",
+					"bfcc420dfa98fcdda16030ecc81e52ec4f20041bbeb45a5441bcdefc17a42d83",
+					"19a23b903973b459c7baf5ce25a9aff06296426a5f89ab828fcbebba075a009b",
+					"55ced17594f039106d727e6535faaeea92df60b02ce5cc022205c47dde7789e0"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/rmmv软件版本（必看）.md#11",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#9",
+							"docs/docx/rmmv软件版本（必看）.md#12",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#10",
+							"docs/docx/萌新索引（必看）.md#35"
+						],
+						"recallAtK": {
+							"5": 0.6666666666666666,
+							"10": 0.6666666666666666,
+							"30": 0.6666666666666666
+						},
+						"precisionAtK": {
+							"5": 0.4,
+							"10": 0.4,
+							"30": 0.4
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 0.7039180890341348,
+							"10": 0.7039180890341348,
+							"30": 0.7039180890341348
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/rmmv软件版本（必看）.md#11",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#9",
+							"docs/docx/rmmv软件版本（必看）.md#12",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#10",
+							"docs/docx/萌新索引（必看）.md#35"
+						],
+						"recallAtK": {
+							"5": 0.6666666666666666,
+							"10": 0.6666666666666666,
+							"30": 0.6666666666666666
+						},
+						"precisionAtK": {
+							"5": 0.4,
+							"10": 0.4,
+							"30": 0.4
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 0.7039180890341348,
+							"10": 0.7039180890341348,
+							"30": 0.7039180890341348
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-015",
+				"category": "插件优化",
+				"strategy": "lexical",
+				"retrievedIds": [],
+				"matchedKeywords": [],
+				"missingKeywords": ["v1.40 给所有插件添加了优化编号"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [],
+				"finalIds": [],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					},
+					"final": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-015",
+				"category": "插件优化",
+				"strategy": "vector",
+				"retrievedIds": [
+					"5aa8d49cff6e8a2a81e53fc5b48a69cafd01494d4abf53049f7847dcb4fcb0cb",
+					"7248ed17c6095943b700b7be3662dcae89ad8d9bb86200ce5e64762a12f6a02a",
+					"02fe3e118689378e85076b79cb712f04d229485bddef5cd39b79c7963d1cf875",
+					"cdcad73e4f036ff2e6d25593205cd4449c696edd1f339c6fea4426857a65b3fb",
+					"4de8221f5baf84b1a4ced73588d4a6487809d034d9bc8271e72b419d3d2fca91"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["v1.40 给所有插件添加了优化编号"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"5aa8d49cff6e8a2a81e53fc5b48a69cafd01494d4abf53049f7847dcb4fcb0cb",
+					"7248ed17c6095943b700b7be3662dcae89ad8d9bb86200ce5e64762a12f6a02a",
+					"02fe3e118689378e85076b79cb712f04d229485bddef5cd39b79c7963d1cf875",
+					"cdcad73e4f036ff2e6d25593205cd4449c696edd1f339c6fea4426857a65b3fb",
+					"4de8221f5baf84b1a4ced73588d4a6487809d034d9bc8271e72b419d3d2fca91"
+				],
+				"finalIds": [
+					"5aa8d49cff6e8a2a81e53fc5b48a69cafd01494d4abf53049f7847dcb4fcb0cb",
+					"7248ed17c6095943b700b7be3662dcae89ad8d9bb86200ce5e64762a12f6a02a",
+					"02fe3e118689378e85076b79cb712f04d229485bddef5cd39b79c7963d1cf875",
+					"cdcad73e4f036ff2e6d25593205cd4449c696edd1f339c6fea4426857a65b3fb",
+					"4de8221f5baf84b1a4ced73588d4a6487809d034d9bc8271e72b419d3d2fca91"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/关于插件优化.md#4",
+							"docs/docx/关于插件优化.md#2",
+							"docs/docx/关于插件优化.md#10",
+							"docs/docx/关于插件优化.md#1",
+							"docs/docx/关于插件优化.md#3"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/关于插件优化.md#4",
+							"docs/docx/关于插件优化.md#2",
+							"docs/docx/关于插件优化.md#10",
+							"docs/docx/关于插件优化.md#1",
+							"docs/docx/关于插件优化.md#3"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-015",
+				"category": "插件优化",
+				"strategy": "hybrid",
+				"retrievedIds": [
+					"5aa8d49cff6e8a2a81e53fc5b48a69cafd01494d4abf53049f7847dcb4fcb0cb",
+					"7248ed17c6095943b700b7be3662dcae89ad8d9bb86200ce5e64762a12f6a02a",
+					"02fe3e118689378e85076b79cb712f04d229485bddef5cd39b79c7963d1cf875",
+					"cdcad73e4f036ff2e6d25593205cd4449c696edd1f339c6fea4426857a65b3fb",
+					"4de8221f5baf84b1a4ced73588d4a6487809d034d9bc8271e72b419d3d2fca91"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["v1.40 给所有插件添加了优化编号"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"5aa8d49cff6e8a2a81e53fc5b48a69cafd01494d4abf53049f7847dcb4fcb0cb",
+					"7248ed17c6095943b700b7be3662dcae89ad8d9bb86200ce5e64762a12f6a02a",
+					"02fe3e118689378e85076b79cb712f04d229485bddef5cd39b79c7963d1cf875",
+					"cdcad73e4f036ff2e6d25593205cd4449c696edd1f339c6fea4426857a65b3fb",
+					"4de8221f5baf84b1a4ced73588d4a6487809d034d9bc8271e72b419d3d2fca91"
+				],
+				"finalIds": [
+					"5aa8d49cff6e8a2a81e53fc5b48a69cafd01494d4abf53049f7847dcb4fcb0cb",
+					"7248ed17c6095943b700b7be3662dcae89ad8d9bb86200ce5e64762a12f6a02a",
+					"02fe3e118689378e85076b79cb712f04d229485bddef5cd39b79c7963d1cf875",
+					"cdcad73e4f036ff2e6d25593205cd4449c696edd1f339c6fea4426857a65b3fb",
+					"4de8221f5baf84b1a4ced73588d4a6487809d034d9bc8271e72b419d3d2fca91"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/关于插件优化.md#4",
+							"docs/docx/关于插件优化.md#2",
+							"docs/docx/关于插件优化.md#10",
+							"docs/docx/关于插件优化.md#1",
+							"docs/docx/关于插件优化.md#3"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/关于插件优化.md#4",
+							"docs/docx/关于插件优化.md#2",
+							"docs/docx/关于插件优化.md#10",
+							"docs/docx/关于插件优化.md#1",
+							"docs/docx/关于插件优化.md#3"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-016",
+				"category": "插件优化",
+				"strategy": "lexical",
+				"retrievedIds": [],
+				"matchedKeywords": [],
+				"missingKeywords": ["推翻 yep 的消息核心", "分离出窗口字符核心、对话框变形器、姓名框窗口、字体管理器"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [],
+				"finalIds": [],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					},
+					"final": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-016",
+				"category": "插件优化",
+				"strategy": "vector",
+				"retrievedIds": [
+					"5603d67b770c650d79b2ae59a997d1ba2ebb7fa12000292e3d1c88be1446e466",
+					"8abd078b13a6b31005e75beaca20413c6e3f8c5d931e290b677489b093c4a8cd",
+					"0bbfce89e4f1e2ef5f0b78f765c409c287a634e6774d4489c8c53b11a5fcf715",
+					"abe02804c692d6fca3b1b7959da68f9a8d88e8e41aff8c35dd4c8b77cfd5c3b0",
+					"d27538a286bf4d0376ad954a2c6a13aa50d133ca128c07e7a5179c06e4b0cbd1"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["推翻 yep 的消息核心", "分离出窗口字符核心、对话框变形器、姓名框窗口、字体管理器"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"5603d67b770c650d79b2ae59a997d1ba2ebb7fa12000292e3d1c88be1446e466",
+					"8abd078b13a6b31005e75beaca20413c6e3f8c5d931e290b677489b093c4a8cd",
+					"0bbfce89e4f1e2ef5f0b78f765c409c287a634e6774d4489c8c53b11a5fcf715",
+					"abe02804c692d6fca3b1b7959da68f9a8d88e8e41aff8c35dd4c8b77cfd5c3b0",
+					"d27538a286bf4d0376ad954a2c6a13aa50d133ca128c07e7a5179c06e4b0cbd1"
+				],
+				"finalIds": [
+					"5603d67b770c650d79b2ae59a997d1ba2ebb7fa12000292e3d1c88be1446e466",
+					"8abd078b13a6b31005e75beaca20413c6e3f8c5d931e290b677489b093c4a8cd",
+					"0bbfce89e4f1e2ef5f0b78f765c409c287a634e6774d4489c8c53b11a5fcf715",
+					"abe02804c692d6fca3b1b7959da68f9a8d88e8e41aff8c35dd4c8b77cfd5c3b0",
+					"d27538a286bf4d0376ad954a2c6a13aa50d133ca128c07e7a5179c06e4b0cbd1"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/注意_v3.82升级说明.md#14",
+							"docs/docx/插件详细手册/23.窗口字符/关于窗口字符底层全更新说明(v3.70).md#6",
+							"docs/docx/关于插件优化.md#26",
+							"docs/docx/注意_v3.82升级说明.md#12",
+							"docs/docx/插件详细手册/插件效果图速览v3.80.md#9"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 0.3333333333333333,
+							"10": 0.3333333333333333,
+							"30": 0.3333333333333333
+						},
+						"ndcgAtK": {
+							"5": 0.5,
+							"10": 0.5,
+							"30": 0.5
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/注意_v3.82升级说明.md#14",
+							"docs/docx/插件详细手册/23.窗口字符/关于窗口字符底层全更新说明(v3.70).md#6",
+							"docs/docx/关于插件优化.md#26",
+							"docs/docx/注意_v3.82升级说明.md#12",
+							"docs/docx/插件详细手册/插件效果图速览v3.80.md#9"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 0.3333333333333333,
+							"10": 0.3333333333333333,
+							"30": 0.3333333333333333
+						},
+						"ndcgAtK": {
+							"5": 0.5,
+							"10": 0.5,
+							"30": 0.5
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-016",
+				"category": "插件优化",
+				"strategy": "hybrid",
+				"retrievedIds": [
+					"5603d67b770c650d79b2ae59a997d1ba2ebb7fa12000292e3d1c88be1446e466",
+					"8abd078b13a6b31005e75beaca20413c6e3f8c5d931e290b677489b093c4a8cd",
+					"0bbfce89e4f1e2ef5f0b78f765c409c287a634e6774d4489c8c53b11a5fcf715",
+					"abe02804c692d6fca3b1b7959da68f9a8d88e8e41aff8c35dd4c8b77cfd5c3b0",
+					"d27538a286bf4d0376ad954a2c6a13aa50d133ca128c07e7a5179c06e4b0cbd1"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["推翻 yep 的消息核心", "分离出窗口字符核心、对话框变形器、姓名框窗口、字体管理器"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"5603d67b770c650d79b2ae59a997d1ba2ebb7fa12000292e3d1c88be1446e466",
+					"8abd078b13a6b31005e75beaca20413c6e3f8c5d931e290b677489b093c4a8cd",
+					"0bbfce89e4f1e2ef5f0b78f765c409c287a634e6774d4489c8c53b11a5fcf715",
+					"abe02804c692d6fca3b1b7959da68f9a8d88e8e41aff8c35dd4c8b77cfd5c3b0",
+					"d27538a286bf4d0376ad954a2c6a13aa50d133ca128c07e7a5179c06e4b0cbd1"
+				],
+				"finalIds": [
+					"5603d67b770c650d79b2ae59a997d1ba2ebb7fa12000292e3d1c88be1446e466",
+					"8abd078b13a6b31005e75beaca20413c6e3f8c5d931e290b677489b093c4a8cd",
+					"0bbfce89e4f1e2ef5f0b78f765c409c287a634e6774d4489c8c53b11a5fcf715",
+					"abe02804c692d6fca3b1b7959da68f9a8d88e8e41aff8c35dd4c8b77cfd5c3b0",
+					"d27538a286bf4d0376ad954a2c6a13aa50d133ca128c07e7a5179c06e4b0cbd1"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/注意_v3.82升级说明.md#14",
+							"docs/docx/插件详细手册/23.窗口字符/关于窗口字符底层全更新说明(v3.70).md#6",
+							"docs/docx/关于插件优化.md#26",
+							"docs/docx/注意_v3.82升级说明.md#12",
+							"docs/docx/插件详细手册/插件效果图速览v3.80.md#9"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 0.3333333333333333,
+							"10": 0.3333333333333333,
+							"30": 0.3333333333333333
+						},
+						"ndcgAtK": {
+							"5": 0.5,
+							"10": 0.5,
+							"30": 0.5
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/注意_v3.82升级说明.md#14",
+							"docs/docx/插件详细手册/23.窗口字符/关于窗口字符底层全更新说明(v3.70).md#6",
+							"docs/docx/关于插件优化.md#26",
+							"docs/docx/注意_v3.82升级说明.md#12",
+							"docs/docx/插件详细手册/插件效果图速览v3.80.md#9"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 0.3333333333333333,
+							"10": 0.3333333333333333,
+							"30": 0.3333333333333333
+						},
+						"ndcgAtK": {
+							"5": 0.5,
+							"10": 0.5,
+							"30": 0.5
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-017",
+				"category": "使用条款",
+				"strategy": "lexical",
+				"retrievedIds": [],
+				"matchedKeywords": [],
+				"missingKeywords": ["示例插件都可以免费商用", "素材需区分商用与非商用", "不能修改插件的文件名"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [],
+				"finalIds": [],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					},
+					"final": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-017",
+				"category": "使用条款",
+				"strategy": "vector",
+				"retrievedIds": [
+					"2ae8ebfff06fe9796bc8437f6b64e95877507977bc9377c0280d777f5d04c722",
+					"464757e97d0f64a13a86940f51e39ed8b64e83802271722771ff9f6676fd0664",
+					"a5a1d023ff766829115580aeb15f37c306b4aeacbfe424de006d67635efe16ef",
+					"721d75ddb23ee66f59f88285cca7792616a2cbcce50ac45c1c94c018c0a2e3ad",
+					"23e15a684c624eceaf27cb687778da44e985b66215e327e61bec94bcea9dc142"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["示例插件都可以免费商用", "素材需区分商用与非商用", "不能修改插件的文件名"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"2ae8ebfff06fe9796bc8437f6b64e95877507977bc9377c0280d777f5d04c722",
+					"464757e97d0f64a13a86940f51e39ed8b64e83802271722771ff9f6676fd0664",
+					"a5a1d023ff766829115580aeb15f37c306b4aeacbfe424de006d67635efe16ef",
+					"721d75ddb23ee66f59f88285cca7792616a2cbcce50ac45c1c94c018c0a2e3ad",
+					"23e15a684c624eceaf27cb687778da44e985b66215e327e61bec94bcea9dc142"
+				],
+				"finalIds": [
+					"2ae8ebfff06fe9796bc8437f6b64e95877507977bc9377c0280d777f5d04c722",
+					"464757e97d0f64a13a86940f51e39ed8b64e83802271722771ff9f6676fd0664",
+					"a5a1d023ff766829115580aeb15f37c306b4aeacbfe424de006d67635efe16ef",
+					"721d75ddb23ee66f59f88285cca7792616a2cbcce50ac45c1c94c018c0a2e3ad",
+					"23e15a684c624eceaf27cb687778da44e985b66215e327e61bec94bcea9dc142"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/插件详细手册/关于使用条款与商用说明.md#0",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#14",
+							"docs/docx/插件详细手册/关于使用条款与商用说明.md#41",
+							"docs/docx/插件详细手册/关于使用条款与商用说明.md#23",
+							"docs/docx/萌新索引（必看）.md#26"
+						],
+						"recallAtK": {
+							"5": 0.3333333333333333,
+							"10": 0.3333333333333333,
+							"30": 0.3333333333333333
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 0.541942129480027,
+							"10": 0.541942129480027,
+							"30": 0.541942129480027
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/插件详细手册/关于使用条款与商用说明.md#0",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#14",
+							"docs/docx/插件详细手册/关于使用条款与商用说明.md#41",
+							"docs/docx/插件详细手册/关于使用条款与商用说明.md#23",
+							"docs/docx/萌新索引（必看）.md#26"
+						],
+						"recallAtK": {
+							"5": 0.3333333333333333,
+							"10": 0.3333333333333333,
+							"30": 0.3333333333333333
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 0.541942129480027,
+							"10": 0.541942129480027,
+							"30": 0.541942129480027
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-017",
+				"category": "使用条款",
+				"strategy": "hybrid",
+				"retrievedIds": [
+					"2ae8ebfff06fe9796bc8437f6b64e95877507977bc9377c0280d777f5d04c722",
+					"464757e97d0f64a13a86940f51e39ed8b64e83802271722771ff9f6676fd0664",
+					"a5a1d023ff766829115580aeb15f37c306b4aeacbfe424de006d67635efe16ef",
+					"721d75ddb23ee66f59f88285cca7792616a2cbcce50ac45c1c94c018c0a2e3ad",
+					"23e15a684c624eceaf27cb687778da44e985b66215e327e61bec94bcea9dc142"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["示例插件都可以免费商用", "素材需区分商用与非商用", "不能修改插件的文件名"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"2ae8ebfff06fe9796bc8437f6b64e95877507977bc9377c0280d777f5d04c722",
+					"464757e97d0f64a13a86940f51e39ed8b64e83802271722771ff9f6676fd0664",
+					"a5a1d023ff766829115580aeb15f37c306b4aeacbfe424de006d67635efe16ef",
+					"721d75ddb23ee66f59f88285cca7792616a2cbcce50ac45c1c94c018c0a2e3ad",
+					"23e15a684c624eceaf27cb687778da44e985b66215e327e61bec94bcea9dc142"
+				],
+				"finalIds": [
+					"2ae8ebfff06fe9796bc8437f6b64e95877507977bc9377c0280d777f5d04c722",
+					"464757e97d0f64a13a86940f51e39ed8b64e83802271722771ff9f6676fd0664",
+					"a5a1d023ff766829115580aeb15f37c306b4aeacbfe424de006d67635efe16ef",
+					"721d75ddb23ee66f59f88285cca7792616a2cbcce50ac45c1c94c018c0a2e3ad",
+					"23e15a684c624eceaf27cb687778da44e985b66215e327e61bec94bcea9dc142"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/插件详细手册/关于使用条款与商用说明.md#0",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#14",
+							"docs/docx/插件详细手册/关于使用条款与商用说明.md#41",
+							"docs/docx/插件详细手册/关于使用条款与商用说明.md#23",
+							"docs/docx/萌新索引（必看）.md#26"
+						],
+						"recallAtK": {
+							"5": 0.3333333333333333,
+							"10": 0.3333333333333333,
+							"30": 0.3333333333333333
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 0.541942129480027,
+							"10": 0.541942129480027,
+							"30": 0.541942129480027
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/插件详细手册/关于使用条款与商用说明.md#0",
+							"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#14",
+							"docs/docx/插件详细手册/关于使用条款与商用说明.md#41",
+							"docs/docx/插件详细手册/关于使用条款与商用说明.md#23",
+							"docs/docx/萌新索引（必看）.md#26"
+						],
+						"recallAtK": {
+							"5": 0.3333333333333333,
+							"10": 0.3333333333333333,
+							"30": 0.3333333333333333
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 0.541942129480027,
+							"10": 0.541942129480027,
+							"30": 0.541942129480027
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-018",
+				"category": "角色设定",
+				"strategy": "lexical",
+				"retrievedIds": [],
+				"matchedKeywords": [],
+				"missingKeywords": ["容灾中国结用于数据容灾", "能实时备份并还原数据"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [],
+				"finalIds": [],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					},
+					"final": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-018",
+				"category": "角色设定",
+				"strategy": "vector",
+				"retrievedIds": [
+					"de6e43448244b8f8b61ba8997b16b559d99a31c58c9f4ce3aa9c5553e5dbe0f4",
+					"84d08f63d70f9c6e2a3577642da43c1d68a702a84af021537dbabcfc33bf1dcf",
+					"77b34385de4b10dcc55fcc1f8687e3b5ebc537f1f669760b5df72b9ca80fa1d5",
+					"a4cc9eea0e1324b4bd4a7cf08f41038913aa0b175d09a59bea30596099a159d0",
+					"0c349260585ea565f882c211030707b1808347c490d78ab58cffc0ba6ad16308"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["容灾中国结用于数据容灾", "能实时备份并还原数据"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"de6e43448244b8f8b61ba8997b16b559d99a31c58c9f4ce3aa9c5553e5dbe0f4",
+					"84d08f63d70f9c6e2a3577642da43c1d68a702a84af021537dbabcfc33bf1dcf",
+					"77b34385de4b10dcc55fcc1f8687e3b5ebc537f1f669760b5df72b9ca80fa1d5",
+					"a4cc9eea0e1324b4bd4a7cf08f41038913aa0b175d09a59bea30596099a159d0",
+					"0c349260585ea565f882c211030707b1808347c490d78ab58cffc0ba6ad16308"
+				],
+				"finalIds": [
+					"de6e43448244b8f8b61ba8997b16b559d99a31c58c9f4ce3aa9c5553e5dbe0f4",
+					"84d08f63d70f9c6e2a3577642da43c1d68a702a84af021537dbabcfc33bf1dcf",
+					"77b34385de4b10dcc55fcc1f8687e3b5ebc537f1f669760b5df72b9ca80fa1d5",
+					"a4cc9eea0e1324b4bd4a7cf08f41038913aa0b175d09a59bea30596099a159d0",
+					"0c349260585ea565f882c211030707b1808347c490d78ab58cffc0ba6ad16308"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#27",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#60",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#42",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#24",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#1"
+						],
+						"recallAtK": {
+							"5": 0.5,
+							"10": 0.5,
+							"30": 0.5
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 0.7871546029909718,
+							"10": 0.7871546029909718,
+							"30": 0.7871546029909718
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#27",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#60",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#42",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#24",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#1"
+						],
+						"recallAtK": {
+							"5": 0.5,
+							"10": 0.5,
+							"30": 0.5
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 0.7871546029909718,
+							"10": 0.7871546029909718,
+							"30": 0.7871546029909718
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-018",
+				"category": "角色设定",
+				"strategy": "hybrid",
+				"retrievedIds": [
+					"de6e43448244b8f8b61ba8997b16b559d99a31c58c9f4ce3aa9c5553e5dbe0f4",
+					"84d08f63d70f9c6e2a3577642da43c1d68a702a84af021537dbabcfc33bf1dcf",
+					"77b34385de4b10dcc55fcc1f8687e3b5ebc537f1f669760b5df72b9ca80fa1d5",
+					"a4cc9eea0e1324b4bd4a7cf08f41038913aa0b175d09a59bea30596099a159d0",
+					"0c349260585ea565f882c211030707b1808347c490d78ab58cffc0ba6ad16308"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["容灾中国结用于数据容灾", "能实时备份并还原数据"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"de6e43448244b8f8b61ba8997b16b559d99a31c58c9f4ce3aa9c5553e5dbe0f4",
+					"84d08f63d70f9c6e2a3577642da43c1d68a702a84af021537dbabcfc33bf1dcf",
+					"77b34385de4b10dcc55fcc1f8687e3b5ebc537f1f669760b5df72b9ca80fa1d5",
+					"a4cc9eea0e1324b4bd4a7cf08f41038913aa0b175d09a59bea30596099a159d0",
+					"0c349260585ea565f882c211030707b1808347c490d78ab58cffc0ba6ad16308"
+				],
+				"finalIds": [
+					"de6e43448244b8f8b61ba8997b16b559d99a31c58c9f4ce3aa9c5553e5dbe0f4",
+					"84d08f63d70f9c6e2a3577642da43c1d68a702a84af021537dbabcfc33bf1dcf",
+					"77b34385de4b10dcc55fcc1f8687e3b5ebc537f1f669760b5df72b9ca80fa1d5",
+					"a4cc9eea0e1324b4bd4a7cf08f41038913aa0b175d09a59bea30596099a159d0",
+					"0c349260585ea565f882c211030707b1808347c490d78ab58cffc0ba6ad16308"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#27",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#60",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#42",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#24",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#1"
+						],
+						"recallAtK": {
+							"5": 0.5,
+							"10": 0.5,
+							"30": 0.5
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 0.7871546029909718,
+							"10": 0.7871546029909718,
+							"30": 0.7871546029909718
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#27",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#60",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#42",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#24",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#1"
+						],
+						"recallAtK": {
+							"5": 0.5,
+							"10": 0.5,
+							"30": 0.5
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 0.7871546029909718,
+							"10": 0.7871546029909718,
+							"30": 0.7871546029909718
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-019",
+				"category": "角色设定",
+				"strategy": "lexical",
+				"retrievedIds": [],
+				"matchedKeywords": [],
+				"missingKeywords": ["实体蝴蝶结是系统标识 id", "相当于实时 GPS 定位系统"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [],
+				"finalIds": [],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					},
+					"final": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-019",
+				"category": "角色设定",
+				"strategy": "vector",
+				"retrievedIds": [
+					"a4cc9eea0e1324b4bd4a7cf08f41038913aa0b175d09a59bea30596099a159d0",
+					"7b952b3a5992acd725d4305b324821528c72bb116f37e34c0a61329f9b2beb7c",
+					"ebdbfb9b2c7c1856fffb1bca4fdc17c34ea46b37652a50821fd628c8bd6aa184",
+					"367a9e373edf7364415682d381d146b8ae4ffc05e2b4a805492160e1b8e7d4b7",
+					"20e0d0826715c7a028e3c77f53d05fbaca2b8171441f864bd84ddda5e0f8e9fb"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["实体蝴蝶结是系统标识 id", "相当于实时 GPS 定位系统"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"a4cc9eea0e1324b4bd4a7cf08f41038913aa0b175d09a59bea30596099a159d0",
+					"7b952b3a5992acd725d4305b324821528c72bb116f37e34c0a61329f9b2beb7c",
+					"ebdbfb9b2c7c1856fffb1bca4fdc17c34ea46b37652a50821fd628c8bd6aa184",
+					"367a9e373edf7364415682d381d146b8ae4ffc05e2b4a805492160e1b8e7d4b7",
+					"20e0d0826715c7a028e3c77f53d05fbaca2b8171441f864bd84ddda5e0f8e9fb"
+				],
+				"finalIds": [
+					"a4cc9eea0e1324b4bd4a7cf08f41038913aa0b175d09a59bea30596099a159d0",
+					"7b952b3a5992acd725d4305b324821528c72bb116f37e34c0a61329f9b2beb7c",
+					"ebdbfb9b2c7c1856fffb1bca4fdc17c34ea46b37652a50821fd628c8bd6aa184",
+					"367a9e373edf7364415682d381d146b8ae4ffc05e2b4a805492160e1b8e7d4b7",
+					"20e0d0826715c7a028e3c77f53d05fbaca2b8171441f864bd84ddda5e0f8e9fb"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#24",
+							"docs/docx/插件详细手册/9.物体触发/物体设计-复制事件的批量管理.md#15",
+							"docs/docx/插件详细手册/16.图片/特效设计-购物频道.md#11",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#63",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#50"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#24",
+							"docs/docx/插件详细手册/9.物体触发/物体设计-复制事件的批量管理.md#15",
+							"docs/docx/插件详细手册/16.图片/特效设计-购物频道.md#11",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#63",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#50"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-019",
+				"category": "角色设定",
+				"strategy": "hybrid",
+				"retrievedIds": [
+					"a4cc9eea0e1324b4bd4a7cf08f41038913aa0b175d09a59bea30596099a159d0",
+					"7b952b3a5992acd725d4305b324821528c72bb116f37e34c0a61329f9b2beb7c",
+					"ebdbfb9b2c7c1856fffb1bca4fdc17c34ea46b37652a50821fd628c8bd6aa184",
+					"367a9e373edf7364415682d381d146b8ae4ffc05e2b4a805492160e1b8e7d4b7",
+					"20e0d0826715c7a028e3c77f53d05fbaca2b8171441f864bd84ddda5e0f8e9fb"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["实体蝴蝶结是系统标识 id", "相当于实时 GPS 定位系统"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"a4cc9eea0e1324b4bd4a7cf08f41038913aa0b175d09a59bea30596099a159d0",
+					"7b952b3a5992acd725d4305b324821528c72bb116f37e34c0a61329f9b2beb7c",
+					"ebdbfb9b2c7c1856fffb1bca4fdc17c34ea46b37652a50821fd628c8bd6aa184",
+					"367a9e373edf7364415682d381d146b8ae4ffc05e2b4a805492160e1b8e7d4b7",
+					"20e0d0826715c7a028e3c77f53d05fbaca2b8171441f864bd84ddda5e0f8e9fb"
+				],
+				"finalIds": [
+					"a4cc9eea0e1324b4bd4a7cf08f41038913aa0b175d09a59bea30596099a159d0",
+					"7b952b3a5992acd725d4305b324821528c72bb116f37e34c0a61329f9b2beb7c",
+					"ebdbfb9b2c7c1856fffb1bca4fdc17c34ea46b37652a50821fd628c8bd6aa184",
+					"367a9e373edf7364415682d381d146b8ae4ffc05e2b4a805492160e1b8e7d4b7",
+					"20e0d0826715c7a028e3c77f53d05fbaca2b8171441f864bd84ddda5e0f8e9fb"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#24",
+							"docs/docx/插件详细手册/9.物体触发/物体设计-复制事件的批量管理.md#15",
+							"docs/docx/插件详细手册/16.图片/特效设计-购物频道.md#11",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#63",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#50"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#24",
+							"docs/docx/插件详细手册/9.物体触发/物体设计-复制事件的批量管理.md#15",
+							"docs/docx/插件详细手册/16.图片/特效设计-购物频道.md#11",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#63",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#50"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-020",
+				"category": "角色设定",
+				"strategy": "lexical",
+				"retrievedIds": [],
+				"matchedKeywords": [],
+				"missingKeywords": ["与人类区别不大", "只是有很多奇奇怪怪的科技"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [],
+				"finalIds": [],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					},
+					"final": {
+						"ids": [],
+						"recallAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"precisionAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"mrrAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						},
+						"ndcgAtK": {
+							"5": 0,
+							"10": 0,
+							"30": 0
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-020",
+				"category": "角色设定",
+				"strategy": "vector",
+				"retrievedIds": [
+					"a648f500470ebb4d477a61c1994f74821bede5b1975ff236fd188ffaa17fab3b",
+					"e3e88e068cb94c55b67976ece1578d3c6abbf44cd248f858cd8bf591404d0887",
+					"bc89b63e368e89f025e88599258451dda8673e6c45e54636349d78618b9b229e",
+					"0fc3e3086daa2ef029931012321c2fb2e1256910a61f32c6b84db028a2af7605",
+					"f4f01df382930e0a2d9940afd772089cddd6f9022f0402c7f361f2720e70493c"
+				],
+				"matchedKeywords": ["只是有很多奇奇怪怪的科技"],
+				"missingKeywords": ["与人类区别不大"],
+				"hasExpectedKeyword": true,
+				"expectedKeywordCoverage": 0.5,
+				"candidateIds": [
+					"a648f500470ebb4d477a61c1994f74821bede5b1975ff236fd188ffaa17fab3b",
+					"e3e88e068cb94c55b67976ece1578d3c6abbf44cd248f858cd8bf591404d0887",
+					"bc89b63e368e89f025e88599258451dda8673e6c45e54636349d78618b9b229e",
+					"0fc3e3086daa2ef029931012321c2fb2e1256910a61f32c6b84db028a2af7605",
+					"f4f01df382930e0a2d9940afd772089cddd6f9022f0402c7f361f2720e70493c"
+				],
+				"finalIds": [
+					"a648f500470ebb4d477a61c1994f74821bede5b1975ff236fd188ffaa17fab3b",
+					"e3e88e068cb94c55b67976ece1578d3c6abbf44cd248f858cd8bf591404d0887",
+					"bc89b63e368e89f025e88599258451dda8673e6c45e54636349d78618b9b229e",
+					"0fc3e3086daa2ef029931012321c2fb2e1256910a61f32c6b84db028a2af7605",
+					"f4f01df382930e0a2d9940afd772089cddd6f9022f0402c7f361f2720e70493c"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#31",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#0",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#37",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#33",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#26"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#31",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#0",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#37",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#33",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#26"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "qa-020",
+				"category": "角色设定",
+				"strategy": "hybrid",
+				"retrievedIds": [
+					"a648f500470ebb4d477a61c1994f74821bede5b1975ff236fd188ffaa17fab3b",
+					"e3e88e068cb94c55b67976ece1578d3c6abbf44cd248f858cd8bf591404d0887",
+					"bc89b63e368e89f025e88599258451dda8673e6c45e54636349d78618b9b229e",
+					"0fc3e3086daa2ef029931012321c2fb2e1256910a61f32c6b84db028a2af7605",
+					"f4f01df382930e0a2d9940afd772089cddd6f9022f0402c7f361f2720e70493c"
+				],
+				"matchedKeywords": ["只是有很多奇奇怪怪的科技"],
+				"missingKeywords": ["与人类区别不大"],
+				"hasExpectedKeyword": true,
+				"expectedKeywordCoverage": 0.5,
+				"candidateIds": [
+					"a648f500470ebb4d477a61c1994f74821bede5b1975ff236fd188ffaa17fab3b",
+					"e3e88e068cb94c55b67976ece1578d3c6abbf44cd248f858cd8bf591404d0887",
+					"bc89b63e368e89f025e88599258451dda8673e6c45e54636349d78618b9b229e",
+					"0fc3e3086daa2ef029931012321c2fb2e1256910a61f32c6b84db028a2af7605",
+					"f4f01df382930e0a2d9940afd772089cddd6f9022f0402c7f361f2720e70493c"
+				],
+				"finalIds": [
+					"a648f500470ebb4d477a61c1994f74821bede5b1975ff236fd188ffaa17fab3b",
+					"e3e88e068cb94c55b67976ece1578d3c6abbf44cd248f858cd8bf591404d0887",
+					"bc89b63e368e89f025e88599258451dda8673e6c45e54636349d78618b9b229e",
+					"0fc3e3086daa2ef029931012321c2fb2e1256910a61f32c6b84db028a2af7605",
+					"f4f01df382930e0a2d9940afd772089cddd6f9022f0402c7f361f2720e70493c"
+				],
+				"goldMetrics": {
+					"candidate": {
+						"ids": [
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#31",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#0",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#37",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#33",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#26"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					},
+					"final": {
+						"ids": [
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#31",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#0",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#37",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#33",
+							"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#26"
+						],
+						"recallAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"precisionAtK": {
+							"5": 0.2,
+							"10": 0.2,
+							"30": 0.2
+						},
+						"mrrAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						},
+						"ndcgAtK": {
+							"5": 1,
+							"10": 1,
+							"30": 1
+						}
+					}
+				},
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "neg-001",
+				"category": "角色设定·不可回答",
+				"strategy": "lexical",
+				"retrievedIds": [],
+				"matchedKeywords": [],
+				"missingKeywords": ["小爱丽丝购物频道里售卖的商品定价规则是什么？"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [],
+				"finalIds": [],
+				"goldMetrics": null,
+				"isolationReason": "gold-missing",
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "neg-001",
+				"category": "角色设定·不可回答",
+				"strategy": "vector",
+				"retrievedIds": [
+					"c0eb6dbeb7f7c8dff4a121ed11d606cafaa5e8492eb8df4d3716caf9a79a518d",
+					"58acb7d159b99b6a903cf02d7916a13112b636dcbd014e669f7833c33bef819b",
+					"4b4745cb6b0525e4b7976a0cf2a4a72222f48bfdfd216575022fe6e6dbfdef11",
+					"9cad3fa90fdcd1bd432e09e233b0863046bb2ff259ddc9c7a944001a544152f4",
+					"07f4c2e33a3363f645608b23885fc11f9dd3db03ff0736c81221785ba378e8d2"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["小爱丽丝购物频道里售卖的商品定价规则是什么？"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"c0eb6dbeb7f7c8dff4a121ed11d606cafaa5e8492eb8df4d3716caf9a79a518d",
+					"58acb7d159b99b6a903cf02d7916a13112b636dcbd014e669f7833c33bef819b",
+					"4b4745cb6b0525e4b7976a0cf2a4a72222f48bfdfd216575022fe6e6dbfdef11",
+					"9cad3fa90fdcd1bd432e09e233b0863046bb2ff259ddc9c7a944001a544152f4",
+					"07f4c2e33a3363f645608b23885fc11f9dd3db03ff0736c81221785ba378e8d2"
+				],
+				"finalIds": [
+					"c0eb6dbeb7f7c8dff4a121ed11d606cafaa5e8492eb8df4d3716caf9a79a518d",
+					"58acb7d159b99b6a903cf02d7916a13112b636dcbd014e669f7833c33bef819b",
+					"4b4745cb6b0525e4b7976a0cf2a4a72222f48bfdfd216575022fe6e6dbfdef11",
+					"9cad3fa90fdcd1bd432e09e233b0863046bb2ff259ddc9c7a944001a544152f4",
+					"07f4c2e33a3363f645608b23885fc11f9dd3db03ff0736c81221785ba378e8d2"
+				],
+				"goldMetrics": null,
+				"isolationReason": "gold-missing",
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "neg-001",
+				"category": "角色设定·不可回答",
+				"strategy": "hybrid",
+				"retrievedIds": [
+					"c0eb6dbeb7f7c8dff4a121ed11d606cafaa5e8492eb8df4d3716caf9a79a518d",
+					"58acb7d159b99b6a903cf02d7916a13112b636dcbd014e669f7833c33bef819b",
+					"4b4745cb6b0525e4b7976a0cf2a4a72222f48bfdfd216575022fe6e6dbfdef11",
+					"9cad3fa90fdcd1bd432e09e233b0863046bb2ff259ddc9c7a944001a544152f4",
+					"07f4c2e33a3363f645608b23885fc11f9dd3db03ff0736c81221785ba378e8d2"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["小爱丽丝购物频道里售卖的商品定价规则是什么？"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"c0eb6dbeb7f7c8dff4a121ed11d606cafaa5e8492eb8df4d3716caf9a79a518d",
+					"58acb7d159b99b6a903cf02d7916a13112b636dcbd014e669f7833c33bef819b",
+					"4b4745cb6b0525e4b7976a0cf2a4a72222f48bfdfd216575022fe6e6dbfdef11",
+					"9cad3fa90fdcd1bd432e09e233b0863046bb2ff259ddc9c7a944001a544152f4",
+					"07f4c2e33a3363f645608b23885fc11f9dd3db03ff0736c81221785ba378e8d2"
+				],
+				"finalIds": [
+					"c0eb6dbeb7f7c8dff4a121ed11d606cafaa5e8492eb8df4d3716caf9a79a518d",
+					"58acb7d159b99b6a903cf02d7916a13112b636dcbd014e669f7833c33bef819b",
+					"4b4745cb6b0525e4b7976a0cf2a4a72222f48bfdfd216575022fe6e6dbfdef11",
+					"9cad3fa90fdcd1bd432e09e233b0863046bb2ff259ddc9c7a944001a544152f4",
+					"07f4c2e33a3363f645608b23885fc11f9dd3db03ff0736c81221785ba378e8d2"
+				],
+				"goldMetrics": null,
+				"isolationReason": "gold-missing",
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "neg-002",
+				"category": "角色设定·不可回答",
+				"strategy": "lexical",
+				"retrievedIds": [],
+				"matchedKeywords": [],
+				"missingKeywords": ["量子妹的生日具体是哪一天？"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [],
+				"finalIds": [],
+				"goldMetrics": null,
+				"isolationReason": "gold-missing",
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "neg-002",
+				"category": "角色设定·不可回答",
+				"strategy": "vector",
+				"retrievedIds": [
+					"9e68b82e5cdf99f963488dd17e7e9b110831ddc6b45c32b0970db66e68d94bb5",
+					"5f87cffdc925bab5e47285bff45e00264dba4c80fbb9d345576d478d19f14aca",
+					"59ff781f7e164fa23b357cea2c0615c080f749b4f7d6d5b4a4f8dc5ce816bad9",
+					"e3e88e068cb94c55b67976ece1578d3c6abbf44cd248f858cd8bf591404d0887",
+					"28006f56a21c8d114f2f12afe8cbf4b018385de1b9281f96d81422ff43282cae"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["量子妹的生日具体是哪一天？"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"9e68b82e5cdf99f963488dd17e7e9b110831ddc6b45c32b0970db66e68d94bb5",
+					"5f87cffdc925bab5e47285bff45e00264dba4c80fbb9d345576d478d19f14aca",
+					"59ff781f7e164fa23b357cea2c0615c080f749b4f7d6d5b4a4f8dc5ce816bad9",
+					"e3e88e068cb94c55b67976ece1578d3c6abbf44cd248f858cd8bf591404d0887",
+					"28006f56a21c8d114f2f12afe8cbf4b018385de1b9281f96d81422ff43282cae"
+				],
+				"finalIds": [
+					"9e68b82e5cdf99f963488dd17e7e9b110831ddc6b45c32b0970db66e68d94bb5",
+					"5f87cffdc925bab5e47285bff45e00264dba4c80fbb9d345576d478d19f14aca",
+					"59ff781f7e164fa23b357cea2c0615c080f749b4f7d6d5b4a4f8dc5ce816bad9",
+					"e3e88e068cb94c55b67976ece1578d3c6abbf44cd248f858cd8bf591404d0887",
+					"28006f56a21c8d114f2f12afe8cbf4b018385de1b9281f96d81422ff43282cae"
+				],
+				"goldMetrics": null,
+				"isolationReason": "gold-missing",
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "neg-002",
+				"category": "角色设定·不可回答",
+				"strategy": "hybrid",
+				"retrievedIds": [
+					"9e68b82e5cdf99f963488dd17e7e9b110831ddc6b45c32b0970db66e68d94bb5",
+					"5f87cffdc925bab5e47285bff45e00264dba4c80fbb9d345576d478d19f14aca",
+					"59ff781f7e164fa23b357cea2c0615c080f749b4f7d6d5b4a4f8dc5ce816bad9",
+					"e3e88e068cb94c55b67976ece1578d3c6abbf44cd248f858cd8bf591404d0887",
+					"28006f56a21c8d114f2f12afe8cbf4b018385de1b9281f96d81422ff43282cae"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["量子妹的生日具体是哪一天？"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"9e68b82e5cdf99f963488dd17e7e9b110831ddc6b45c32b0970db66e68d94bb5",
+					"5f87cffdc925bab5e47285bff45e00264dba4c80fbb9d345576d478d19f14aca",
+					"59ff781f7e164fa23b357cea2c0615c080f749b4f7d6d5b4a4f8dc5ce816bad9",
+					"e3e88e068cb94c55b67976ece1578d3c6abbf44cd248f858cd8bf591404d0887",
+					"28006f56a21c8d114f2f12afe8cbf4b018385de1b9281f96d81422ff43282cae"
+				],
+				"finalIds": [
+					"9e68b82e5cdf99f963488dd17e7e9b110831ddc6b45c32b0970db66e68d94bb5",
+					"5f87cffdc925bab5e47285bff45e00264dba4c80fbb9d345576d478d19f14aca",
+					"59ff781f7e164fa23b357cea2c0615c080f749b4f7d6d5b4a4f8dc5ce816bad9",
+					"e3e88e068cb94c55b67976ece1578d3c6abbf44cd248f858cd8bf591404d0887",
+					"28006f56a21c8d114f2f12afe8cbf4b018385de1b9281f96d81422ff43282cae"
+				],
+				"goldMetrics": null,
+				"isolationReason": "gold-missing",
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "neg-003",
+				"category": "版本与兼容性·不可回答",
+				"strategy": "lexical",
+				"retrievedIds": [],
+				"matchedKeywords": [],
+				"missingKeywords": ["Rmmv 官方正版软件在淘宝上的售价是多少钱？"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [],
+				"finalIds": [],
+				"goldMetrics": null,
+				"isolationReason": "gold-missing",
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "neg-003",
+				"category": "版本与兼容性·不可回答",
+				"strategy": "vector",
+				"retrievedIds": [
+					"5580659121c40bab93cf24456b7b3fd2a8d92cc69ec71b9d7a600a652ab3b383",
+					"9bbc63715502d6b9df9540bdcd9e179df553589d00604d9a5d0b37988c3eb9ff",
+					"cfc6638651e540a2f23624aed903bf3d89636130a0019d30f3113d799cbc6db0",
+					"68454acecb0848e8e9ab466e8b2ebf278add597f58ea746b7d0ca16aeb17c4d3",
+					"d2fb918a7d45a1b558dc4ce8f29499423bfd765032a12bacc0fd74517d9e77ff"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["Rmmv 官方正版软件在淘宝上的售价是多少钱？"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"5580659121c40bab93cf24456b7b3fd2a8d92cc69ec71b9d7a600a652ab3b383",
+					"9bbc63715502d6b9df9540bdcd9e179df553589d00604d9a5d0b37988c3eb9ff",
+					"cfc6638651e540a2f23624aed903bf3d89636130a0019d30f3113d799cbc6db0",
+					"68454acecb0848e8e9ab466e8b2ebf278add597f58ea746b7d0ca16aeb17c4d3",
+					"d2fb918a7d45a1b558dc4ce8f29499423bfd765032a12bacc0fd74517d9e77ff"
+				],
+				"finalIds": [
+					"5580659121c40bab93cf24456b7b3fd2a8d92cc69ec71b9d7a600a652ab3b383",
+					"9bbc63715502d6b9df9540bdcd9e179df553589d00604d9a5d0b37988c3eb9ff",
+					"cfc6638651e540a2f23624aed903bf3d89636130a0019d30f3113d799cbc6db0",
+					"68454acecb0848e8e9ab466e8b2ebf278add597f58ea746b7d0ca16aeb17c4d3",
+					"d2fb918a7d45a1b558dc4ce8f29499423bfd765032a12bacc0fd74517d9e77ff"
+				],
+				"goldMetrics": null,
+				"isolationReason": "gold-missing",
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "neg-003",
+				"category": "版本与兼容性·不可回答",
+				"strategy": "hybrid",
+				"retrievedIds": [
+					"5580659121c40bab93cf24456b7b3fd2a8d92cc69ec71b9d7a600a652ab3b383",
+					"9bbc63715502d6b9df9540bdcd9e179df553589d00604d9a5d0b37988c3eb9ff",
+					"cfc6638651e540a2f23624aed903bf3d89636130a0019d30f3113d799cbc6db0",
+					"68454acecb0848e8e9ab466e8b2ebf278add597f58ea746b7d0ca16aeb17c4d3",
+					"d2fb918a7d45a1b558dc4ce8f29499423bfd765032a12bacc0fd74517d9e77ff"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["Rmmv 官方正版软件在淘宝上的售价是多少钱？"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"5580659121c40bab93cf24456b7b3fd2a8d92cc69ec71b9d7a600a652ab3b383",
+					"9bbc63715502d6b9df9540bdcd9e179df553589d00604d9a5d0b37988c3eb9ff",
+					"cfc6638651e540a2f23624aed903bf3d89636130a0019d30f3113d799cbc6db0",
+					"68454acecb0848e8e9ab466e8b2ebf278add597f58ea746b7d0ca16aeb17c4d3",
+					"d2fb918a7d45a1b558dc4ce8f29499423bfd765032a12bacc0fd74517d9e77ff"
+				],
+				"finalIds": [
+					"5580659121c40bab93cf24456b7b3fd2a8d92cc69ec71b9d7a600a652ab3b383",
+					"9bbc63715502d6b9df9540bdcd9e179df553589d00604d9a5d0b37988c3eb9ff",
+					"cfc6638651e540a2f23624aed903bf3d89636130a0019d30f3113d799cbc6db0",
+					"68454acecb0848e8e9ab466e8b2ebf278add597f58ea746b7d0ca16aeb17c4d3",
+					"d2fb918a7d45a1b558dc4ce8f29499423bfd765032a12bacc0fd74517d9e77ff"
+				],
+				"goldMetrics": null,
+				"isolationReason": "gold-missing",
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "neg-004",
+				"category": "FAQ·不可回答",
+				"strategy": "lexical",
+				"retrievedIds": [],
+				"matchedKeywords": [],
+				"missingKeywords": ["作者用于答疑的官方 QQ 群号具体是多少？"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [],
+				"finalIds": [],
+				"goldMetrics": null,
+				"isolationReason": "gold-missing",
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "neg-004",
+				"category": "FAQ·不可回答",
+				"strategy": "vector",
+				"retrievedIds": [
+					"84e721749ca235ac09ad6eda7dbd322c388d6d0002bd3ba923bdbdddf97e9321",
+					"6338497becb3852e658ddbeae9d067819e2ac41920f54eec3265ca4acb7121f1",
+					"97a3d6e2e47abef2365c49d062855b8130881cae826e0b229cb2c4090ae0ab0d",
+					"89ec668c44293c0493012bbe8ad0fbd300629fcc942190315f5e21434b0a01b0",
+					"926bacc2cc675e158baf5663626528f51a344e6fc70ce956ce624521bc4ffef6"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["作者用于答疑的官方 QQ 群号具体是多少？"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"84e721749ca235ac09ad6eda7dbd322c388d6d0002bd3ba923bdbdddf97e9321",
+					"6338497becb3852e658ddbeae9d067819e2ac41920f54eec3265ca4acb7121f1",
+					"97a3d6e2e47abef2365c49d062855b8130881cae826e0b229cb2c4090ae0ab0d",
+					"89ec668c44293c0493012bbe8ad0fbd300629fcc942190315f5e21434b0a01b0",
+					"926bacc2cc675e158baf5663626528f51a344e6fc70ce956ce624521bc4ffef6"
+				],
+				"finalIds": [
+					"84e721749ca235ac09ad6eda7dbd322c388d6d0002bd3ba923bdbdddf97e9321",
+					"6338497becb3852e658ddbeae9d067819e2ac41920f54eec3265ca4acb7121f1",
+					"97a3d6e2e47abef2365c49d062855b8130881cae826e0b229cb2c4090ae0ab0d",
+					"89ec668c44293c0493012bbe8ad0fbd300629fcc942190315f5e21434b0a01b0",
+					"926bacc2cc675e158baf5663626528f51a344e6fc70ce956ce624521bc4ffef6"
+				],
+				"goldMetrics": null,
+				"isolationReason": "gold-missing",
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "neg-004",
+				"category": "FAQ·不可回答",
+				"strategy": "hybrid",
+				"retrievedIds": [
+					"84e721749ca235ac09ad6eda7dbd322c388d6d0002bd3ba923bdbdddf97e9321",
+					"6338497becb3852e658ddbeae9d067819e2ac41920f54eec3265ca4acb7121f1",
+					"97a3d6e2e47abef2365c49d062855b8130881cae826e0b229cb2c4090ae0ab0d",
+					"89ec668c44293c0493012bbe8ad0fbd300629fcc942190315f5e21434b0a01b0",
+					"926bacc2cc675e158baf5663626528f51a344e6fc70ce956ce624521bc4ffef6"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["作者用于答疑的官方 QQ 群号具体是多少？"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"84e721749ca235ac09ad6eda7dbd322c388d6d0002bd3ba923bdbdddf97e9321",
+					"6338497becb3852e658ddbeae9d067819e2ac41920f54eec3265ca4acb7121f1",
+					"97a3d6e2e47abef2365c49d062855b8130881cae826e0b229cb2c4090ae0ab0d",
+					"89ec668c44293c0493012bbe8ad0fbd300629fcc942190315f5e21434b0a01b0",
+					"926bacc2cc675e158baf5663626528f51a344e6fc70ce956ce624521bc4ffef6"
+				],
+				"finalIds": [
+					"84e721749ca235ac09ad6eda7dbd322c388d6d0002bd3ba923bdbdddf97e9321",
+					"6338497becb3852e658ddbeae9d067819e2ac41920f54eec3265ca4acb7121f1",
+					"97a3d6e2e47abef2365c49d062855b8130881cae826e0b229cb2c4090ae0ab0d",
+					"89ec668c44293c0493012bbe8ad0fbd300629fcc942190315f5e21434b0a01b0",
+					"926bacc2cc675e158baf5663626528f51a344e6fc70ce956ce624521bc4ffef6"
+				],
+				"goldMetrics": null,
+				"isolationReason": "gold-missing",
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "neg-005",
+				"category": "角色设定·不可回答",
+				"strategy": "lexical",
+				"retrievedIds": [],
+				"matchedKeywords": [],
+				"missingKeywords": ["小爱丽丝的容灾中国结在商店里卖多少钱？"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [],
+				"finalIds": [],
+				"goldMetrics": null,
+				"isolationReason": "gold-missing",
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "neg-005",
+				"category": "角色设定·不可回答",
+				"strategy": "vector",
+				"retrievedIds": [
+					"de6e43448244b8f8b61ba8997b16b559d99a31c58c9f4ce3aa9c5553e5dbe0f4",
+					"84d08f63d70f9c6e2a3577642da43c1d68a702a84af021537dbabcfc33bf1dcf",
+					"3d37c673b5e5e18488d6c82fb13afb6c3a04f406620f6e1a10d7af1361ed12e5",
+					"58acb7d159b99b6a903cf02d7916a13112b636dcbd014e669f7833c33bef819b",
+					"4751cd07410b372da8f5de02a7a7fc2a3cb496d17bc892c9578ae93b5bbe5e5d"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["小爱丽丝的容灾中国结在商店里卖多少钱？"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"de6e43448244b8f8b61ba8997b16b559d99a31c58c9f4ce3aa9c5553e5dbe0f4",
+					"84d08f63d70f9c6e2a3577642da43c1d68a702a84af021537dbabcfc33bf1dcf",
+					"3d37c673b5e5e18488d6c82fb13afb6c3a04f406620f6e1a10d7af1361ed12e5",
+					"58acb7d159b99b6a903cf02d7916a13112b636dcbd014e669f7833c33bef819b",
+					"4751cd07410b372da8f5de02a7a7fc2a3cb496d17bc892c9578ae93b5bbe5e5d"
+				],
+				"finalIds": [
+					"de6e43448244b8f8b61ba8997b16b559d99a31c58c9f4ce3aa9c5553e5dbe0f4",
+					"84d08f63d70f9c6e2a3577642da43c1d68a702a84af021537dbabcfc33bf1dcf",
+					"3d37c673b5e5e18488d6c82fb13afb6c3a04f406620f6e1a10d7af1361ed12e5",
+					"58acb7d159b99b6a903cf02d7916a13112b636dcbd014e669f7833c33bef819b",
+					"4751cd07410b372da8f5de02a7a7fc2a3cb496d17bc892c9578ae93b5bbe5e5d"
+				],
+				"goldMetrics": null,
+				"isolationReason": "gold-missing",
+				"configVersion": "ai-rag-phase3"
+			},
+			{
+				"questionId": "neg-005",
+				"category": "角色设定·不可回答",
+				"strategy": "hybrid",
+				"retrievedIds": [
+					"de6e43448244b8f8b61ba8997b16b559d99a31c58c9f4ce3aa9c5553e5dbe0f4",
+					"84d08f63d70f9c6e2a3577642da43c1d68a702a84af021537dbabcfc33bf1dcf",
+					"3d37c673b5e5e18488d6c82fb13afb6c3a04f406620f6e1a10d7af1361ed12e5",
+					"58acb7d159b99b6a903cf02d7916a13112b636dcbd014e669f7833c33bef819b",
+					"4751cd07410b372da8f5de02a7a7fc2a3cb496d17bc892c9578ae93b5bbe5e5d"
+				],
+				"matchedKeywords": [],
+				"missingKeywords": ["小爱丽丝的容灾中国结在商店里卖多少钱？"],
+				"hasExpectedKeyword": false,
+				"expectedKeywordCoverage": 0,
+				"candidateIds": [
+					"de6e43448244b8f8b61ba8997b16b559d99a31c58c9f4ce3aa9c5553e5dbe0f4",
+					"84d08f63d70f9c6e2a3577642da43c1d68a702a84af021537dbabcfc33bf1dcf",
+					"3d37c673b5e5e18488d6c82fb13afb6c3a04f406620f6e1a10d7af1361ed12e5",
+					"58acb7d159b99b6a903cf02d7916a13112b636dcbd014e669f7833c33bef819b",
+					"4751cd07410b372da8f5de02a7a7fc2a3cb496d17bc892c9578ae93b5bbe5e5d"
+				],
+				"finalIds": [
+					"de6e43448244b8f8b61ba8997b16b559d99a31c58c9f4ce3aa9c5553e5dbe0f4",
+					"84d08f63d70f9c6e2a3577642da43c1d68a702a84af021537dbabcfc33bf1dcf",
+					"3d37c673b5e5e18488d6c82fb13afb6c3a04f406620f6e1a10d7af1361ed12e5",
+					"58acb7d159b99b6a903cf02d7916a13112b636dcbd014e669f7833c33bef819b",
+					"4751cd07410b372da8f5de02a7a7fc2a3cb496d17bc892c9578ae93b5bbe5e5d"
+				],
+				"goldMetrics": null,
+				"isolationReason": "gold-missing",
+				"configVersion": "ai-rag-phase3"
+			}
+		],
+		"summaries": [
+			{
+				"strategy": "lexical",
+				"questionCount": 25,
+				"questionHitCount": 0,
+				"questionHitRate": 0,
+				"meanExpectedKeywordCoverage": 0
+			},
+			{
+				"strategy": "vector",
+				"questionCount": 25,
+				"questionHitCount": 2,
+				"questionHitRate": 0.08,
+				"meanExpectedKeywordCoverage": 0.04
+			},
+			{
+				"strategy": "hybrid",
+				"questionCount": 25,
+				"questionHitCount": 2,
+				"questionHitRate": 0.08,
+				"meanExpectedKeywordCoverage": 0.04
+			}
+		],
+		"configVersion": "ai-rag-phase3"
+	},
+	"promptfoo": {
+		"configPath": "packages/ai-rag-api/promptfoo.yaml",
+		"status": "skipped",
+		"reason": "仅由显式 Promptfoo 命令调用"
+	}
+}

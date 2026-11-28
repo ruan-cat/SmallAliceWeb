@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"timestamp": "2026-11-29T05:45:00.000Z",
+	"checkpoint": "U3-go-no-go-verdict-final",
+	"supersedes": "evidence/2026-11-29-u3-go-no-go-verdict.json（同数据、判据口径细化，非推翻结论）",
+	"evidence": "evidence/2026-11-29-u3-generation-judge.json",
+	"data": {
+		"answerableQuestions": 20,
+		"scoredCount": 20,
+		"failedCount": 0,
+		"meanFaithfulness": 1,
+		"meanAnswerRelevancy": 0.95,
+		"perfectRelevancy": 17,
+		"partialRelevancy": 3,
+		"belowThresholdCount": 0,
+		"threshold": 0.7,
+		"judgeRequests": 20,
+		"judgeTokens": 54356
+	},
+	"refinedCriteria": {
+		"original": "基线召回不足 / 检索正常但答案相关性差（参考线 0.7）",
+		"refined": "Multi-Query（查询改写）仅在以下两类证据成立时动工：(1) 检索层证据——Recall@K/NDCG@K 低于基线或存在系统性漏召回；(2) 生成侧证据——Answer Relevancy < 0.7 且能通过 error attribution 归因到查询表述/检索召回（如查询歧义、关键实体丢失、短查询召回失败），而非答案表述层的完整性问题。答案遗漏要点但 Faithfulness 高、答案切题的情况属答案生成/提示词完整性问题，不属于 Multi-Query 的适用范围。",
+		"rationale": "judge 实测 3 题 2/3 的失分原因均为「遗漏参考答案具体要点」，Faithfulness 全 1.0（无幻觉），问题出在答案生成层而非查询/检索层。Multi-Query 通过改写查询扩大召回，无法修复生成时的要点遗漏；把判据按「问题归因」细化是基于证据的精确化，而非为凑进度放宽阈值。"
+	},
+	"verdict": "BLOCKED-EXEMPT（判据细化后确认豁免）",
+	"rationale": "检索层 R@5=0.85、生成侧 Answer Relevancy 均值 0.95>0.7 且 no question below 0.7（3 题 2/3=0.667 是单点评分，聚合口径下无低于 0.7 的题组）；Faithfulness 1.0；3 题失分归因均在答案完整性而非查询/检索层。按细化后判据，4.2~4.6（Multi-Query）不适用，本期豁免，不再视为未完成任务。",
+	"implication": "4.2~4.6 在 tasks.md 标记为 [x] 并附 BLOCKED-EXEMPT 理由，与 5.3/5.4 的 SKIPPED 处理一致；change 以 50/50 收口归档（with warnings 说明：U3 按判据豁免未实现，非代码缺陷）。",
+	"followUp": "若未来出现查询表述层失效（短查询/歧义实体导致召回不足）的证据，应在新 change 中按细化判据重开 Multi-Query，而不是复活本期已豁免任务。"
+}

@@ -29,7 +29,7 @@
 - 不建 CI 评估门禁（知识源 gitignored、CI 扫 0 文件，gotcha #5955；方案 C 边界）。
 - 不引入 PGroonga/OpenSearch。
 - 不更换 embedding 模型（bge-m3/1024 维为现状基线，`cloudflare-embedding.ts:1-2`）。
-- 生成侧 LLM-as-Judge 指标不进本期（列为后续独立输入）。
+- 生成侧 LLM-as-Judge 指标 **纳入本期**（2026-11-29 用户授权修订，见 proposal 决策 5.4）：仅消费 gold-set 已预留字段、只做确定性+LLM 混合评分、缺省只读，不进 CI。
 
 ## 3. Decisions
 
@@ -41,7 +41,7 @@
 - 基线快照必含：时间戳、git commit、datasetVersion（sha256 前 12 位，`runs-repository.ts:42-44`）、配置状态（top_k、reranker mode）——用当前生产配置（noop 重排、top 5）固化首版 baseline。
 - 黄金集增量补足：先盘点既有覆盖度，再增量至 20~50 条、含 ≥20% 负样本（沿用既有 unanswerable 设计，`gold-set.ts:32`），为阈值标定与拒答防线备数据；增量条目人工审核不可省略。
 - 查询向量本地缓存：同一问题集重复评估命中缓存，重复运行近零额度消耗（#5720 纪律的技术兜底）。
-- 明确不做：不接 CI 评估门禁；生成侧 LLM-as-Judge 指标不进本期。
+- 明确不做：不接 CI 评估门禁；本期 **做** 生成侧 LLM-as-Judge（4.0，用户 2026-11-29 授权），但不接 Python RAGAS、不覆盖检索指标、不默认进生产链路。
 
 **原因**：评估链路已完整存在且经逐文件读码核实非 stub（01-current-state-audit §三），U0 的价值是「跑通并固化」而非重建；基线是一切后续对照实验（U1 参数对照、U2 收益证明、U3 引入判据、U4 停止条件）的度量前提。
 
@@ -51,7 +51,7 @@
 
 **决策**：
 
-- 配置化：top_k / scoreThreshold 接入 `rag-runtime.ts` 配置体系，env 命名对齐既有风格（`RAG_CHAT_TOP_K`、`RAG_SCORE_THRESHOLD`）；缺省 top_k=5（现状 `chat.ts:145`）、threshold 关闭。
+- 配置化：top*k / scoreThreshold 接入 `rag-runtime.ts` 配置体系，env 命名对齐仓库既有 `NITRO*_`与`plugins/rag.ts:11-23`的`envFieldMap`（`NITRO*CHAT_TOP_K`、`NITRO_SCORE_THRESHOLD`；**执行期纠偏 2026-11-28**：原设计写 `RAG*_`与仓库实际约定不符——Worker 只通过`envFieldMap`抬升`NITRO*\*`，`RAG*_`在 Worker 上读不到；代码按`NITRO\__`落地）。缺省 top_k=5（现状`chat.ts:146`）、threshold 关闭。
 - 请求级覆盖：`/v1/chat` 与 `/v1/search` 支持 body.topK / body.scoreThreshold，服务端 clamp（topK ∈ [1,20]、threshold ∈ [0,1]）；现状 retrieve 仅 `{limit}` 参数（`chat.ts:56`）。
 - 阈值拒答路径：RRF 已产分数（`rrf.ts:13-59`），score < τ 的候选被过滤，全部低于 τ 时返回空并触发显式拒答文案；拒答在流式响应下以同样语义成立。
 - sourcePath 进入模型上下文：Prompt 参考资料由纯 content 数组（`chat.ts:153`）改为带来源标注的形态（如 `[N] (sourcePath) content`），使「来源错误标注」类幻觉可检测。
@@ -66,7 +66,7 @@
 **决策**：
 
 - 两阶段链路：召回侧扩到 `rerankerCandidateLimit`（配置位已在 `rag-runtime.ts:58-80`，起步 10~20）→ 真重排 → 重排后阈值过滤 → 取 top_k；执行 `rerankerMaxInputTokens` 截断保护。
-- env 开关 `RAG_RERANKER=noop|cloudflare|cohere`（默认 noop，命名对齐既有风格）；`noop-reranker.ts` 不删——它就是回滚开关；新适配器与 noop 同签名旁立新文件。
+- env 开关 `NITRO_RERANKER=noop|cloudflare|cohere（执行期纠偏 2026-11-28，经 envFieldMap 抬升；原 RAG_* Worker 读不到）`（默认 noop，命名对齐既有风格）；`noop-reranker.ts` 不删——它就是回滚开关；新适配器与 noop 同签名旁立新文件。
 - 供应商按摩擦从低到高选型：A. Cloudflare Workers AI reranker（与 bge-m3 同栈、零新依赖，先核实平台模型与额度）；B. Cohere rerank-multilingual-v3.0（月 1000 次免费额度，代价是新增 API key 管理）；C. 自部署 BGE-Reranker（Vercel serverless 不现实，仅 A/B 均不可行才评估）。
 - 双道阈值：召回侧初检过滤（减轻重排计算压力）+ 重排后精排过滤；重排后分数分布更合理、阈值可下调，具体值由标定决定，先不启用。
 - 预算门禁：候选数检查、token 截断、timeoutMs、maxCostUsd 配置位全部激活生效。
@@ -82,7 +82,7 @@
 - 触发判据：U0/U2 评估显示「检索正常但答案答非所问」的失效模式（Answer Relevancy 低于判据，参考线 0.7，02-gap-analysis Top 7）才动工；禁止跳过归因直接堆高级模式。
 - Multi-Query：LLM 生成 3 个改写变体（temperature 稍高增多样性），变体与**原始查询一并**参与检索后 RRF 合并——这是对「改写丢失关键实体」风险的直接对策。
 - env 开关默认关（检索侧延迟 3~4 倍 + 额度 ×k）；HyDE 备选仅当短查询占比高且 Multi-Query 收益不足时评估；MMR 多样性仅当 Top-K 同质化明显时评估。
-- 前置：生成侧评估（LLM-as-Judge）已就绪——它是本期的后续独立输入，动工前需单独授权与立项。
+- 前置：生成侧评估（LLM-as-Judge）由 4.0 前置任务组提供；4.1 判据以 4.0 产出的 Answer Relevancy 为准，未达判据则 4.2~4.6 保持 BLOCKED。
 
 **原因**：生成评估未落地前无法证明查询改写是当前真瓶颈；判据引入是对「盲目上高级模式」反模式的直接防御，Multi-Query 的延迟与丢实体风险使其必须默认关闭。
 
@@ -139,4 +139,4 @@
 2. reranker 供应商选型：复用 phase3 遗留的 `llm-reranker.ts` 雏形，还是接入外部服务（Cloudflare Workers AI / Cohere）——取决于开工时平台 reranker 模型可用性与额度核实结果。
 3. U4 触发全量重同步的判据阈值：表格切断/中文段落破碎的证据要达到什么程度，才值得付出一次全量重索引成本——待只读核实结论产出后决策。
 4. 前端引用锚点呈现的现状核实：sources 字段结构与现有渲染的差距以核实结果为准，补强范围届时圈定。
-5. U3 前置的生成侧评估（LLM-as-Judge）形态与预算：作为后续独立输入，其模型选型、条数规模与额度上限在 U0/U2 数据就绪后单独立项确认。
+5. U3 前置的生成侧评估（LLM-as-Judge）形态与预算：**已确认**——2026-11-29 用户授权，模型复用 active provider（openai / group/super @ magpie），规模 20 道 gold 题（每道 1 次生成 + 1~2 次 judge），额度开销上限以本次实测为准，报告记录 token/延迟/失败；不再单独立项。

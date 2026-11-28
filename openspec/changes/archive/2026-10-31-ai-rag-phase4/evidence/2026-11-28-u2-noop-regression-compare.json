@@ -1,0 +1,9 @@
+{
+	"checkpoint": "U2-noop-regression",
+	"status": "completed",
+	"questionCount": 25,
+	"summariesDiff": "EMPTY",
+	"resultsDiff": "EMPTY",
+	"cacheEmbeddingCalls": 0,
+	"note": "env 未设置 NITRO_RERANKER*，initializeReranker 走 noop；生产 factory 未被调用"
+}

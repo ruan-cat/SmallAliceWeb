@@ -1,0 +1,30 @@
+U1 default regression + request override/clamp evidence — 2026-11-28
+
+## 1. 证明范围与方法
+本日志不把「本地 dev HTTP 请求」当作唯一证据：本轮未启动本地 Nitro dev server（探测端口 3000/3001/4321 均无响应），改用两个可复核的确定性证据面，并明确各自覆盖范围：
+- 合同层：vitest 注入 deps 直接调用 handleChatRequest / schema.parse，证明请求级覆盖、clamp、拒答、env 缺省行为；零外部额度。
+- 检索层：U0 local 评估（缓存命中、零新增 embedding）证明 env 缺省（top_k=5、threshold=off）下检索指标与 U0 基线一致。
+
+## 2. 合同层：请求级覆盖与 clamp（topK=10 生效 / topK=100 被 clamp）
+来源：`pnpm vitest run tests/contracts.test.ts`（10 tests 全绿）。
+- chatRequestSchema.parse({message:"RAG", topK:10}).topK = 10（请求级覆盖生效）
+- chatRequestSchema.parse({message:"RAG", topK:100}).topK = 20（越界 clamp 到 [1,20] 上界，非 400）
+- chatRequestSchema.parse({message:"RAG", topK:0}).topK = 1（下界 clamp）
+- scoreThreshold 1.5 → 1；-3 → 0（[0,1] clamp）
+- searchRequestSchema 同样对 topK/scoreThreshold clamp（topK:100 → 20）
+
+## 3. 合同层：env 缺省行为不变
+来源：`pnpm vitest run tests/runtime-config.test.ts tests/contracts.test.ts tests/routes/chat.test.ts tests/routes/chat-http.test.ts`（共 24 tests 全绿）。
+- 无 env / 无 body 参数时：resolved chatTopK=5、scoreThreshold=undefined；handleChatRequest 走原有 retrieve → stream 路径，返回原 AI SDK data-stream Response，来源 DTO 原样透传。
+- 对比改动前：正常回答路径的响应 content-type、data-stream 头、sources/sourceHref 形状与旧断言一致（3 处 prompt 断言因 2.5 故意新增 sourcePath 而更新为新格式 `[1] (docs/docx/guide.md) ...`，其余断言保持）。
+- 显式阈值 0.8 + 全低分命中：普通调用与带 abortSignal 的流式调用均返回拒答流 `0:"根据现有资料无法回答"\n`（2 tests）。
+
+## 4. 检索层：env 缺省 top_k=5 / threshold=off 与 U0 基线一致
+来源：`evidence/2026-11-28-u0-local-run1.json` + `evidence/2026-11-28-u0-cache-reproducibility.log`。
+- 两次 local 评估（均未设置 NITRO_CHAT_TOP_K / NITRO_SCORE_THRESHOLD）：summaries 与逐题 results 的 JSON 完全一致（diff EMPTY）。
+- 缓存命中：二次运行 25 题 embedding 调用为 0，指标未漂移。
+- U0 基线指标（20 道 gold 题均值）：lexical Recall@5=0；vector/hybrid Recall@5=0.85、MRR@5=0.85、NDCG@5=0.8213、Precision@5=0.22。此基线即 U1 缺省行为的回归参照。
+
+## 5. 未覆盖与后续
+- 未做真实本地 dev server 的 HTTP round-trip 对照（无服务在跑）；生产验收仍由用户合并 main 触发 GitHub Actions 后在 drill.ruan-cat.com 进行（见 6.4 上线边界）。
+- 2.9 top_k ∈ {5,8,10} 对照需授权+额度（缓存命中下额度近零），单独执行。

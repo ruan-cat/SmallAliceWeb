@@ -1,0 +1,50 @@
+{
+	"schemaVersion": 1,
+	"timestamp": "2026-11-28T15:44:02.655Z",
+	"checkpoint": "U4-convergence",
+	"decisions": {
+		"NITRO_CHAT_TOP_K": {
+			"value": 5,
+			"conclusion": "keep",
+			"rationale": "topK 5→8→10 对 Recall@5/MRR@5/NDCG@5 无变化，仅 Recall@10 0.85→0.95；默认 5 不变"
+		},
+		"NITRO_SCORE_THRESHOLD": {
+			"value": "off",
+			"conclusion": "keep-off",
+			"rationale": "F1 拐点标定前置条件（reranker on/off 对照）未完成；黄金集已含 5/25=20% 负样本，待 U2 决策后按 5.6 网格标定"
+		},
+		"NITRO_RERANKER": {
+			"value": "noop",
+			"conclusion": "keep-noop-pending-provider",
+			"rationale": "Cloudflare 账号无 reranker 模型；Cohere/LLM 渠道待用户拍板；provider-agnostic 底座已就绪"
+		},
+		"NITRO_QUERY_REWRITE": {
+			"value": "off",
+			"conclusion": "keep-off",
+			"rationale": "U3 判据（基线召回不足/答案相关性差）未成立；本 change 不引入"
+		},
+		"chunkProfile": {
+			"value": "500/50, tableRowsPerChunk=12",
+			"conclusion": "keep",
+			"rationale": "只读核实未发现中文段落切碎或表格拦腰切断；无全量重同步"
+		}
+	},
+	"regression": {
+		"baselineDatasetVersion": "f38a6d057dfe",
+		"u0RecallAt5VectorHybrid": 0.85,
+		"postRecallAt5VectorHybrid": 0.85,
+		"meets90pct": true
+	},
+	"stopConditions": {
+		"improvementBelow2pct": true,
+		"businessGoalReached": "RAG 质量闭环可验证、生产来自基线页面与负样本均通过",
+		"costOverBudget": false,
+		"conclusion": "固化参数并关闭实验开关；剩余 U2/U3 为独立决策，不阻塞本期收敛"
+	},
+	"evidence": [
+		"evidence/2026-11-28-u0-baseline-snapshot.json",
+		"evidence/2026-11-28-u1-topk-comparison.json",
+		"evidence/2026-11-28-u4-chunk-aptitude-report.json",
+		"evidence/2026-11-28-u4-production-verification.json"
+	]
+}

@@ -1,0 +1,9 @@
+U0 cache reproducibility check — 2026-11-28
+mode=local, questionCount=25, status=completed
+summaries_diff=EMPTY
+results_diff=EMPTY
+cache_lines=26 (unchanged before/after: 26)
+embedding_provider_calls_second_run=0 (cache hit for all 25 questions)
+cache_models=["default-embedding-model","@cf/baai/bge-m3"]
+process_exit=124 (CLI postgres connection not closed; report fully emitted before timeout)
+negative_sample_observation: 15 unanswerable questions produced goldMetrics=null and empty/diffuse retrieval; available for U1 threshold calibration.

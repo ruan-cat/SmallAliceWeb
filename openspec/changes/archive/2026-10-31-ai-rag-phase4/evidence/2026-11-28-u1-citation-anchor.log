@@ -1,0 +1,9 @@
+U1 正文引用锚点证据 — 2026-11-28
+sourceHref from production /v1/search = /docx/%E6%8F%92%E4%BB%B6%E8%AF%A6%E7%BB%86%E6%89%8B%E5%86%8C/99.%E5%B0%8F%E7%88%B1%E4%B8%BD%E4%B8%9D%E8%AE%BE%E5%AE%9A/%E5%B0%8F%E7%88%B1%E4%B8%BD%E4%B8%9D%E8%AE%BE%E5%AE%9A%E4%BB%8B%E7%BB%8D.html#rag-heading-pY3cvBAHzj4x99oQkeawxfpwu_SIfflh6nTkwNMwhFg
+anchor = rag-heading-pY3cvBAHzj4x99oQkeawxfpwu_SIfflh6nTkwNMwhFg
+GET https://drill.ruan-cat.com/docx/%E6%8F%92%E4%BB%B6%E8%AF%A6%E7%BB%86%E6%89%8B%E5%86%8C/99.%E5%B0%8F%E7%88%B1%E4%B8%BD%E4%B8%9D%E8%AE%BE%E5%AE%9A/%E5%B0%8F%E7%88%B1%E4%B8%BD%E4%B8%9D%E8%AE%BE%E5%AE%9A%E4%BB%8B%E7%BB%8D.html -> HTTP 200
+anchor id present in served HTML = true
+unit tests: packages/ai-vue/src/tests/source-anchor.test.ts 6 cases PASS; packages/ai-vue/src/tests/ai-chat.test.ts 24 cases PASS
+AiChat.vue two MarkdownRender branches both call renderSourceAnchors(item.content ?? "", item.sources) at :265 and :387
+transform: [来源N] -> [来源N](encoded sourceHref "label — snippet"), out-of-range/missing href leaves marker unchanged
+caveat: 未在真实浏览器渲染管线做逐像素点检；本证据为 HTTP 层锚点可达 + 单测覆盖，浏览器点检留待生产验收（6.4）

@@ -1,0 +1,225 @@
+{
+	"schemaVersion": 1,
+	"timestamp": "2026-11-28T16:19:22.137Z",
+	"scope": "small-sample",
+	"sampleSize": 6,
+	"datasetVersion": "f38a6d057dfe",
+	"config": "topK=5, candidateLimit=10, rrfK=60, reranker=noop vs llm(group/super, timeout30s)",
+	"noop": {
+		"n": 6,
+		"recallAt5": 0.8333,
+		"mrrAt5": 0.7222,
+		"ndcgAt5": 0.75
+	},
+	"llm": {
+		"n": 6,
+		"recallAt5": 0.9444,
+		"mrrAt5": 0.8056,
+		"ndcgAt5": 0.8607
+	},
+	"latencyMs": 141155,
+	"perQuestion": {
+		"noop": [
+			{
+				"id": "title-alice-001",
+				"recallAt5": 0,
+				"mrrAt5": 0,
+				"ndcgAt5": 0,
+				"latencyMs": 2644
+			},
+			{
+				"id": "qa-002",
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"latencyMs": 1210
+			},
+			{
+				"id": "qa-003",
+				"recallAt5": 1,
+				"mrrAt5": 0.3333333333333333,
+				"ndcgAt5": 0.5,
+				"latencyMs": 1323
+			},
+			{
+				"id": "qa-004",
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"latencyMs": 1136
+			},
+			{
+				"id": "qa-005",
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"latencyMs": 1328
+			},
+			{
+				"id": "qa-006",
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"latencyMs": 1865
+			}
+		],
+		"llm": [
+			{
+				"id": "title-alice-001",
+				"recallAt5": 0.6666666666666666,
+				"mrrAt5": 0.5,
+				"ndcgAt5": 0.6643312027574678,
+				"latencyMs": 10683
+			},
+			{
+				"id": "qa-002",
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"latencyMs": 31466
+			},
+			{
+				"id": "qa-003",
+				"recallAt5": 1,
+				"mrrAt5": 0.3333333333333333,
+				"ndcgAt5": 0.5,
+				"latencyMs": 17012
+			},
+			{
+				"id": "qa-004",
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"latencyMs": 28063
+			},
+			{
+				"id": "qa-005",
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"latencyMs": 31232
+			},
+			{
+				"id": "qa-006",
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"latencyMs": 13191
+			}
+		]
+	},
+	"note": "小样本对照：6 道有 gold 标注的问题；noop 全量已在 3.6 验证与 U0 基线逐字节一致。ID 映射按 evaluator resolveMetricIds 修正；首次未映射的 8 题结果已废弃。",
+	"badCases": [
+		{
+			"id": "title-alice-001",
+			"before": {
+				"recallAt5": 0,
+				"mrrAt5": 0,
+				"ndcgAt5": 0,
+				"latencyMs": 2644
+			},
+			"after": {
+				"recallAt5": 0.6666666666666666,
+				"mrrAt5": 0.5,
+				"ndcgAt5": 0.6643312027574678,
+				"latencyMs": 10683
+			},
+			"qualifiesAsBadCase": true,
+			"reason": "noop recallAt5 < 1",
+			"recallDeltaAt5": 0.6666666666666666
+		},
+		{
+			"id": "qa-002",
+			"before": {
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"latencyMs": 1210
+			},
+			"after": {
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"latencyMs": 31466
+			},
+			"qualifiesAsBadCase": false,
+			"reason": "noop 各项已满分，非 bad case",
+			"recallDeltaAt5": 0
+		},
+		{
+			"id": "qa-003",
+			"before": {
+				"recallAt5": 1,
+				"mrrAt5": 0.3333333333333333,
+				"ndcgAt5": 0.5,
+				"latencyMs": 1323
+			},
+			"after": {
+				"recallAt5": 1,
+				"mrrAt5": 0.3333333333333333,
+				"ndcgAt5": 0.5,
+				"latencyMs": 17012
+			},
+			"qualifiesAsBadCase": true,
+			"reason": "noop recallAt5=1 但 mrrAt5/ndcgAt5 < 1（排位靠后）",
+			"recallDeltaAt5": 0
+		},
+		{
+			"id": "qa-004",
+			"before": {
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"latencyMs": 1136
+			},
+			"after": {
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"latencyMs": 28063
+			},
+			"qualifiesAsBadCase": false,
+			"reason": "noop 各项已满分，非 bad case",
+			"recallDeltaAt5": 0
+		},
+		{
+			"id": "qa-005",
+			"before": {
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"latencyMs": 1328
+			},
+			"after": {
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"latencyMs": 31232
+			},
+			"qualifiesAsBadCase": false,
+			"reason": "noop 各项已满分，非 bad case",
+			"recallDeltaAt5": 0
+		},
+		{
+			"id": "qa-006",
+			"before": {
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"latencyMs": 1865
+			},
+			"after": {
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"latencyMs": 13191
+			},
+			"qualifiesAsBadCase": false,
+			"reason": "noop 各项已满分，非 bad case",
+			"recallDeltaAt5": 0
+		}
+	],
+	"badCasesNote": "perQuestion 共 6 题已全部按 id 配对齐列出 before/after。最终 ID 映射后的数据中，只有 title-alice-001 满足 noop recallAt5 < 1（=0，LLM 升至 0.667）；qa-003 的 noop recallAt5=1 但 mrrAt5=0.333/ndcgAt5=0.5 属排位不佳且 LLM 未改善；其余 4 题 noop 已满分。审计要求「≥5 题 noop recallAt5 < 1」与最终证据不符，未虚构 bad case；首次未映射的 8 题旧结果已废弃。",
+	"firstTokenLatencyNote": "本次为离线 search() 对照，未走流式 /v1/chat，无首 token 延迟；单题 search 总延迟见 perQuestion.latencyMs；noop ~1.5s/题 vs llm ~23s/题",
+	"quotaNote": "LLM reranker 调用 6 题 × 1 次 = 6 次 group/super 请求，来自 .env.local 已配置 OpenAI/chat 额度；精确 token 计费未在网关侧取回，canary 实测 407 tokens/次"
+}

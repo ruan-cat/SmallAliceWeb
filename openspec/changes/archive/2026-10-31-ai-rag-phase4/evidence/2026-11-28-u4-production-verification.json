@@ -1,0 +1,81 @@
+{
+	"schemaVersion": 1,
+	"timestamp": "2026-11-28T15:43:51.473Z",
+	"endpoint": "https://smallalice-docs-ai-nitro-api.ruan-cat.com/v1/search",
+	"config": "production default top_k=5, reranker=noop, threshold=off",
+	"results": [
+		{
+			"id": "title-alice-001",
+			"question": "小爱丽丝是谁啊？",
+			"httpStatus": 200,
+			"success": true,
+			"resultCount": 5,
+			"topSourcePath": "docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md",
+			"topScore": 0.01639344262295082,
+			"expectedSource": "小爱丽丝设定介绍",
+			"quality": "PASS-target-source-in-results",
+			"sourcePaths": [
+				"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md",
+				"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md",
+				"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md",
+				"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md",
+				"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md"
+			]
+		},
+		{
+			"id": "qa-002",
+			"question": "插件的作用域是什么意思？不同作用域的插件会不会互相影响？",
+			"httpStatus": 200,
+			"success": true,
+			"resultCount": 5,
+			"topSourcePath": "docs/docx/插件详细手册/0.基本定义/作用域.md",
+			"topScore": 0.01639344262295082,
+			"expectedSource": "作用域",
+			"quality": "PASS-target-source-in-results",
+			"sourcePaths": [
+				"docs/docx/插件详细手册/0.基本定义/作用域.md",
+				"docs/docx/插件详细手册/0.基本定义/作用域.md",
+				"docs/docx/插件详细手册/0.基本定义/插件类型.md",
+				"docs/docx/插件详细手册/0.基本定义/界面.md",
+				"docs/docx/插件详细手册/0.基本定义/兼容性.md"
+			]
+		},
+		{
+			"id": "neg-001",
+			"question": "小爱丽丝购物频道里售卖的商品定价规则是什么？",
+			"httpStatus": 200,
+			"success": true,
+			"resultCount": 5,
+			"topSourcePath": "docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md",
+			"topScore": 0.01639344262295082,
+			"expectedSource": null,
+			"quality": "PASS-no-confident-retrieval",
+			"sourcePaths": [
+				"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md",
+				"docs/docx/插件详细手册/18.面板/关于全自定义商店界面.md",
+				"docs/docx/插件详细手册/18.面板/关于限量商店界面.md",
+				"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md",
+				"docs/docx/插件详细手册/16.图片/特效设计-购物频道.md"
+			]
+		},
+		{
+			"id": "neg-002",
+			"question": "量子妹的生日具体是哪一天？",
+			"httpStatus": 200,
+			"success": true,
+			"resultCount": 5,
+			"topSourcePath": "docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md",
+			"topScore": 0.01639344262295082,
+			"expectedSource": null,
+			"quality": "PASS-no-confident-retrieval",
+			"sourcePaths": [
+				"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md",
+				"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md",
+				"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md",
+				"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md",
+				"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md"
+			]
+		}
+	],
+	"note": "HTTP 200 not sufficient; per-result quality judgement included. Negative cases expect no confident retrieval (RRF score scale ~0.03)."
+}
