@@ -73,6 +73,9 @@ drill-docx
 # TypeScript 增量构建缓存
 *.tsbuildinfo
 
+# RAG 评估本地生成的查询向量缓存（非可复现产物，仅本机复用）
+packages/ai-rag-api/data/query-vector-cache.jsonl
+
 # skills CLI 派生的本地 symlink（本体已在 .agents/skills，不入库）
 .claude/skills/
 
