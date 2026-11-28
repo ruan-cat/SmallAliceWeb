@@ -40,6 +40,7 @@ export async function handleSearchRequest(
 				k: number;
 				candidateLimit: number;
 				finalLimit: number;
+				scoreThreshold?: number;
 			},
 		) => Promise<SearchItem[]>;
 	},
@@ -57,6 +58,7 @@ export async function handleSearchRequest(
 			candidateLimit: request.candidateLimit,
 			finalLimit: request.finalLimit,
 			k: request.k,
+			scoreThreshold: request.scoreThreshold,
 		});
 		return {
 			status: 200,

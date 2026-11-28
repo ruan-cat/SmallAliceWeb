@@ -1,8 +1,10 @@
 import { resolve } from "node:path";
 import postgres from "postgres";
 import { createNeonQueryClient, type QuerySqlClient } from "./neon-query";
-import { resolveActiveRagLlmConfig } from "../../src/llm-config";
+import { getActiveRagLlmConfig, resolveActiveRagLlmConfig } from "../../src/llm-config";
 import { createEvaluationRunsRepository } from "../evaluation/runs-repository";
+import { createLlmReranker } from "../reranker/llm-reranker";
+import { createAiSdkRerankerClient } from "../reranker/llm-reranker-client";
 import { createCloudflareEmbeddingProvider } from "../providers/cloudflare-embedding";
 import { createPostgresSearchProvider } from "../search/postgres-search";
 import { createKnowledgeSyncService, type SyncSqlExecutor } from "../services/knowledge-sync";
@@ -48,6 +50,10 @@ export type ResolvedRagConfig = {
 	rerankerMaxInputTokens: number;
 	rerankerTimeoutMs: number;
 	rerankerMaxCostUsd: number;
+	/** 对话检索条数缺省值；配置缺失时保持旧行为 top_k=5。 */
+	chatTopK?: number;
+	/** 检索分数阈值；undefined 表示阈值过滤关闭（旧行为）。 */
+	scoreThreshold?: number;
 	cloudflareAccountId: string;
 	cloudflareApiToken: string;
 	openaiApiKey: string;
@@ -83,6 +89,8 @@ export function resolveRagRuntimeConfig(raw: Record<string, unknown>): ResolvedR
 		rerankerMaxInputTokens: toPositiveInteger(raw.rerankerMaxInputTokens, 2000),
 		rerankerTimeoutMs: toPositiveInteger(raw.rerankerTimeoutMs, 800),
 		rerankerMaxCostUsd: toNonNegativeNumber(raw.rerankerMaxCostUsd, 0),
+		chatTopK: Math.min(toPositiveInteger(raw.chatTopK, 5), 20),
+		scoreThreshold: toOptionalUnitIntervalNumber(raw.scoreThreshold),
 		cloudflareAccountId: String(raw.cloudflareAccountId ?? ""),
 		cloudflareApiToken: String(raw.cloudflareApiToken ?? ""),
 		openaiApiKey: String(raw.openaiApiKey ?? ""),
@@ -103,6 +111,13 @@ function toPositiveInteger(value: unknown, fallback: number): number {
 function toNonNegativeNumber(value: unknown, fallback: number): number {
 	const parsed = Number(value);
 	return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
+}
+
+/** 仅在配置提供有效 [0,1] 分值时开启阈值，空值/越界值一律视为关闭。 */
+function toOptionalUnitIntervalNumber(value: unknown): number | undefined {
+	if (value === undefined || value === null || value === "") return undefined;
+	const parsed = Number(value);
+	return Number.isFinite(parsed) && parsed >= 0 && parsed <= 1 ? parsed : undefined;
 }
 
 /** 适配保留数据库连接的事务接口。 */
@@ -219,6 +234,25 @@ export async function createRagRuntime(
 				evaluationRuns: (options: { limit: number; cursor?: string }) => repository.listEvaluationRuns(options),
 				evaluationRun: (id: string) => repository.getEvaluationRunById(id),
 			};
+		},
+		createReranker: () => {
+			const activeProvider = getActiveRagLlmConfig();
+			if (!config.openaiApiKey.trim()) throw new Error("RAG reranker provider is not configured");
+			const client = createAiSdkRerankerClient({
+				apiKey: config.openaiApiKey,
+				baseUrl: activeProvider.baseUrl,
+				model: config.rerankerModel.trim() || activeProvider.model,
+			});
+			return createLlmReranker({
+				client,
+				provider: config.rerankerProvider,
+				model: config.rerankerModel.trim() || activeProvider.model,
+				version: config.rerankerVersion,
+				candidateLimit: config.rerankerCandidateLimit,
+				maxInputTokens: config.rerankerMaxInputTokens,
+				timeoutMs: config.rerankerTimeoutMs,
+				maxCostUsd: config.rerankerMaxCostUsd,
+			});
 		},
 	};
 	const runtime = await createRagRuntimeContext(config, factories);

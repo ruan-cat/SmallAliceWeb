@@ -70,7 +70,9 @@ export type RagRuntimeConfigView = Readonly<{
 
 /** 可挂载到 event.context.rag 的完整能力集合。 */
 export type RagRuntimeContext = Readonly<{
-	retrieve: (message: string, options: { limit: number }) => Promise<ChatSource[]>;
+	retrieve: ((message: string, options: { limit?: number; scoreThreshold?: number }) => Promise<ChatSource[]>) & {
+		defaultScoreThreshold?: number;
+	};
 	search: (
 		query: string,
 		options: {
@@ -78,6 +80,7 @@ export type RagRuntimeContext = Readonly<{
 			k: number;
 			candidateLimit?: number;
 			finalLimit?: number;
+			scoreThreshold?: number;
 		},
 	) => Promise<HybridSearchItem[]>;
 	stream: ChatDependencies["stream"];
@@ -253,10 +256,12 @@ export async function createRagRuntimeContext(
 			k: number;
 			candidateLimit?: number;
 			finalLimit?: number;
+			scoreThreshold?: number;
 		},
 	) => {
 		const finalLimit = options.finalLimit ?? options.limit;
 		const candidateLimit = options.candidateLimit ?? Math.max(finalLimit, options.limit);
+		const threshold = options.scoreThreshold ?? config.scoreThreshold;
 		const candidates = await hybridSearch(
 			query,
 			{
@@ -267,12 +272,32 @@ export async function createRagRuntimeContext(
 			{ candidateLimit, finalLimit: candidateLimit, k: options.k },
 		);
 		const reranked = await reranker.rerank({ query, candidates });
-		return reranked.items.slice(0, finalLimit);
+		/** U1：阈值缺省时完全保持旧行为；开启后过滤低于阈值的命中，全低于阈值时返回空。 */
+		if (threshold === undefined) return reranked.items.slice(0, finalLimit);
+		return reranked.items.filter((item) => item.score >= threshold).slice(0, finalLimit);
 	};
+
+	/** 3.4：仅显式启用真实 LLM reranker 且候选上限为正整数时扩召回；noop/disabled 保持旧行为（候选数=finalLimit）。 */
+	const expandedCandidateLimit =
+		config.rerankerMode === "llm" &&
+		Number.isInteger(config.rerankerCandidateLimit) &&
+		(config.rerankerCandidateLimit ?? 0) > 0
+			? config.rerankerCandidateLimit
+			: undefined;
+
+	const retrieve: RagRuntimeContext["retrieve"] = (message, options) =>
+		search(message, {
+			limit: options.limit ?? config.chatTopK ?? 5,
+			k: 60,
+			candidateLimit: expandedCandidateLimit,
+			scoreThreshold: options.scoreThreshold,
+		});
+	/** U1：把生效的 env 阈值挂在 retrieve 函数上，供 chat 合同层判断是否需要显式拒答。 */
+	if (config.scoreThreshold !== undefined) retrieve.defaultScoreThreshold = config.scoreThreshold;
 
 	return {
 		search,
-		retrieve: (message, options) => search(message, { limit: options.limit, k: 60 }),
+		retrieve,
 		stream: async (request) => {
 			// MS-2：按请求 provider 字段选择 adapter；缺省回退 activeProvider；
 			// 选中的 provider 若未在当前 runtime 构造（凭据缺失）则抛 RagProviderNotConfiguredError（500）。

@@ -72,4 +72,13 @@ describe("ai-rag-api prompt template", () => {
 		expect(prompt).toContain("[1] 内容A");
 		expect(prompt).not.toContain("[来源1]");
 	});
+
+	test("U1 sourcePath 注入来源条目且内容保持不变", () => {
+		const prompt = buildSystemPrompt({ site: { name: "SmallAliceWeb" } }, [
+			{ content: "内容A", sourcePath: "docs/docx/guide.md" },
+		]);
+		expect(prompt).toContain("[1] (docs/docx/guide.md) 内容A");
+		expect(prompt).toContain("内容A");
+		expect(prompt).not.toContain("[1] 内容A\n");
+	});
 });

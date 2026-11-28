@@ -75,7 +75,7 @@ describe("POST /v1/chat 合同", () => {
 			sourceUrl: "/docx/guide.html",
 			sourceHref: "/docx/guide.html#rag-heading-x",
 		});
-		expect(streamed.system).toContain("[1] RAG 使用检索结果作为回答上下文。");
+		expect(streamed.system).toContain("[1] (docs/docx/guide.md) RAG 使用检索结果作为回答上下文。");
 		expect(await result.text()).toBe('0:"回答"\n');
 	});
 
@@ -150,7 +150,7 @@ describe("POST /v1/chat 合同", () => {
 		/** 不应出现页面上下文段 */
 		expect(streamed.system).not.toContain("【页面上下文】");
 		/** 但基础模板仍在（参考资料段标识） */
-		expect(streamed.system).toContain("[1] RAG 使用检索结果作为回答上下文。");
+		expect(streamed.system).toContain("[1] (docs/docx/guide.md) RAG 使用检索结果作为回答上下文。");
 		expect(streamed.system).toContain("如果资料不足");
 	});
 });

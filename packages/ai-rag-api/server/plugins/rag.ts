@@ -8,10 +8,19 @@ export { createReservedSyncExecutor, createSyncExecutor, resolveRagRuntimeConfig
 let ragContext: RagRuntimeContext | null = null;
 type EventWithContext = { context: Record<string, unknown> };
 
-const envFieldMap = {
+/** NITRO_* 环境变量到 runtimeConfig 私有字段的映射；Worker 装配与测试共用同一份合同。 */
+export const envFieldMap = {
 	databaseUrl: "NITRO_DATABASE_URL",
 	syncDatabaseUrl: "NITRO_SYNC_DATABASE_URL",
 	embeddingModel: "NITRO_EMBEDDING_MODEL",
+	rerankerMode: "NITRO_RERANKER",
+	rerankerProvider: "NITRO_RERANKER_PROVIDER",
+	rerankerModel: "NITRO_RERANKER_MODEL",
+	rerankerVersion: "NITRO_RERANKER_VERSION",
+	rerankerCandidateLimit: "NITRO_RERANKER_CANDIDATE_LIMIT",
+	rerankerMaxInputTokens: "NITRO_RERANKER_MAX_INPUT_TOKENS",
+	rerankerTimeoutMs: "NITRO_RERANKER_TIMEOUT_MS",
+	rerankerMaxCostUsd: "NITRO_RERANKER_MAX_COST_USD",
 	cloudflareAccountId: "NITRO_CLOUDFLARE_ACCOUNT_ID",
 	cloudflareApiToken: "NITRO_CLOUDFLARE_API_TOKEN",
 	openaiApiKey: "NITRO_OPENAI_API_KEY",
@@ -20,6 +29,8 @@ const envFieldMap = {
 	cronSecret: "NITRO_CRON_SECRET",
 	knowledgeSourceRoot: "NITRO_KNOWLEDGE_SOURCE_ROOT",
 	repositoryRoot: "NITRO_REPOSITORY_ROOT",
+	chatTopK: "NITRO_CHAT_TOP_K",
+	scoreThreshold: "NITRO_SCORE_THRESHOLD",
 } as const;
 
 /** 本地 `nitro dev` 从进程环境读 NITRO_*。Worker 的 __env__ 覆盖同名键。 */

@@ -373,6 +373,77 @@ describe("RAG runtime assembly", () => {
 		expect(factoryCalls).toBe(0);
 	});
 
+	test("3.4 noop/disabled 模式忽略 candidateLimit，retrieve 保持旧行为候选数=finalLimit", async () => {
+		const limits: number[] = [];
+		const factories = makeFactories({
+			createDatabase: async () => ({
+				lexicalSearch: async (_query, limit) => {
+					limits.push(limit);
+					return [source];
+				},
+				vectorSearch: async (_embedding, limit) => {
+					limits.push(limit);
+					return [source];
+				},
+			}),
+		});
+
+		for (const rerankerMode of ["noop", "disabled"] as const) {
+			const context = await createRagRuntimeContext(
+				makeConfig({ rerankerMode, rerankerCandidateLimit: 60 }),
+				factories,
+			);
+			limits.length = 0;
+			await context.retrieve("RAG", { limit: 5 });
+			expect(limits).toEqual([5, 5]);
+		}
+	});
+
+	test("3.4 llm 模式 retrieve 扩召回至 rerankerCandidateLimit，failed 项直接回退 RRF", async () => {
+		const limits: number[] = [];
+		let rerankCalls = 0;
+		const context = await createRagRuntimeContext(
+			makeConfig({
+				rerankerMode: "llm",
+				rerankerProvider: "fake",
+				rerankerModel: "model",
+				rerankerVersion: "v1",
+				rerankerCandidateLimit: 60,
+			}),
+			makeFactories({
+				createDatabase: async () => ({
+					lexicalSearch: async (_query, limit) => {
+						limits.push(limit);
+						return [source];
+					},
+					vectorSearch: async (_embedding, limit) => {
+						limits.push(limit);
+						return [source];
+					},
+				}),
+				createReranker: async () => {
+					rerankCalls += 1;
+					return {
+						rerank: async ({ candidates }) => ({
+							items: [...candidates],
+							status: "failed" as const,
+							provider: "fake",
+							failureReason: "provider-error",
+							fallback: "noop" as const,
+							latencyMs: 0,
+						}),
+					};
+				},
+			}),
+		);
+
+		const items = await context.retrieve("RAG", { limit: 5 });
+		expect(limits).toEqual([60, 60]);
+		expect(rerankCalls).toBe(1);
+		expect(items).toHaveLength(1);
+		expect(items[0]).toMatchObject({ id: "chunk-1" });
+	});
+
 	test("完整显式 LLM reranker 配置才注入 pipeline，并在最终 limit 前执行", async () => {
 		let factoryCalls = 0;
 		let rerankCalls = 0;

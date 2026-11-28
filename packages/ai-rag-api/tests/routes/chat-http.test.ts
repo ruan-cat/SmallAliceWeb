@@ -78,7 +78,7 @@ describe("POST /v1/chat 真实 Nitro/H3 HTTP harness", () => {
 			sources: [{ sourceHref: "/docx/guide.html#rag-heading-x" }],
 			abortSignal: requestController.signal,
 		});
-		expect(streamed?.system).toContain("[1] RAG source");
+		expect(streamed?.system).toContain("[1] (docs/docx/guide.md) RAG source");
 	});
 
 	test("下游取消 data stream 时中止上游聊天 signal", async () => {

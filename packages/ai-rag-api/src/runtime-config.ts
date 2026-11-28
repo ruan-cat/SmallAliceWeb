@@ -15,6 +15,10 @@ export type RagNitroConfig = {
 		rerankerMaxInputTokens?: number;
 		rerankerTimeoutMs?: number;
 		rerankerMaxCostUsd?: number;
+		/** 对话检索条数缺省值；未配置时保持旧行为 top_k=5。 */
+		chatTopK?: number;
+		/** 检索分数阈值；未配置时关闭阈值过滤。 */
+		scoreThreshold?: number;
 		cloudflareAccountId?: string;
 		cloudflareApiToken?: string;
 		openaiApiKey: string;

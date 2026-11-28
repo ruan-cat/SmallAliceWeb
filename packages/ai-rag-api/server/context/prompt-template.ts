@@ -23,17 +23,27 @@ export function buildPageContextSegment(page: PageContext): string {
 	return lines.join("\n");
 }
 
+/** 参考资料条目：U1 起把 sourcePath 一并注入模型上下文，便于回答中标注来源路径。 */
+export type PromptSource = string | { content: string; sourcePath: string };
+
 /**
  * 组装 system prompt：五段式，页面上下文存在时才渲染注入段。
  * 页面上下文缺失或装配失败时自动降级为基础模板，问答不因上下文来源问题失败。
+ * 兼容旧调用：传入 string[] 时保持历史 `[N] content` 格式不变。
  */
-export function buildSystemPrompt(context: ChatContext, sources: string[]): string {
+export function buildSystemPrompt(context: ChatContext, sources: readonly PromptSource[]): string {
+	const formatSource = (source: PromptSource, index: number): string => {
+		const label = `[${index + 1}]`;
+		if (typeof source === "string") return `${label} ${source}`;
+		if (!source.sourcePath) return `${label} ${source.content}`;
+		return `${label} (${source.sourcePath}) ${source.content}`;
+	};
 	const segments = [
 		ROLE_SEGMENT,
 		RETRIEVAL_GUIDE_SEGMENT,
 		CITATION_FORMAT_SEGMENT,
 		context.page ? buildPageContextSegment(context.page) : null,
-		`参考资料：\n${sources.map((source, index) => `[${index + 1}] ${source}`).join("\n\n")}`,
+		`参考资料：\n${sources.map(formatSource).join("\n\n")}`,
 		REFUSAL_POLICY_SEGMENT,
 	].filter((segment): segment is string => segment !== null);
 	return segments.join("\n\n");

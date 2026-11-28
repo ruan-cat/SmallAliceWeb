@@ -17,11 +17,7 @@ function candidate(id: string, content = id): RerankerCandidate {
 	};
 }
 
-const candidates = [
-	candidate("a", "第一候选"),
-	candidate("b", "第二候选"),
-	candidate("c", "第三候选"),
-];
+const candidates = [candidate("a", "第一候选"), candidate("b", "第二候选"), candidate("c", "第三候选")];
 
 describe("RAG reranker provider", () => {
 	test("Noop 原样保留 RRF 顺序并标记 skipped", async () => {
@@ -122,9 +118,7 @@ describe("RAG reranker provider", () => {
 			maxInputTokens: 1000,
 			timeoutMs: 5,
 		});
-		await expect(
-			timeout.rerank({ query: "q", candidates }),
-		).resolves.toMatchObject({
+		await expect(timeout.rerank({ query: "q", candidates })).resolves.toMatchObject({
 			status: "failed",
 			failureReason: "timeout",
 			items: candidates,
@@ -139,9 +133,7 @@ describe("RAG reranker provider", () => {
 			maxInputTokens: 1000,
 			timeoutMs: 100,
 		});
-		await expect(
-			malformed.rerank({ query: "q", candidates }),
-		).resolves.toMatchObject({
+		await expect(malformed.rerank({ query: "q", candidates })).resolves.toMatchObject({
 			status: "failed",
 			failureReason: "invalid-json",
 			items: candidates,
@@ -160,13 +152,38 @@ describe("RAG reranker provider", () => {
 			maxInputTokens: 1000,
 			timeoutMs: 100,
 		});
-		await expect(
-			unknown.rerank({ query: "q", candidates }),
-		).resolves.toMatchObject({
+		await expect(unknown.rerank({ query: "q", candidates })).resolves.toMatchObject({
 			status: "failed",
 			failureReason: "unknown-id",
 			items: candidates,
 		});
+	});
+
+	test("3.5 failed 结果直接回退输入 RRF 顺序，不伪造任何 id", async () => {
+		const reranker = createLlmReranker({
+			client: {
+				complete: async () => ({
+					text: JSON.stringify({
+						rankedIds: [
+							{ id: "c", score: 0.9 },
+							{ id: "fabricated-id", score: 1 },
+						],
+					}),
+				}),
+			},
+			provider: "test",
+			model: "model",
+			version: "v1",
+			candidateLimit: 3,
+			maxInputTokens: 1000,
+			timeoutMs: 100,
+		});
+		const result = await reranker.rerank({ query: "q", candidates });
+		expect(result.status).toBe("failed");
+		expect(result.fallback).toBe("noop");
+		expect(result.items).toEqual(candidates);
+		expect(result.items.map((item) => item.id)).toEqual(["a", "b", "c"]);
+		expect(result.items.some((item) => item.id === "fabricated-id")).toBe(false);
 	});
 
 	test("相同 query/candidate/model/version 命中缓存，不重复调用客户端", async () => {
