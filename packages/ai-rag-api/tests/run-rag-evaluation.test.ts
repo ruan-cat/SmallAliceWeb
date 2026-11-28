@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import {
+	buildLocalProvidersFromEnv,
 	runRagEvaluation,
 	type RagEvaluationRunOptions,
 } from "../scripts/run-rag-evaluation";
@@ -20,9 +21,7 @@ function item(id: string, content = id): HybridSearchItem {
 	};
 }
 
-function localOptions(
-	overrides: Partial<RagEvaluationRunOptions> = {},
-): RagEvaluationRunOptions {
+function localOptions(overrides: Partial<RagEvaluationRunOptions> = {}): RagEvaluationRunOptions {
 	return {
 		mode: "local",
 		questions: [
@@ -103,9 +102,7 @@ describe("RAG 评测 runner", () => {
 			mode: "external",
 			questions: [],
 			externalProvider: async () => {
-				throw new Error(
-					"postgres://user:secret@example.test/db sk-secret-token",
-				);
+				throw new Error("postgres://user:secret@example.test/db sk-secret-token");
 			},
 		});
 
@@ -133,5 +130,23 @@ describe("RAG 评测 runner", () => {
 		});
 		expect(written).not.toContain("postgres://");
 		expect(written).not.toContain("apiKey");
+	});
+
+	test("CLI local provider 接线：缺凭证时抛出可识别错误", () => {
+		expect(() => buildLocalProvidersFromEnv({})).toThrow(/local 模式缺少凭证/);
+		expect(() => buildLocalProvidersFromEnv({ NITRO_DATABASE_URL: "postgres://localhost/db" })).toThrow(
+			/NITRO_CLOUDFLARE_ACCOUNT_ID, NITRO_CLOUDFLARE_API_TOKEN/,
+		);
+	});
+
+	test("CLI local provider 接线：凭证齐全时构造三件套 provider", () => {
+		const providers = buildLocalProvidersFromEnv({
+			NITRO_DATABASE_URL: "postgres://localhost/db",
+			NITRO_CLOUDFLARE_ACCOUNT_ID: "account",
+			NITRO_CLOUDFLARE_API_TOKEN: "token",
+		});
+		expect(typeof providers.createEmbedding).toBe("function");
+		expect(typeof providers.lexicalSearch).toBe("function");
+		expect(typeof providers.vectorSearch).toBe("function");
 	});
 });
