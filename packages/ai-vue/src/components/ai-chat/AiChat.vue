@@ -16,6 +16,7 @@ import AiChatExampleQuestions from "./parts/AiChatExampleQuestions.vue";
 import AiChatFeedback from "./parts/AiChatFeedback.vue";
 import AiChatMessageActions from "./parts/AiChatMessageActions.vue";
 import AiModelSelect from "./parts/AiModelSelect.vue";
+import { renderSourceAnchors } from "./utils/source-anchor";
 import type { AiChatEmits, AiChatMessage, AiChatProps, FeedbackPayload, MessageAction } from "./types";
 
 type AiChatBubbleItem = AiChatMessage & {
@@ -261,7 +262,7 @@ defineSlots<{
 							<MarkdownRender
 								v-else
 								mode="chat"
-								:content="item.content"
+								:content="renderSourceAnchors(item.content ?? '', item.sources)"
 								:final="isAssistantMessageFinal(item)"
 								html-policy="escape"
 								:smooth-streaming="smoothStreaming"
@@ -383,7 +384,7 @@ defineSlots<{
 						<MarkdownRender
 							v-else
 							mode="chat"
-							:content="item.content"
+							:content="renderSourceAnchors(item.content ?? '', item.sources)"
 							:final="isAssistantMessageFinal(item)"
 							html-policy="escape"
 							:smooth-streaming="smoothStreaming"
