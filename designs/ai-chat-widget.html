@@ -72,23 +72,10 @@
 				.panel.is-opening {
 					animation: panel-in 0.2s ease-out;
 				}
-				.model-menu.is-opening {
-					animation: menu-in 0.15s ease-out;
-				}
 				@keyframes panel-in {
 					from {
 						opacity: 0;
 						transform: translateY(8px);
-					}
-					to {
-						opacity: 1;
-						transform: translateY(0);
-					}
-				}
-				@keyframes menu-in {
-					from {
-						opacity: 0;
-						transform: translateY(4px);
 					}
 					to {
 						opacity: 1;
@@ -553,7 +540,7 @@
 			}
 
 			.model-menu {
-				display: none;
+				display: flex;
 				position: absolute;
 				left: 0;
 				bottom: calc(100% + 4px);
@@ -567,10 +554,19 @@
 				box-shadow: 0 8px 24px var(--shadow);
 				flex-direction: column;
 				z-index: 20;
+				opacity: 0;
+				transform: translateY(4px) scale(0.96);
+				transform-origin: left bottom;
+				pointer-events: none;
+				transition:
+					opacity 160ms cubic-bezier(0.23, 1, 0.32, 1),
+					transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
 			}
 
 			.model-menu.is-open {
-				display: flex;
+				opacity: 1;
+				transform: none;
+				pointer-events: auto;
 			}
 
 			.model-menu__search {
@@ -1091,13 +1087,11 @@
 
 				function openMenu() {
 					menuOpen = true;
-					modelMenu.classList.add("is-open");
 					modelMenu.removeAttribute("hidden");
 					modelTrigger.setAttribute("aria-expanded", "true");
-					if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-						modelMenu.classList.add("is-opening");
-						modelMenu.addEventListener("animationend", () => modelMenu.classList.remove("is-opening"), { once: true });
-					}
+					requestAnimationFrame(() => {
+						if (menuOpen) modelMenu.classList.add("is-open");
+					});
 					highlightedIndex = filteredIds.indexOf(selectedId);
 					if (highlightedIndex < 0) highlightedIndex = 0;
 					renderMenu();
@@ -1107,11 +1101,24 @@
 				function closeMenu(focusInput) {
 					if (!menuOpen) return;
 					menuOpen = false;
+					const wasShown = modelMenu.classList.contains("is-open");
 					modelMenu.classList.remove("is-open");
-					modelMenu.setAttribute("hidden", "");
 					modelTrigger.setAttribute("aria-expanded", "false");
 					menuSearch.value = "";
 					highlightedIndex = -1;
+					const hide = () => {
+						if (menuOpen) return;
+						modelMenu.setAttribute("hidden", "");
+					};
+					if (!wasShown || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+						hide();
+					} else {
+						modelMenu.addEventListener("transitionend", function onEnd(event) {
+							if (event.target !== modelMenu || event.propertyName !== "opacity") return;
+							modelMenu.removeEventListener("transitionend", onEnd);
+							hide();
+						});
+					}
 					if (focusInput) input.focus();
 				}
 
