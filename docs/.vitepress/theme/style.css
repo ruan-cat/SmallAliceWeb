@@ -176,7 +176,10 @@ html[data-ai-chat-dock-closing] .VPContent,
 html[data-ai-chat-dock-closing] .VPContent.has-sidebar {
 	box-sizing: border-box;
 	width: auto;
-	height: 100dvh;
+	/* 顶栏是固定层。滚动口若从视口顶上开始，滚动条会画进标题栏。 */
+	height: calc(100dvh - var(--vp-nav-height, 64px));
+	margin-top: var(--vp-nav-height, 64px);
+	padding-top: 0;
 	overflow-x: hidden;
 	overflow-y: auto;
 	scrollbar-gutter: stable;
@@ -188,17 +191,35 @@ html[style*="--ai-chat-dock-width"] .VPContent.has-sidebar {
 }
 
 /*
- * 顶栏是 width:100%。只加右边距会从视口右边溢出去，导航链接仍被助手盖住。
- * 和文档列一样改成 width:auto，右边距才把「关于本站」等链接停在助手左缘。
+ * 顶栏是 width:100%，而且链接的右内边距按 100vw 居中。
+ * 助手打开后若仍用整页宽度，右内边距会变成负数，链接溢进面板。
+ * 顶栏只让出面板宽度，贴到助手左缘；多出来的 28px 留给下面的滚动条，不占标题栏。
  */
 html[style*="--ai-chat-dock-width"] .VPNav,
 html[data-ai-chat-dock-closing] .VPNav {
 	box-sizing: border-box;
+	/* 固定定位时 width:auto 不会吃右边距，必须同时钉住左右两边。 */
+	left: 0;
+	right: 0;
 	width: auto;
 }
 
 html[style*="--ai-chat-dock-width"] .VPNav {
-	margin-right: calc(var(--ai-chat-dock-width) + 28px);
+	margin-right: var(--ai-chat-dock-width);
+}
+
+html[style*="--ai-chat-dock-width"] .VPNavBar.has-sidebar .content {
+	padding-left: max(
+		var(--vp-sidebar-width, 272px),
+		calc(
+			(100vw - var(--ai-chat-dock-width, 0px) - 28px - var(--vp-layout-max-width, 1440px)) / 2 +
+				var(--vp-sidebar-width, 272px)
+		)
+	);
+	padding-right: max(
+		32px,
+		calc((100vw - var(--ai-chat-dock-width, 0px) - 28px - var(--vp-layout-max-width, 1440px)) / 2 + 32px)
+	);
 }
 
 /*
@@ -274,7 +295,8 @@ html[data-ai-chat-dock-resizing] .VPNav {
 	html[style*="--ai-chat-dock-width"] .VPDoc.has-aside .aside-container,
 	html[data-ai-chat-dock-closing] .VPDoc.has-aside .aside-container {
 		position: sticky;
-		top: calc(var(--vp-nav-height, 64px) + 16px);
+		/* 滚动口已经从顶栏下缘开始，目录不用再让出一整条顶栏。 */
+		top: 16px;
 		width: 224px;
 		height: calc(100dvh - var(--vp-nav-height, 64px) - 32px);
 		padding-top: 16px;
