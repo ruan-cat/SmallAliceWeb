@@ -572,6 +572,12 @@ describe("AiChat library adapters", () => {
 
 			host.querySelector<HTMLButtonElement>(".ai-chat-floating-button__close")?.click();
 			await nextTick();
+			expect(host.querySelector(".ai-chat-floating-button")?.classList.contains("ai-chat-floating-button--open")).toBe(
+				true,
+			);
+
+			await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve(undefined))));
+			await nextTick();
 
 			expect(host.querySelector(".ai-chat-floating-button__dock")).toBeNull();
 			expect(trigger?.getAttribute("aria-expanded")).toBe("false");
@@ -621,8 +627,15 @@ describe("AiChat library adapters", () => {
 
 				host.querySelector<HTMLButtonElement>(".ai-chat-floating-button__close")?.click();
 				await nextTick();
+				await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+				expect(document.documentElement.style.getPropertyValue("--ai-chat-dock-width")).toBe("");
+				expect(document.documentElement.dataset.aiChatDockClosing).toBe("");
+				expect(scrollTo).not.toHaveBeenCalled();
+
+				await new Promise((resolve) => setTimeout(resolve, 360));
 				expect(scrollTo).toHaveBeenCalledWith(0, 880);
 				expect(windowTop).toBe(880);
+				expect(document.documentElement.dataset.aiChatDockClosing).toBeUndefined();
 			} finally {
 				scrollTo.mockRestore();
 				if (scrollYDescriptor) Object.defineProperty(window, "scrollY", scrollYDescriptor);
