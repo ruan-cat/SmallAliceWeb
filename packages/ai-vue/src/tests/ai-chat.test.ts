@@ -210,6 +210,7 @@ afterEach(() => {
 	document.documentElement.className = "";
 	document.documentElement.removeAttribute("theme-color");
 	document.documentElement.removeAttribute("data-theme");
+	document.documentElement.style.removeProperty("--ai-chat-dock-width");
 	if (originalMatchMediaDescriptor) Object.defineProperty(window, "matchMedia", originalMatchMediaDescriptor);
 	else Reflect.deleteProperty(window, "matchMedia");
 });
@@ -248,7 +249,12 @@ describe("AiChat library adapters", () => {
 			isResponding: true,
 			messages: [
 				{ id: "user-1", role: "user", content: "纯文本问题" },
-				{ id: "assistant-1", role: "assistant", content: "已结束回答" },
+				{
+					id: "assistant-1",
+					role: "assistant",
+					content: "已结束回答",
+					sources: [{ id: "source-old", label: "上一轮", sourceHref: "/guide#old" }],
+				},
 				{
 					id: "assistant-2",
 					role: "assistant",
@@ -274,7 +280,24 @@ describe("AiChat library adapters", () => {
 		expect(markdownRenderers[1].dataset.final).toBe("false");
 		expect(markdownRenderers[1].dataset.mode).toBe("chat");
 		expect(markdownRenderers[1].dataset.htmlPolicy).toBe("escape");
-		expect(host.querySelector(".bubble-footer .ai-chat__source")?.getAttribute("href")).toBe("/guide#source-1");
+		const visibleSources = [...host.querySelectorAll(".bubble-footer .ai-chat__source")].map((node) =>
+			node.getAttribute("href"),
+		);
+		expect(visibleSources).toEqual(["/guide#old"]);
+
+		const settledHost = mountAiChat({
+			mode: "external",
+			isResponding: false,
+			messages: [
+				{
+					id: "assistant-2",
+					role: "assistant",
+					content: "流式回答",
+					sources: [{ id: "source-1", label: "来源一", sourceHref: "/guide#source-1" }],
+				},
+			],
+		});
+		expect(settledHost.querySelector(".bubble-footer .ai-chat__source")?.getAttribute("href")).toBe("/guide#source-1");
 
 		const completedHost = mountAiChat({
 			mode: "external",
@@ -552,6 +575,60 @@ describe("AiChat library adapters", () => {
 
 			expect(host.querySelector(".ai-chat-floating-button__dock")).toBeNull();
 			expect(trigger?.getAttribute("aria-expanded")).toBe("false");
+		});
+
+		test("开关助手时主文档滚动位置跟着滚动口交接，改宽度不重置", async () => {
+			const style = document.createElement("style");
+			style.textContent = `html[style*="--ai-chat-dock-width"] { overflow: hidden; }`;
+			document.head.append(style);
+			const column = document.createElement("div");
+			column.className = "VPContent";
+			let columnTop = 0;
+			Object.defineProperty(column, "scrollTop", {
+				configurable: true,
+				get: () => columnTop,
+				set: (value: number) => {
+					columnTop = value;
+				},
+			});
+			document.body.append(column);
+
+			let windowTop = 640;
+			const scrollYDescriptor = Object.getOwnPropertyDescriptor(window, "scrollY");
+			Object.defineProperty(window, "scrollY", {
+				configurable: true,
+				get: () => windowTop,
+			});
+			const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(((x: number, y?: number) => {
+				windowTop = typeof y === "number" ? y : x;
+			}) as typeof window.scrollTo);
+
+			try {
+				const host = mountFloatingButtonWithNotificationControl({ messages: [] });
+				await nextTick();
+				const trigger = host.querySelector<HTMLButtonElement>(".ai-chat-floating-button__trigger");
+
+				trigger?.click();
+				await nextTick();
+				expect(columnTop).toBe(640);
+				expect(document.documentElement.style.getPropertyValue("--ai-chat-dock-width")).not.toBe("");
+
+				columnTop = 880;
+				Object.defineProperty(window, "innerWidth", { configurable: true, value: 1400 });
+				window.dispatchEvent(new Event("resize"));
+				await nextTick();
+				expect(columnTop).toBe(880);
+
+				host.querySelector<HTMLButtonElement>(".ai-chat-floating-button__close")?.click();
+				await nextTick();
+				expect(scrollTo).toHaveBeenCalledWith(0, 880);
+				expect(windowTop).toBe(880);
+			} finally {
+				scrollTo.mockRestore();
+				if (scrollYDescriptor) Object.defineProperty(window, "scrollY", scrollYDescriptor);
+				else Reflect.deleteProperty(window, "scrollY");
+				style.remove();
+			}
 		});
 	});
 });
