@@ -1,3 +1,10 @@
+:root {
+	--ai-chat-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	--ai-chat-ease-in: cubic-bezier(0.68, 0, 0.77, 0);
+	--ai-chat-menu-motion-duration: 160ms;
+	--ai-chat-dock-motion-duration: 320ms;
+}
+
 .ai-chat {
 	--ai-chat-surface: var(--ai-chat-surface-color, #111318);
 	--ai-chat-surface-muted: var(--ai-chat-surface-muted-color, #171a21);
@@ -32,6 +39,7 @@
 	--ai-chat-model-trigger-height: 28px;
 	--ai-chat-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 	--ai-chat-menu-motion-duration: 160ms;
+	--ai-chat-dock-motion-duration: 320ms;
 	border-radius: var(--ai-chat-radius-panel);
 	box-shadow: 0 1rem 2.5rem var(--ai-chat-shadow);
 }
@@ -463,8 +471,9 @@
 }
 
 .ai-chat-floating-button--open .ai-chat-floating-button__header {
-	min-height: 48px;
-	height: 48px;
+	box-sizing: border-box;
+	min-height: var(--vp-nav-height, 64px);
+	height: var(--vp-nav-height, 64px);
 	padding: 0 16px;
 	background: var(--ai-chat-surface, #ffffff);
 }
@@ -500,6 +509,40 @@
 
 .ai-chat-floating-button--open .ai-chat-floating-button__trigger {
 	display: none;
+}
+
+.ai-chat-dock-enter-active,
+.ai-chat-dock-leave-active {
+	transition:
+		opacity var(--ai-chat-dock-motion-duration, 320ms) var(--ai-chat-ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+		transform var(--ai-chat-dock-motion-duration, 320ms) var(--ai-chat-ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+.ai-chat-dock-enter-from,
+.ai-chat-dock-leave-to {
+	opacity: 0;
+	transform: translateX(100%);
+}
+
+.ai-chat-dock-leave-active {
+	pointer-events: none;
+	transition:
+		opacity var(--ai-chat-dock-motion-duration, 320ms) var(--ai-chat-ease-in, cubic-bezier(0.68, 0, 0.77, 0)),
+		transform var(--ai-chat-dock-motion-duration, 320ms) var(--ai-chat-ease-in, cubic-bezier(0.68, 0, 0.77, 0));
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ai-chat-dock-enter-active,
+	.ai-chat-dock-leave-active {
+		transition:
+			opacity 120ms linear,
+			transform 0ms linear;
+	}
+
+	.ai-chat-dock-enter-from,
+	.ai-chat-dock-leave-to {
+		transform: none;
+	}
 }
 
 .ai-chat-floating-button__dock-shell {
