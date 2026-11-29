@@ -142,6 +142,67 @@
 	font-family: var(--vp-font-family-base);
 }
 
+/*
+ * 页面滚动和对话滚动分成两个滚动口。
+ * 视口本身不再滚动，文档列在助手左缘结束，页面滚动条停在这条边上。
+ * 对话消息的滚动条留在助手面板右缘，两条不会叠在同一条边上。
+ * 拖拽热区向左伸出 12px，文档列再让出 16px，滚动条不再压住拖拽条。
+ */
+html[style*="--ai-chat-dock-width"] {
+	height: 100%;
+	overflow: hidden;
+}
+
+html[style*="--ai-chat-dock-width"] body,
+html[style*="--ai-chat-dock-width"] #app,
+html[style*="--ai-chat-dock-width"] .Layout {
+	height: 100%;
+	min-height: 0;
+	overflow: hidden;
+}
+
+html[style*="--ai-chat-dock-width"] .VPContent,
 html[style*="--ai-chat-dock-width"] .VPContent.has-sidebar {
-	padding-right: var(--ai-chat-dock-width);
+	box-sizing: border-box;
+	width: auto;
+	height: 100dvh;
+	margin-right: calc(var(--ai-chat-dock-width) + 28px);
+	overflow-x: hidden;
+	overflow-y: auto;
+	scrollbar-gutter: stable;
+}
+
+/*
+ * VitePress 的本页目录是 position:fixed、宽 224px。
+ * 助手打开后文档列变窄，目录父级被挤扁，固定层仍按 224px 画进助手。
+ * 宽屏下把目录列钉成 256px。目录跟着文档列滚动口粘住，不占用窗口右缘的滚动条。
+ */
+@media (min-width: 1280px) {
+	html[style*="--ai-chat-dock-width"] .VPDoc.has-aside .content {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+
+	html[style*="--ai-chat-dock-width"] .VPDoc.has-aside .aside {
+		flex: 0 0 256px;
+		width: 256px;
+		min-width: 256px;
+		max-width: 256px;
+	}
+
+	html[style*="--ai-chat-dock-width"] .VPDoc.has-aside .aside-container {
+		position: sticky;
+		top: calc(var(--vp-nav-height, 64px) + 16px);
+		width: 224px;
+		height: calc(100dvh - var(--vp-nav-height, 64px) - 32px);
+		padding-top: 16px;
+		overflow: hidden auto;
+	}
+
+	html[style*="--ai-chat-dock-width"] .VPDoc.has-aside .aside-curtain {
+		position: absolute;
+		right: 0;
+		left: auto;
+		width: 224px;
+	}
 }
