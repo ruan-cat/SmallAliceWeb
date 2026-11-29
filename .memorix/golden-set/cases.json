@@ -364,6 +364,63 @@
 			"localHints": {
 				"observationIds": [6508]
 			}
+		},
+		{
+			"id": "fixed-nav-margin-does-not-inset",
+			"query": "固定顶栏不能只靠右边距让开助手",
+			"capturedAt": "2026-11-29T09:40:00.000Z",
+			"failureKinds": ["fuzzy-only"],
+			"expected": {
+				"mustMatch": [
+					{
+						"topicKey": "layout/docs-nav-scrollport",
+						"entity": "docs-ai-chat-dock",
+						"type": "gotcha",
+						"titleIncludes": ["固定顶栏不能只靠右边距让开助手"]
+					}
+				]
+			},
+			"localHints": {
+				"observationIds": [6531]
+			}
+		},
+		{
+			"id": "dock-close-keeps-column-width",
+			"query": "助手收起要用慢起曲线并保住列宽",
+			"capturedAt": "2026-11-29T09:40:00.000Z",
+			"failureKinds": ["fuzzy-only"],
+			"expected": {
+				"mustMatch": [
+					{
+						"topicKey": "motion/dock-close-curve",
+						"entity": "ai-vue-chat-dock",
+						"type": "gotcha",
+						"titleIncludes": ["助手收起要用慢起曲线并保住列宽"]
+					}
+				]
+			},
+			"localHints": {
+				"observationIds": [6532]
+			}
+		},
+		{
+			"id": "dock-header-follows-nav-height",
+			"query": "助手标题高度跟随文档顶栏",
+			"capturedAt": "2026-11-29T09:40:00.000Z",
+			"failureKinds": ["fuzzy-only"],
+			"expected": {
+				"mustMatch": [
+					{
+						"topicKey": "layout/dock-header-height",
+						"entity": "ai-vue-chat-dock",
+						"type": "decision",
+						"titleIncludes": ["助手标题高度跟随文档顶栏"]
+					}
+				]
+			},
+			"localHints": {
+				"observationIds": [6533]
+			}
 		}
 	]
 }
