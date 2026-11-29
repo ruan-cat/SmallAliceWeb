@@ -28,7 +28,11 @@ const runtimeConfig = {
 	},
 } satisfies RagNitroConfig["runtimeConfig"];
 
-/** Nitro v3 的唯一配置入口；私有值由 Vercel 的 NITRO_* 环境变量覆盖。 */
+/**
+ * Nitro v3 的唯一配置入口。
+ * 本地 `nitro dev` 会自行读取本目录的 `.env` 与 `.env.local`，再覆盖下面的 runtimeConfig。
+ * 本仓库这份 `.env.local` 与仓库根是同一份文件。生产由 Worker 的 NITRO_* 注入。
+ */
 export default defineConfig({
 	compatibilityDate: "2024-09-19",
 	serverDir: "server",
