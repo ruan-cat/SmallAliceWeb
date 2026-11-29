@@ -38,6 +38,14 @@ function mountSelect(props: Record<string, unknown>, listeners: Record<string, (
 	return { host, composer };
 }
 
+/** 等 Vue Transition 的双帧回调结束。测试环境没有过渡时长时，节点在第二帧移除。 */
+async function flushMotion() {
+	await new Promise((resolve) => {
+		requestAnimationFrame(() => requestAnimationFrame(resolve));
+	});
+	await nextTick();
+}
+
 afterEach(() => {
 	for (const app of mountedApps.splice(0)) app.unmount();
 	document.body.innerHTML = "";
@@ -151,6 +159,7 @@ describe("AiModelSelect", () => {
 		menu?.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
 		await nextTick();
 		expect(selected).toEqual(["m3"]);
+		await flushMotion();
 		expect(host.querySelector(".ai-model-select__menu")).toBeNull();
 		trigger?.click();
 		await nextTick();
@@ -183,6 +192,57 @@ describe("AiModelSelect", () => {
 			?.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
 		await nextTick();
 		expect(document.activeElement).toBe(field);
+	});
+
+	test("点击外部按钮会收起菜单，且不改当前选择", async () => {
+		const selected: string[] = [];
+		const outside = document.createElement("button");
+		outside.type = "button";
+		outside.textContent = "外部";
+		document.body.append(outside);
+		const { host } = mountSelect(
+			{ models: options(5), selectedId: "m1" },
+			{
+				onSelect: (id: unknown) => selected.push(String(id)),
+			},
+		);
+		await nextTick();
+		host.querySelector<HTMLButtonElement>(".ai-model-select__trigger")?.click();
+		await nextTick();
+		expect(host.querySelector(".ai-model-select__menu")).not.toBeNull();
+		outside.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+		await flushMotion();
+		expect(host.querySelector(".ai-model-select__menu")).toBeNull();
+		expect(selected).toEqual([]);
+		expect(host.querySelector(".ai-model-select__label")?.textContent).toContain("模型1");
+	});
+
+	test("点在搜索框内不收起菜单", async () => {
+		const { host } = mountSelect({ models: options(5), selectedId: "m1" });
+		await nextTick();
+		host.querySelector<HTMLButtonElement>(".ai-model-select__trigger")?.click();
+		await nextTick();
+		const search = host.querySelector<HTMLInputElement>(".ai-model-select__search");
+		search?.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+		host
+			.querySelector(".ai-model-select")
+			?.dispatchEvent(new FocusEvent("focusout", { bubbles: true, relatedTarget: search }));
+		await nextTick();
+		expect(host.querySelector(".ai-model-select__menu")).not.toBeNull();
+	});
+
+	test("焦点离开选择器时收起菜单", async () => {
+		const { host } = mountSelect({ models: options(2), selectedId: "m1" });
+		await nextTick();
+		host.querySelector<HTMLButtonElement>(".ai-model-select__trigger")?.click();
+		await nextTick();
+		const outside = document.createElement("button");
+		document.body.append(outside);
+		host
+			.querySelector(".ai-model-select")
+			?.dispatchEvent(new FocusEvent("focusout", { bubbles: true, relatedTarget: outside }));
+		await flushMotion();
+		expect(host.querySelector(".ai-model-select__menu")).toBeNull();
 	});
 
 	test("触发器字号与选项最小高度符合密度", async () => {
