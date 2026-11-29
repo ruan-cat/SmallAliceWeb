@@ -46,15 +46,104 @@ const prefersReducedMotion = ref(false);
 /** 品牌主题上下文：trigger 与 dock header 位于 .ai-chat 作用域之外（靠 --ai-chat-* 兜底取色），在其根部绑定 cssVars 使变量作用域覆盖整个悬浮组件。 */
 const { cssVars } = useBrandTheme(props.brandTheme);
 
-/** 把当前面板宽度写到文档根，供文档列留白读取。 */
-function syncDockWidthVar() {
-	if (typeof document === "undefined") return;
-	if (!isOpen.value) {
-		document.documentElement.style.removeProperty("--ai-chat-dock-width");
+/** 助手打开前，主文档还在视口里滚动。 */
+function viewportScrollTop() {
+	return window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+}
+
+/** 文档站在助手打开后把滚动交给这一列。 */
+function documentColumn() {
+	const column = document.querySelector(".VPContent");
+	return column instanceof HTMLElement ? column : null;
+}
+
+/** 宿主样式是否已经锁住视口，改由文档列滚动。 */
+function viewportScrollLocked() {
+	const style = getComputedStyle(document.documentElement);
+	return style.overflowY === "hidden" || style.overflow === "hidden";
+}
+
+/** 上一帧助手是否处于“视口已锁、文档列在滚”的状态。 */
+let dockScrollLocked = false;
+
+/** 样式切换完成后再写入滚动位置，避免写到还没成为滚动口的节点上。 */
+function restoreScroll(apply: () => void) {
+	requestAnimationFrame(() => requestAnimationFrame(apply));
+}
+
+/**
+ * 取文档列里靠近阅读线的一块正文。
+ * 面板挤窄后上方内容会变高，只抄 scrollTop 会让这块正文滑出视口。
+ */
+function readingAnchor() {
+	const column = document.querySelector(".vp-doc");
+	if (!(column instanceof HTMLElement)) return null;
+	const line = 140;
+	let best: HTMLElement | null = null;
+	let bestDistance = Number.POSITIVE_INFINITY;
+	for (const node of column.querySelectorAll("h1, h2, h3, p, li, pre")) {
+		if (!(node instanceof HTMLElement)) continue;
+		const top = node.getBoundingClientRect().top;
+		if (top < 48 || top > window.innerHeight - 48) continue;
+		const distance = Math.abs(top - line);
+		if (distance < bestDistance) {
+			best = node;
+			bestDistance = distance;
+		}
+	}
+	return best;
+}
+
+/** 滚动口切换后，把刚才那块正文拉回原来的视口位置。 */
+function pinReadingAnchor(anchor: HTMLElement | null, targetTop: number | null) {
+	if (!anchor || targetTop == null) return;
+	const delta = anchor.getBoundingClientRect().top - targetTop;
+	if (Math.abs(delta) < 1) return;
+	if (viewportScrollLocked()) {
+		const column = documentColumn();
+		if (!column) return;
+		column.scrollTop += delta;
 		return;
 	}
-	const width = canResizeDock(workspaceWidth.value) ? `${dockWidth.value}px` : "100%";
-	document.documentElement.style.setProperty("--ai-chat-dock-width", width);
+	window.scrollTo(0, viewportScrollTop() + delta);
+}
+
+/** 把当前面板宽度写到文档根，并在滚动口切换时交接原来的位置。 */
+function syncDockWidthVar() {
+	if (typeof document === "undefined") return;
+	const column = documentColumn();
+	const opening = isOpen.value && !dockScrollLocked;
+	const closing = !isOpen.value && dockScrollLocked;
+	const anchor = opening || closing ? readingAnchor() : null;
+	const anchorTop = anchor ? anchor.getBoundingClientRect().top : null;
+	const viewportTop = viewportScrollTop();
+	const columnTop = column?.scrollTop ?? 0;
+	const locked = viewportScrollLocked();
+
+	if (!isOpen.value) {
+		document.documentElement.style.removeProperty("--ai-chat-dock-width");
+	} else {
+		const width = canResizeDock(workspaceWidth.value) ? `${dockWidth.value}px` : "100%";
+		document.documentElement.style.setProperty("--ai-chat-dock-width", width);
+	}
+	dockScrollLocked = isOpen.value && viewportScrollLocked();
+
+	if (opening && column && dockScrollLocked) {
+		column.scrollTop = viewportTop;
+		pinReadingAnchor(anchor, anchorTop);
+		restoreScroll(() => {
+			if (!isOpen.value) return;
+			pinReadingAnchor(anchor, anchorTop);
+		});
+	}
+	if (closing && locked && column) {
+		window.scrollTo(0, columnTop);
+		pinReadingAnchor(anchor, anchorTop);
+		restoreScroll(() => {
+			if (isOpen.value) return;
+			pinReadingAnchor(anchor, anchorTop);
+		});
+	}
 }
 
 /** 在客户端挂载后启用悬浮入口，避免服务端渲染不一致。 */
@@ -69,7 +158,8 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
 	window.removeEventListener("resize", onWindowResize);
-	document.documentElement.style.removeProperty("--ai-chat-dock-width");
+	isOpen.value = false;
+	syncDockWidthVar();
 });
 
 watch([isOpen, dockWidth, workspaceWidth], syncDockWidthVar);
