@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
 
 /**
  * 单层分组模型菜单。不发请求，选择与重试都交给宿主。
@@ -36,6 +36,7 @@ const open = ref(false);
 const query = ref("");
 const activeId = ref("");
 const menuRef = ref<HTMLElement | null>(null);
+const rootRef = ref<HTMLElement | null>(null);
 
 const visible = computed(() => props.models.length > 0 || Boolean(props.errorMessage) || props.loading);
 const showSearch = computed(() => props.models.length > 4);
@@ -78,6 +79,31 @@ function closeMenu(returnFocus: boolean) {
 	(field ?? composer)?.focus();
 }
 
+/** 事件目标是否还在选择器内部。搜索框获焦不算离开。 */
+function isInside(target: EventTarget | null) {
+	return target instanceof Node && Boolean(rootRef.value?.contains(target));
+}
+
+/** 点到选择器外面时收起，不把焦点抢回输入框。 */
+function onDocumentMouseDown(event: MouseEvent) {
+	if (!open.value || isInside(event.target)) return;
+	closeMenu(false);
+}
+
+/** 焦点离开整个选择器时收起。未选择也要收。 */
+function onFocusOut(event: FocusEvent) {
+	if (!open.value || isInside(event.relatedTarget)) return;
+	closeMenu(false);
+}
+
+onMounted(() => {
+	document.addEventListener("mousedown", onDocumentMouseDown);
+});
+
+onBeforeUnmount(() => {
+	document.removeEventListener("mousedown", onDocumentMouseDown);
+});
+
 function choose(id: string) {
 	const item = props.models.find((entry) => entry.id === id);
 	if (!item || item.pending) return;
@@ -111,7 +137,7 @@ function onKeydown(event: KeyboardEvent) {
 </script>
 
 <template>
-	<div v-if="visible" class="ai-model-select">
+	<div v-if="visible" ref="rootRef" class="ai-model-select" @focusout="onFocusOut">
 		<button
 			type="button"
 			class="ai-model-select__trigger"
@@ -127,31 +153,43 @@ function onKeydown(event: KeyboardEvent) {
 				<path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 			</svg>
 		</button>
-		<div v-if="open" ref="menuRef" class="ai-model-select__menu" tabindex="-1" @keydown="onKeydown">
-			<input v-if="showSearch" v-model="query" class="ai-model-select__search" type="search" aria-label="搜索模型" />
-			<p v-if="errorMessage" class="ai-model-select__error" role="alert">
-				{{ errorMessage }}
-				<button type="button" class="ai-model-select__retry" @click="emit('retry')">重试</button>
-			</p>
-			<section v-for="group in groups" :key="group.name">
-				<h3 class="ai-model-select__group">{{ group.name }}</h3>
-				<button
-					v-for="item in group.items"
-					:key="item.id"
-					type="button"
-					class="ai-model-select__option"
-					:data-id="item.id"
-					:data-active="item.id === activeId ? 'true' : undefined"
-					:aria-selected="item.id === selectedId ? 'true' : 'false'"
-					:aria-disabled="item.pending ? 'true' : 'false'"
-					:style="{ minHeight: '34px' }"
-					@click="choose(item.id)"
-				>
-					{{ item.label }}
-					<span v-if="item.pending" class="ai-model-select__dot" aria-hidden="true" />
-					<span v-else-if="item.id === selectedId" class="ai-model-select__check" aria-hidden="true">✓</span>
-				</button>
-			</section>
-		</div>
+		<Transition name="ai-model-select-menu">
+			<div v-if="open" ref="menuRef" class="ai-model-select__menu" tabindex="-1" @keydown="onKeydown">
+				<div v-if="showSearch" class="ai-model-select__search-wrap">
+					<input
+						v-model="query"
+						class="ai-model-select__search"
+						type="search"
+						placeholder="搜索模型"
+						aria-label="搜索模型"
+					/>
+				</div>
+				<div class="ai-model-select__scroll">
+					<p v-if="errorMessage" class="ai-model-select__error" role="alert">
+						{{ errorMessage }}
+						<button type="button" class="ai-model-select__retry" @click="emit('retry')">重试</button>
+					</p>
+					<section v-for="group in groups" :key="group.name">
+						<h3 class="ai-model-select__group">{{ group.name }}</h3>
+						<button
+							v-for="item in group.items"
+							:key="item.id"
+							type="button"
+							class="ai-model-select__option"
+							:data-id="item.id"
+							:data-active="item.id === activeId ? 'true' : undefined"
+							:aria-selected="item.id === selectedId ? 'true' : 'false'"
+							:aria-disabled="item.pending ? 'true' : 'false'"
+							:style="{ minHeight: '34px' }"
+							@click="choose(item.id)"
+						>
+							{{ item.label }}
+							<span v-if="item.pending" class="ai-model-select__dot" aria-hidden="true" />
+							<span v-else-if="item.id === selectedId" class="ai-model-select__check" aria-hidden="true">✓</span>
+						</button>
+					</section>
+				</div>
+			</div>
+		</Transition>
 	</div>
 </template>
