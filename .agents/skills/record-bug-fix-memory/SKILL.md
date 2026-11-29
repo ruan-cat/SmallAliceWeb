@@ -286,6 +286,12 @@ metadata:
 - 适用场景：`container-with-shadow` 变体下 XSender 输入失效/按钮恒 disabled；或只在本地已修复配置上验证就判定生产现象真假；或依赖合成输入判断输入类故障。
 - 关键约束：本地验收必须对齐生产 variant 与构建产物；判定输入故障前先做真人物理键盘基线；探针用 `getSender().constructor.version` 与 `senderState.isEmpty`，`exposed.getPlugin()` 恒返回内联副本不能用来证伪；agent-browser 必须在单次 `batch` 内完成 open→交互→取证，跨命令标签页会漂移成 `about:blank`。
 
+### 13.16 未读 Nitro 官方文档就手写环境变量加载（2026-11-29）
+
+- 详细案例：`2026-11-29-nitro-env-skip-official-docs.md`
+- 适用场景：框架本地环境变量、启动脚本或配置引导「看起来缺一个加载器」时，先写 `node --import`、`parseEnv` 或 `argv` 嗅探。
+- 关键约束：先读该版本官方文档和同名示例；示例没有解析器就不要自造。Nitro 项目根是包目录，`.env` / `.env.local` 放在 `nitro.config.ts` 旁边，由 `nitro dev` 自己加载。
+
 ## 14. 本仓库落点覆盖
 
 - 本仓库的 bug 经验优先记录在当前技能目录：`.agents/skills/record-bug-fix-memory/*.md`
