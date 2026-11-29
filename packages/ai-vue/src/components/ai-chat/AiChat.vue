@@ -118,6 +118,11 @@ function isAssistantMessageFinal(message: AiChatMessage) {
 	return !displayedResponding.value || message.id !== lastAssistantMessageId.value;
 }
 
+/** 参考资料跟着这一轮回复一起出现。生成未结束时不展示当前这条的来源。 */
+function showSourcesFor(message: AiChatMessage) {
+	return Boolean(message.sources?.length) && isAssistantMessageFinal(message);
+}
+
 /** 读取 XSender 当前输入并清空：XSender 不提供 v-model，值经 expose 的 getModelValue 获取，清空走 expose 的 clear。 */
 function readAndClearSender(): string {
 	const value: ModelValue | undefined = senderRef.value?.getModelValue();
@@ -272,7 +277,7 @@ defineSlots<{
 						</template>
 
 						<template #footer="{ item }">
-							<nav v-if="item.sources?.length" class="ai-chat__sources" aria-label="参考资料">
+							<nav v-if="showSourcesFor(item)" class="ai-chat__sources" aria-label="参考资料">
 								<a
 									v-for="source in item.sources"
 									:key="source.id"
@@ -394,7 +399,7 @@ defineSlots<{
 					</template>
 
 					<template #footer="{ item }">
-						<nav v-if="item.sources?.length" class="ai-chat__sources" aria-label="参考资料">
+						<nav v-if="showSourcesFor(item)" class="ai-chat__sources" aria-label="参考资料">
 							<a
 								v-for="source in item.sources"
 								:key="source.id"
