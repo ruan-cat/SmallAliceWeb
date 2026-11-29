@@ -148,28 +148,107 @@
  * 对话消息的滚动条留在助手面板右缘，两条不会叠在同一条边上。
  * 拖拽热区向左伸出 12px，文档列再让出 16px，滚动条不再压住拖拽条。
  */
-html[style*="--ai-chat-dock-width"] {
+html[style*="--ai-chat-dock-width"],
+html[data-ai-chat-dock-closing] {
 	height: 100%;
 	overflow: hidden;
 }
 
 html[style*="--ai-chat-dock-width"] body,
 html[style*="--ai-chat-dock-width"] #app,
-html[style*="--ai-chat-dock-width"] .Layout {
+html[style*="--ai-chat-dock-width"] .Layout,
+html[data-ai-chat-dock-closing] body,
+html[data-ai-chat-dock-closing] #app,
+html[data-ai-chat-dock-closing] .Layout {
 	height: 100%;
 	min-height: 0;
 	overflow: hidden;
 }
 
+/*
+ * VitePress 把 .VPContent 写成 width:100%。
+ * 收起时如果这条立刻回来，边框盒会先撑满视口，margin-right 的过渡就看不见。
+ * 收起标记要留到 320ms 结束，width:auto 才一直让右边距决定列宽。
+ */
 html[style*="--ai-chat-dock-width"] .VPContent,
-html[style*="--ai-chat-dock-width"] .VPContent.has-sidebar {
+html[style*="--ai-chat-dock-width"] .VPContent.has-sidebar,
+html[data-ai-chat-dock-closing] .VPContent,
+html[data-ai-chat-dock-closing] .VPContent.has-sidebar {
 	box-sizing: border-box;
 	width: auto;
 	height: 100dvh;
-	margin-right: calc(var(--ai-chat-dock-width) + 28px);
 	overflow-x: hidden;
 	overflow-y: auto;
 	scrollbar-gutter: stable;
+}
+
+html[style*="--ai-chat-dock-width"] .VPContent,
+html[style*="--ai-chat-dock-width"] .VPContent.has-sidebar {
+	margin-right: calc(var(--ai-chat-dock-width) + 28px);
+}
+
+/*
+ * 顶栏是 width:100%。只加右边距会从视口右边溢出去，导航链接仍被助手盖住。
+ * 和文档列一样改成 width:auto，右边距才把「关于本站」等链接停在助手左缘。
+ */
+html[style*="--ai-chat-dock-width"] .VPNav,
+html[data-ai-chat-dock-closing] .VPNav {
+	box-sizing: border-box;
+	width: auto;
+}
+
+html[style*="--ai-chat-dock-width"] .VPNav {
+	margin-right: calc(var(--ai-chat-dock-width) + 28px);
+}
+
+/*
+ * 文档列右边距和助手面板用同一条曲线让位。
+ * 主题自己的过渡只写了 padding，选择器更具体，这里把 margin-right 补进同一条声明。
+ * 收起后这条声明还在，右边距才能滑回去。拖拽时关掉过渡。
+ */
+.VPContent,
+.tk-layout.has-sidebar-trigger .VPContent.has-sidebar.sidebar-trigger-transition {
+	transition:
+		padding-left var(--tk-transition-duration-slow, 0.5s) ease-in-out,
+		margin-right var(--ai-chat-dock-motion-duration, 320ms) var(--ai-chat-ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+html[data-ai-chat-dock-closing] .VPContent,
+html[data-ai-chat-dock-closing] .tk-layout.has-sidebar-trigger .VPContent.has-sidebar.sidebar-trigger-transition {
+	transition:
+		padding-left var(--tk-transition-duration-slow, 0.5s) ease-in-out,
+		margin-right var(--ai-chat-dock-motion-duration, 320ms) var(--ai-chat-ease-in, cubic-bezier(0.68, 0, 0.77, 0));
+}
+
+html[data-ai-chat-dock-resizing] .VPContent,
+html[data-ai-chat-dock-resizing] .tk-layout.has-sidebar-trigger .VPContent.has-sidebar.sidebar-trigger-transition {
+	transition: none;
+}
+
+.VPNav,
+html[style*="--ai-chat-dock-width"] .VPNav {
+	transition:
+		background-color 0.5s,
+		margin-right var(--ai-chat-dock-motion-duration, 320ms) var(--ai-chat-ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+html[data-ai-chat-dock-closing] .VPNav {
+	transition:
+		background-color 0.5s,
+		margin-right var(--ai-chat-dock-motion-duration, 320ms) var(--ai-chat-ease-in, cubic-bezier(0.68, 0, 0.77, 0));
+}
+
+html[data-ai-chat-dock-resizing] .VPNav {
+	transition: background-color 0.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.VPContent,
+	.tk-layout.has-sidebar-trigger .VPContent.has-sidebar.sidebar-trigger-transition,
+	html[style*="--ai-chat-dock-width"] .VPNav,
+	html[data-ai-chat-dock-closing] .VPNav {
+		transition: none;
+	}
 }
 
 /*
@@ -178,19 +257,22 @@ html[style*="--ai-chat-dock-width"] .VPContent.has-sidebar {
  * 宽屏下把目录列钉成 256px。目录跟着文档列滚动口粘住，不占用窗口右缘的滚动条。
  */
 @media (min-width: 1280px) {
-	html[style*="--ai-chat-dock-width"] .VPDoc.has-aside .content {
+	html[style*="--ai-chat-dock-width"] .VPDoc.has-aside .content,
+	html[data-ai-chat-dock-closing] .VPDoc.has-aside .content {
 		flex: 1 1 auto;
 		min-width: 0;
 	}
 
-	html[style*="--ai-chat-dock-width"] .VPDoc.has-aside .aside {
+	html[style*="--ai-chat-dock-width"] .VPDoc.has-aside .aside,
+	html[data-ai-chat-dock-closing] .VPDoc.has-aside .aside {
 		flex: 0 0 256px;
 		width: 256px;
 		min-width: 256px;
 		max-width: 256px;
 	}
 
-	html[style*="--ai-chat-dock-width"] .VPDoc.has-aside .aside-container {
+	html[style*="--ai-chat-dock-width"] .VPDoc.has-aside .aside-container,
+	html[data-ai-chat-dock-closing] .VPDoc.has-aside .aside-container {
 		position: sticky;
 		top: calc(var(--vp-nav-height, 64px) + 16px);
 		width: 224px;
@@ -199,7 +281,8 @@ html[style*="--ai-chat-dock-width"] .VPContent.has-sidebar {
 		overflow: hidden auto;
 	}
 
-	html[style*="--ai-chat-dock-width"] .VPDoc.has-aside .aside-curtain {
+	html[style*="--ai-chat-dock-width"] .VPDoc.has-aside .aside-curtain,
+	html[data-ai-chat-dock-closing] .VPDoc.has-aside .aside-curtain {
 		position: absolute;
 		right: 0;
 		left: auto;
