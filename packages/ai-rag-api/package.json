@@ -40,6 +40,6 @@
 		"drizzle-kit": "^0.31.4",
 		"promptfoo": "0.122.2",
 		"typescript": "5.9.3",
-		"vitest": "2.1.9"
+		"vitest": "^5.1.2"
 	}
 }
