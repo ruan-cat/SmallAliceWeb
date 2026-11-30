@@ -533,6 +533,17 @@ export function successResponse<T>(data: T, message: string = "操作成功") {
 7. EOL 基线四方同步：`.gitattributes`（`* text=auto eol=lf`）、`.editorconfig`、`prettier.config.mjs`（`endOfLine: "lf"`）、`.vscode/settings.json`（`files.eol`）；改动任一处必须同批核对其余三处，且未经授权不执行 `prettier --write .` 与 `git add --renormalize .`。
 8. 记忆库基线：Memorix 在 `.claude.json` / `.codex/config.toml` / `.workbuddy/mcp.json` / `.qoder/mcp.json` 四处统一为 `--mode micro`，全局 hooks 精简为 `SessionStart`/`UserPromptSubmit`/`PreCompact`/`Stop` 四个生命周期事件；`use-memorix` 重跑的正确结果是 0 diff。
 
+## git 钩子行为红线（2026-11-30 起生效）
+
+依据：2026-11-30 事故——旧 `post-commit` 钩子无条件 `git restore --worktree` HEAD~1..HEAD 全部 ACMR 文件，曾静默覆盖另一会话未提交的 workflow 修复，造成"并行会话顶掉本会话 Edit 成功的未提交修改"的假象（实为钩子所为）。
+
+现行钩子语义（`simple-git-hooks.mjs`）：
+
+1. `post-commit` 只还原「幽灵文件」：工作区内容与 HEAD 实质一致、唯一差异是 CRLF/LF 行尾（`git diff --ignore-cr-at-eol --quiet` exit=0）的文件，从 index（LF）写回工作区，修复 Windows AI 编辑器残留的"幽灵 git modified"。
+2. 工作区存在真实未提交改动（exit=1）的文件**绝不 restore**，钩子打印 `[post-commit] skip(含未提交改动): <path>` 警告并跳过。
+3. 提交后若发现某文件被静默还原，优先怀疑钩子而非并行会话：检查终端是否有上述 skip 警告。要完全跳过钩子副作用，用 `SKIP_SIMPLE_GIT_HOOKS=1 git commit ...`。
+4. 修改 `simple-git-hooks.mjs` 后必须执行一次 `npx simple-git-hooks` 让 `.git/hooks/*` 重新生成，否则改动不生效。
+
 ## agent-browser 使用纪律（2026-10-31 起生效）
 
 依据：`reports/2026-10-31-agent-browser-mcp-error/2026-10-31-agent-browser-mcp-error.md`（MCP 全线 30 秒超时故障 RCA）。四层超时模型：宿主 MCP 工具调用 30s 硬顶（`timeoutMs` 参数无效）→ MCP server 每调用 120s → CLI→daemon 30s 下限 → 浏览器 action 默认 25s。
