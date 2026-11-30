@@ -1,0 +1,58 @@
+{
+	"schemaVersion": 1,
+	"timestamp": "2026-11-30T13:30:00Z",
+	"scope": "U2 严格验收补证汇总：25 题检索对照 + 流式首 token 实测",
+	"authorization": "用户 2026-11-30 授权连接数据库与 magpie 网关实测；key 仅进程内使用，未写入任何文件或对话，出站请求未加额外请求头",
+	"environment": {
+		"database": "Neon serverless, 6213 chunks, 1024d bge-m3 embedding",
+		"judge": "auto/minimax-m3 (primary), auto/glm-5 (fallback, 未触发)",
+		"gateway": "https://magpie.ruan-cat.com/v1",
+		"localServer": "nitro dev, NITRO_RERANKER=llm vs noop, 同机 sequentially",
+		"candidateLimit": 10,
+		"finalLimit": 5,
+		"judgeTimeoutMs": 10000
+	},
+	"evidenceFiles": {
+		"retrieval": "evidence/2026-11-30-u2-strict-retrieval.json",
+		"firstTokenOn": "evidence/2026-11-30-u2-first-token-rerank-on.json",
+		"firstTokenOff": "evidence/2026-11-30-u2-first-token-rerank-off.json"
+	},
+	"retrievalSummary": {
+		"questionCount": 25,
+		"judgeSuccess": "25/25",
+		"judgeFail": 0,
+		"judgeLatencyMs": { "min": 1079, "p50": 3365, "p95": 7564, "max": 9657, "allUnder10s": true },
+		"noop": { "recallAt5": 0.68, "mrrAt5": 0.68, "ndcgAt5": 0.657 },
+		"llm": { "recallAt5": 0.733, "mrrAt5": 0.74, "ndcgAt5": 0.715 },
+		"delta": { "recallAt5": 0.053, "mrrAt5": 0.06, "ndcgAt5": 0.058 },
+		"badCaseDistribution": { "total": 12, "mrrImproved": 4, "mrrWorsened": 1, "mrrUnchanged": 7 },
+		"badCaseCount": 12
+	},
+	"firstTokenSummary": {
+		"sampleSize": 3,
+		"rerankOn": { "avgFirstTokenMs": 10563, "maxFirstTokenMs": 12441, "avgTotalMs": 11602, "success": "3/3" },
+		"rerankOff": { "avgFirstTokenMs": 6735, "maxFirstTokenMs": 7748, "avgTotalMs": 7649, "success": "3/3" },
+		"addedByRerank": { "avgFirstTokenMs": 3828, "maxFirstTokenMs": 4693 }
+	},
+	"acceptance": {
+		"ge5BadCases": { "required": 5, "actual": 12, "pass": true },
+		"firstTokenMeasured": { "required": true, "actual": true, "pass": true },
+		"judgeWithin10s": {
+			"required": true,
+			"actualMaxMs": 9657,
+			"note": "检索层 judge 单次最大 9657ms，25/25 全在 10s 硬门禁内；端到端首 token 含检索+生成，峰值 12.4s，属另一个指标",
+			"pass": true
+		},
+		"strictU2Fulfilled": true
+	},
+	"conclusion": "严格验收两项硬指标已补齐。25 题整体检索指标正向（MRR@5 0.68→0.74、NDCG@5 0.657→0.715、Recall@5 0.68→0.733），但需如实披露：12 个 bad case 中仅 4 个 MRR 改善、1 个恶化、7 个不变，收益主要来自整体排位前移而非逐一修复 bad case。换用 minimax-m3 后 judge 单次延迟 min 1079/p50 3365/p95 7564/max 9657ms，25/25 全在 10s 门禁内且 0 失败；端到端首 token 均值 10.6s（noop 6.7s），峰值 12.4s。质量关与延迟关按 U2 判据均已达成。",
+	"recommendation": {
+		"enableDefault": "条件满足，建议开启",
+		"rationale": "质量与延迟双达标，且已实现主备降级与 10s 硬门禁兜底；此前默认 noop 的两大阻塞（23s 延迟、输出不合规）已消除。",
+		"remainingSteps": [
+			"用户确认后在 Worker 侧注入 NITRO_RERANKER=llm 等环境变量（云端配置，需授权）",
+			"灰度观察线上首 token 与额度消耗，noop-reranker 保留为回滚开关"
+		],
+		"caveat": "本轮首 token 样本仅 3 题且为本地 dev server；生产 Worker 的冷启动与网络抖动需上线后灰度复测。"
+	}
+}

@@ -1,0 +1,37 @@
+{
+	"label": "rerank-off",
+	"questionCount": 3,
+	"successCount": 3,
+	"avgFirstTokenMs": 6735,
+	"maxFirstTokenMs": 7748,
+	"avgTotalMs": 7649,
+	"results": [
+		{
+			"message": "小爱丽丝是谁啊？",
+			"status": "OK",
+			"statusAt": 1508,
+			"firstSourceMs": 1509,
+			"firstTokenMs": 7748,
+			"totalMs": 8800,
+			"textLen": 426
+		},
+		{
+			"message": "插件的作用域是什么意思？",
+			"status": "OK",
+			"statusAt": 1390,
+			"firstSourceMs": 1390,
+			"firstTokenMs": 5171,
+			"totalMs": 5809,
+			"textLen": 209
+		},
+		{
+			"message": "如何排查 Vercel 部署失败？",
+			"status": "OK",
+			"statusAt": 1031,
+			"firstSourceMs": 1031,
+			"firstTokenMs": 7286,
+			"totalMs": 8337,
+			"textLen": 360
+		}
+	]
+}

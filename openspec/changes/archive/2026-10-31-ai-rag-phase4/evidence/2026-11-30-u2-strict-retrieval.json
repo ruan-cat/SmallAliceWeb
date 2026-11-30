@@ -1,0 +1,1263 @@
+{
+	"schemaVersion": 1,
+	"timestamp": "2026-11-30T05:26:16.057Z",
+	"scope": "U2 严格验收补证：25 题 reranker on/off 对照",
+	"config": {
+		"judgeModel": "auto/minimax-m3",
+		"candidateLimit": 10,
+		"finalLimit": 5,
+		"timeoutMs": 10000,
+		"judgeOk": 25,
+		"judgeFail": 0,
+		"totalTokens": 17688
+	},
+	"summary": {
+		"questionCount": 25,
+		"noop": {
+			"recallAt5": 0.68,
+			"mrrAt5": 0.68,
+			"ndcgAt5": 0.6570636849200249
+		},
+		"llm": {
+			"recallAt5": 0.7333333333333333,
+			"mrrAt5": 0.74,
+			"ndcgAt5": 0.7154668988267505
+		},
+		"judgeLatencyMs": {
+			"total": 98557,
+			"avg": 3942
+		}
+	},
+	"badCaseCount": 12,
+	"badCases": [
+		{
+			"id": "title-alice-001",
+			"question": "小爱丽丝是谁啊？",
+			"category": "标题型实体",
+			"goldChunkIds": [
+				"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#24",
+				"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#31",
+				"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#42"
+			],
+			"noop": {
+				"finalIds": [
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#56",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#0",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#51",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#44",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#50"
+				],
+				"recallAt5": 0,
+				"mrrAt5": 0,
+				"ndcgAt5": 0
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#0",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#24",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#44",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#50",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#51"
+				],
+				"recallAt5": 0.3333333333333333,
+				"mrrAt5": 0.5,
+				"ndcgAt5": 0.37062100517025215,
+				"status": "OK",
+				"latencyMs": 3424
+			}
+		},
+		{
+			"id": "qa-003",
+			"question": "Rmmv 中界面类型分为哪三种？对应的插件作用域有哪些？",
+			"category": "基本定义",
+			"goldChunkIds": ["docs/docx/插件详细手册/0.基本定义/作用域.md#1"],
+			"noop": {
+				"finalIds": [
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#17",
+					"docs/docx/萌新索引（必看）.md#29",
+					"docs/docx/插件详细手册/0.基本定义/作用域.md#1",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#20",
+					"docs/docx/插件详细手册/99.插件开发教程/工具箱/给脚本开发者的建议.md#20"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 0.3333333333333333,
+				"ndcgAt5": 0.5
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/插件详细手册/0.基本定义/作用域.md#1",
+					"docs/docx/插件详细手册/0.基本定义/插件类型.md#3",
+					"docs/docx/插件详细手册/0.基本定义/界面.md#29",
+					"docs/docx/插件详细手册/99.插件开发教程/工具箱/给脚本开发者的建议.md#20",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#17"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"status": "OK",
+				"latencyMs": 2766
+			}
+		},
+		{
+			"id": "qa-010",
+			"question": "插件报错时，怎样定位到底是哪一款插件出的问题？",
+			"category": "FAQ 报错",
+			"goldChunkIds": [
+				"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#5",
+				"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#12"
+			],
+			"noop": {
+				"finalIds": [
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#6",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#4",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#5",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#8",
+					"docs/docx/插件详细手册/0.基本定义/兼容性.md#3"
+				],
+				"recallAt5": 0.5,
+				"mrrAt5": 0.3333333333333333,
+				"ndcgAt5": 0.3935773014954859
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#12",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#5",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#4",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#6",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#8"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 0.8339912323981488,
+				"status": "OK",
+				"latencyMs": 3365
+			}
+		},
+		{
+			"id": "qa-014",
+			"question": "旧 rmmv 工程升级到 1.6 版本时，备份和覆盖脚本的正确做法是什么？",
+			"category": "版本与兼容性",
+			"goldChunkIds": [
+				"docs/docx/rmmv软件版本（必看）.md#11",
+				"docs/docx/rmmv软件版本（必看）.md#12",
+				"docs/docx/rmmv软件版本（必看）.md#15"
+			],
+			"noop": {
+				"finalIds": [
+					"docs/docx/rmmv软件版本（必看）.md#11",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#9",
+					"docs/docx/rmmv软件版本（必看）.md#12",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#10",
+					"docs/docx/萌新索引（必看）.md#35"
+				],
+				"recallAt5": 0.6666666666666666,
+				"mrrAt5": 1,
+				"ndcgAt5": 0.7039180890341348
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/注意_v3.82升级说明.md#261",
+					"docs/docx/rmmv软件版本（必看）.md#15",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#13",
+					"docs/docx/rmmv软件版本（必看）.md#12",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#10"
+				],
+				"recallAt5": 0.6666666666666666,
+				"mrrAt5": 0.5,
+				"ndcgAt5": 0.49818925746641285,
+				"status": "OK",
+				"latencyMs": 5464
+			}
+		},
+		{
+			"id": "qa-016",
+			"question": "v2.90 优化更新中推翻了 YEP 的哪个核心，分离出了哪些插件？",
+			"category": "插件优化",
+			"goldChunkIds": ["docs/docx/关于插件优化.md#26"],
+			"noop": {
+				"finalIds": [
+					"docs/docx/注意_v3.82升级说明.md#14",
+					"docs/docx/插件详细手册/23.窗口字符/关于窗口字符底层全更新说明(v3.70).md#6",
+					"docs/docx/关于插件优化.md#26",
+					"docs/docx/注意_v3.82升级说明.md#12",
+					"docs/docx/插件详细手册/插件效果图速览v3.80.md#9"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 0.3333333333333333,
+				"ndcgAt5": 0.5
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/关于插件优化.md#26",
+					"docs/docx/注意_v3.82升级说明.md#14",
+					"docs/docx/插件详细手册/23.窗口字符/关于窗口字符底层全更新说明(v3.70).md#6",
+					"docs/docx/注意_v3.82升级说明.md#12",
+					"docs/docx/插件详细手册/插件效果图速览v3.80.md#9"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"status": "OK",
+				"latencyMs": 1079
+			}
+		},
+		{
+			"id": "qa-017",
+			"question": "示例里的插件可以免费商用吗？有哪些需要注意的限制？",
+			"category": "使用条款",
+			"goldChunkIds": [
+				"docs/docx/插件详细手册/关于使用条款与商用说明.md#0",
+				"docs/docx/插件详细手册/关于使用条款与商用说明.md#4",
+				"docs/docx/插件详细手册/关于使用条款与商用说明.md#3"
+			],
+			"noop": {
+				"finalIds": [
+					"docs/docx/插件详细手册/关于使用条款与商用说明.md#0",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#14",
+					"docs/docx/插件详细手册/关于使用条款与商用说明.md#41",
+					"docs/docx/插件详细手册/关于使用条款与商用说明.md#23",
+					"docs/docx/萌新索引（必看）.md#26"
+				],
+				"recallAt5": 0.3333333333333333,
+				"mrrAt5": 1,
+				"ndcgAt5": 0.541942129480027
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/插件详细手册/关于使用条款与商用说明.md#0",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#14",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#1",
+					"docs/docx/萌新索引（必看）.md#13",
+					"docs/docx/插件详细手册/关于使用条款与商用说明.md#9"
+				],
+				"recallAt5": 0.3333333333333333,
+				"mrrAt5": 1,
+				"ndcgAt5": 0.541942129480027,
+				"status": "OK",
+				"latencyMs": 2099
+			}
+		},
+		{
+			"id": "qa-018",
+			"question": "小爱丽丝设定中的容灾中国结有什么作用？",
+			"category": "角色设定",
+			"goldChunkIds": [
+				"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#27",
+				"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#28"
+			],
+			"noop": {
+				"finalIds": [
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#27",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#60",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#42",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#24",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#1"
+				],
+				"recallAt5": 0.5,
+				"mrrAt5": 1,
+				"ndcgAt5": 0.7871546029909718
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#27",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#28",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#60",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#42",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#24"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"status": "OK",
+				"latencyMs": 7564
+			}
+		},
+		{
+			"id": "neg-001",
+			"question": "小爱丽丝购物频道里售卖的商品定价规则是什么？",
+			"category": "角色设定·不可回答",
+			"goldChunkIds": [],
+			"noop": {
+				"finalIds": [
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#71",
+					"docs/docx/插件详细手册/18.面板/关于全自定义商店界面.md#8",
+					"docs/docx/插件详细手册/18.面板/关于限量商店界面.md#7",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#69",
+					"docs/docx/插件详细手册/16.图片/特效设计-购物频道.md#8"
+				],
+				"recallAt5": 0,
+				"mrrAt5": 0,
+				"ndcgAt5": null
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/插件详细手册/18.面板/关于全自定义商店界面.md#8",
+					"docs/docx/插件详细手册/18.面板/关于限量商店界面.md#7",
+					"docs/docx/插件详细手册/16.图片/特效设计-购物频道.md#0",
+					"docs/docx/插件详细手册/16.图片/特效设计-购物频道.md#8",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#71"
+				],
+				"recallAt5": 0,
+				"mrrAt5": 0,
+				"ndcgAt5": null,
+				"status": "OK",
+				"latencyMs": 5318
+			}
+		},
+		{
+			"id": "neg-002",
+			"question": "量子妹的生日具体是哪一天？",
+			"category": "角色设定·不可回答",
+			"goldChunkIds": [],
+			"noop": {
+				"finalIds": [
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#17",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#57",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#7",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#0",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#8"
+				],
+				"recallAt5": 0,
+				"mrrAt5": 0,
+				"ndcgAt5": null
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#6",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#7",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#0",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#8",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#3"
+				],
+				"recallAt5": 0,
+				"mrrAt5": 0,
+				"ndcgAt5": null,
+				"status": "OK",
+				"latencyMs": 2898
+			}
+		},
+		{
+			"id": "neg-003",
+			"question": "Rmmv 官方正版软件在淘宝上的售价是多少钱？",
+			"category": "版本与兼容性·不可回答",
+			"goldChunkIds": [],
+			"noop": {
+				"finalIds": [
+					"docs/docx/rmmv软件版本（必看）.md#5",
+					"docs/docx/rmmv软件版本（必看）.md#0",
+					"docs/docx/rmmv软件版本（必看）.md#7",
+					"docs/docx/rmmv软件版本（必看）.md#1",
+					"docs/docx/rmmv软件版本（必看）.md#14"
+				],
+				"recallAt5": 0,
+				"mrrAt5": 0,
+				"ndcgAt5": null
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/rmmv软件版本（必看）.md#5",
+					"docs/docx/rmmv软件版本（必看）.md#0",
+					"docs/docx/rmmv软件版本（必看）.md#7",
+					"docs/docx/rmmv软件版本（必看）.md#1",
+					"docs/docx/rmmv软件版本（必看）.md#14"
+				],
+				"recallAt5": 0,
+				"mrrAt5": 0,
+				"ndcgAt5": null,
+				"status": "OK",
+				"latencyMs": 2933
+			}
+		},
+		{
+			"id": "neg-004",
+			"question": "作者用于答疑的官方 QQ 群号具体是多少？",
+			"category": "FAQ·不可回答",
+			"goldChunkIds": [],
+			"noop": {
+				"finalIds": [
+					"docs/docx/插件小工具/部署AI绘画工具.md#2",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#52",
+					"docs/docx/插件详细手册/23.窗口字符/关于窗口字符的Emoji表.md#67",
+					"docs/docx/插件详细手册/23.窗口字符/关于窗口字符的Emoji表.md#66",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#56"
+				],
+				"recallAt5": 0,
+				"mrrAt5": 0,
+				"ndcgAt5": null
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#6",
+					"docs/docx/萌新索引（必看）.md#26",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#14",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#56",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#52"
+				],
+				"recallAt5": 0,
+				"mrrAt5": 0,
+				"ndcgAt5": null,
+				"status": "OK",
+				"latencyMs": 1892
+			}
+		},
+		{
+			"id": "neg-005",
+			"question": "小爱丽丝的容灾中国结在商店里卖多少钱？",
+			"category": "角色设定·不可回答",
+			"goldChunkIds": [],
+			"noop": {
+				"finalIds": [
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#27",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#60",
+					"docs/docx/插件详细手册/18.面板/关于全自定义商店界面.md#9",
+					"docs/docx/插件详细手册/18.面板/关于全自定义商店界面.md#8",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#72"
+				],
+				"recallAt5": 0,
+				"mrrAt5": 0,
+				"ndcgAt5": null
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#27",
+					"docs/docx/插件详细手册/18.面板/关于全自定义商店界面.md#9",
+					"docs/docx/插件详细手册/18.面板/关于限量商店界面.md#7",
+					"docs/docx/插件详细手册/18.面板/关于全自定义商店界面.md#8",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#60"
+				],
+				"recallAt5": 0,
+				"mrrAt5": 0,
+				"ndcgAt5": null,
+				"status": "OK",
+				"latencyMs": 9657
+			}
+		}
+	],
+	"perQuestion": [
+		{
+			"id": "title-alice-001",
+			"question": "小爱丽丝是谁啊？",
+			"category": "标题型实体",
+			"goldChunkIds": [
+				"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#24",
+				"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#31",
+				"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#42"
+			],
+			"noop": {
+				"finalIds": [
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#56",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#0",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#51",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#44",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#50"
+				],
+				"recallAt5": 0,
+				"mrrAt5": 0,
+				"ndcgAt5": 0
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#0",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#24",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#44",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#50",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#51"
+				],
+				"recallAt5": 0.3333333333333333,
+				"mrrAt5": 0.5,
+				"ndcgAt5": 0.37062100517025215,
+				"status": "OK",
+				"latencyMs": 3424
+			}
+		},
+		{
+			"id": "qa-002",
+			"question": "插件的作用域是什么意思？不同作用域的插件会不会互相影响？",
+			"category": "基本定义",
+			"goldChunkIds": [
+				"docs/docx/插件详细手册/0.基本定义/作用域.md#0",
+				"docs/docx/插件详细手册/0.基本定义/作用域.md#1"
+			],
+			"noop": {
+				"finalIds": [
+					"docs/docx/插件详细手册/0.基本定义/作用域.md#0",
+					"docs/docx/插件详细手册/0.基本定义/作用域.md#1",
+					"docs/docx/插件详细手册/0.基本定义/插件类型.md#9",
+					"docs/docx/插件详细手册/0.基本定义/界面.md#29",
+					"docs/docx/插件详细手册/0.基本定义/兼容性.md#1"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/插件详细手册/0.基本定义/作用域.md#0",
+					"docs/docx/插件详细手册/0.基本定义/作用域.md#1",
+					"docs/docx/插件详细手册/0.基本定义/插件类型.md#9",
+					"docs/docx/插件详细手册/0.基本定义/兼容性.md#1",
+					"docs/docx/插件详细手册/0.基本定义/界面.md#29"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"status": "OK",
+				"latencyMs": 1303
+			}
+		},
+		{
+			"id": "qa-003",
+			"question": "Rmmv 中界面类型分为哪三种？对应的插件作用域有哪些？",
+			"category": "基本定义",
+			"goldChunkIds": ["docs/docx/插件详细手册/0.基本定义/作用域.md#1"],
+			"noop": {
+				"finalIds": [
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#17",
+					"docs/docx/萌新索引（必看）.md#29",
+					"docs/docx/插件详细手册/0.基本定义/作用域.md#1",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#20",
+					"docs/docx/插件详细手册/99.插件开发教程/工具箱/给脚本开发者的建议.md#20"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 0.3333333333333333,
+				"ndcgAt5": 0.5
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/插件详细手册/0.基本定义/作用域.md#1",
+					"docs/docx/插件详细手册/0.基本定义/插件类型.md#3",
+					"docs/docx/插件详细手册/0.基本定义/界面.md#29",
+					"docs/docx/插件详细手册/99.插件开发教程/工具箱/给脚本开发者的建议.md#20",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#17"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"status": "OK",
+				"latencyMs": 2766
+			}
+		},
+		{
+			"id": "qa-004",
+			"question": "使用新插件后出现带 Fail to load 字样的黄色报错，该怎么解决？",
+			"category": "FAQ 报错",
+			"goldChunkIds": ["docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#0"],
+			"noop": {
+				"finalIds": [
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#0",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#0",
+					"docs/docx/插件详细手册/21.管理器/游戏部署说明（浏览器）.md#32",
+					"docs/docx/插件详细手册/21.管理器/游戏部署说明（浏览器）.md#12",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#3"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#0",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#1",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#3",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#0",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#4"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"status": "OK",
+				"latencyMs": 3915
+			}
+		},
+		{
+			"id": "qa-005",
+			"question": "换新插件后读旧存档报 Cannot read property '1' of undefined，应如何处理？",
+			"category": "FAQ 报错",
+			"goldChunkIds": [
+				"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#1",
+				"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#2"
+			],
+			"noop": {
+				"finalIds": [
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#1",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#2",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#3",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#4",
+					"docs/docx/插件详细手册/99.插件开发教程/a.初步尝试 - 修改存档上限/修改存档上限.md#16"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#3",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#1",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#4",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#2",
+					"docs/docx/插件详细手册/18.面板/关于全自定义信息面板.md#35"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 0.5,
+				"ndcgAt5": 0.6419288461539238,
+				"status": "OK",
+				"latencyMs": 6934
+			}
+		},
+		{
+			"id": "qa-006",
+			"question": "Rmmv 工程在部署时提示发行包创建失败，可能是什么原因？",
+			"category": "FAQ 部署",
+			"goldChunkIds": ["docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#9"],
+			"noop": {
+				"finalIds": [
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#9",
+					"docs/docx/rmmv软件版本（必看）.md#17",
+					"docs/docx/rmmv软件版本（必看）.md#14",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#7",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#15"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#9",
+					"docs/docx/插件详细手册/21.管理器/游戏部署说明（浏览器）.md#39",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#0",
+					"docs/docx/rmmv软件版本（必看）.md#14",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#12"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"status": "OK",
+				"latencyMs": 5670
+			}
+		},
+		{
+			"id": "qa-007",
+			"question": "为什么 rmmv 部署到安卓后 audio 和 movies 文件夹里没有文件？",
+			"category": "FAQ 部署",
+			"goldChunkIds": ["docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#10"],
+			"noop": {
+				"finalIds": [
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#10",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#9",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#0",
+					"docs/docx/rmmv软件版本（必看）.md#15",
+					"docs/docx/插件详细手册/99.插件开发教程/工具箱/插件注释参数集合.md#23"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#10",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#9",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#0",
+					"docs/docx/rmmv软件版本（必看）.md#15",
+					"docs/docx/插件详细手册/99.插件开发教程/工具箱/插件注释参数集合.md#23"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"status": "OK",
+				"latencyMs": 3414
+			}
+		},
+		{
+			"id": "qa-008",
+			"question": "自己游戏的图标被小爱丽丝图标占领了，文档给了什么解决方案？",
+			"category": "FAQ 报错",
+			"goldChunkIds": ["docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#8"],
+			"noop": {
+				"finalIds": [
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#8",
+					"docs/docx/插件详细手册/99.插件开发教程/d.进阶控制 - 在任意界面中放一个GIF/在任意界面中放一个GIF.md#118",
+					"docs/docx/关于插件优化.md#37",
+					"docs/docx/插件详细手册/9.物体触发/物体设计-复制事件的批量管理.md#15",
+					"docs/docx/插件详细手册/7.行走图/动画序列设计-小爱丽丝办公.md#7"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#8",
+					"docs/docx/插件详细手册/99.插件开发教程/d.进阶控制 - 在任意界面中放一个GIF/在任意界面中放一个GIF.md#118",
+					"docs/docx/关于插件优化.md#37",
+					"docs/docx/插件详细手册/9.物体触发/物体设计-复制事件的批量管理.md#15",
+					"docs/docx/插件详细手册/7.行走图/动画序列设计-小爱丽丝办公.md#7"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"status": "OK",
+				"latencyMs": 3021
+			}
+		},
+		{
+			"id": "qa-009",
+			"question": "Rmmv 中的卡顿和闪退有什么区别？",
+			"category": "FAQ 性能",
+			"goldChunkIds": ["docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#11"],
+			"noop": {
+				"finalIds": [
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#11",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的罕见问题.md#15",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的罕见问题.md#14",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#7",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的罕见问题.md#5"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#11",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的罕见问题.md#5",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#7",
+					"docs/docx/插件详细手册/1.系统/关于预加载.md#14",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的罕见问题.md#15"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"status": "OK",
+				"latencyMs": 4923
+			}
+		},
+		{
+			"id": "qa-010",
+			"question": "插件报错时，怎样定位到底是哪一款插件出的问题？",
+			"category": "FAQ 报错",
+			"goldChunkIds": [
+				"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#5",
+				"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#12"
+			],
+			"noop": {
+				"finalIds": [
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#6",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#4",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#5",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#8",
+					"docs/docx/插件详细手册/0.基本定义/兼容性.md#3"
+				],
+				"recallAt5": 0.5,
+				"mrrAt5": 0.3333333333333333,
+				"ndcgAt5": 0.3935773014954859
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#12",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#5",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#4",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#6",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/插件出错时解决方案.md#8"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 0.8339912323981488,
+				"status": "OK",
+				"latencyMs": 3365
+			}
+		},
+		{
+			"id": "qa-011",
+			"question": "怎样查看 rmmv 软件的版本？文档把哪个版本以下算作旧软件？",
+			"category": "版本与兼容性",
+			"goldChunkIds": ["docs/docx/rmmv软件版本（必看）.md#1"],
+			"noop": {
+				"finalIds": [
+					"docs/docx/rmmv软件版本（必看）.md#1",
+					"docs/docx/rmmv软件版本（必看）.md#8",
+					"docs/docx/rmmv软件版本（必看）.md#2",
+					"docs/docx/rmmv软件版本（必看）.md#7",
+					"docs/docx/rmmv软件版本（必看）.md#5"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/rmmv软件版本（必看）.md#1",
+					"docs/docx/rmmv软件版本（必看）.md#7",
+					"docs/docx/rmmv软件版本（必看）.md#0",
+					"docs/docx/rmmv软件版本（必看）.md#2",
+					"docs/docx/rmmv软件版本（必看）.md#8"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"status": "OK",
+				"latencyMs": 2231
+			}
+		},
+		{
+			"id": "qa-012",
+			"question": "旧版本 rmmv 软件在工程配置上有什么不方便的地方？",
+			"category": "版本与兼容性",
+			"goldChunkIds": ["docs/docx/rmmv软件版本（必看）.md#2"],
+			"noop": {
+				"finalIds": [
+					"docs/docx/rmmv软件版本（必看）.md#2",
+					"docs/docx/rmmv软件版本（必看）.md#10",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#8",
+					"docs/docx/rmmv软件版本（必看）.md#9",
+					"docs/docx/插件详细手册/99.插件开发教程/工具箱/给脚本开发者的建议.md#28"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/rmmv软件版本（必看）.md#2",
+					"docs/docx/rmmv软件版本（必看）.md#10",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#8",
+					"docs/docx/rmmv软件版本（必看）.md#9",
+					"docs/docx/rmmv软件版本（必看）.md#12"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"status": "OK",
+				"latencyMs": 1428
+			}
+		},
+		{
+			"id": "qa-013",
+			"question": "Rmmv 1.61 工程的脚本版本在哪里查看？正版 1.62 与 1.61 兼容吗？",
+			"category": "版本与兼容性",
+			"goldChunkIds": ["docs/docx/rmmv软件版本（必看）.md#7"],
+			"noop": {
+				"finalIds": [
+					"docs/docx/rmmv软件版本（必看）.md#7",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#21",
+					"docs/docx/萌新索引（必看）.md#33",
+					"docs/docx/rmmv软件版本（必看）.md#8",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#23"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/rmmv软件版本（必看）.md#7",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#21",
+					"docs/docx/萌新索引（必看）.md#33",
+					"docs/docx/rmmv软件版本（必看）.md#8",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#22"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"status": "OK",
+				"latencyMs": 4998
+			}
+		},
+		{
+			"id": "qa-014",
+			"question": "旧 rmmv 工程升级到 1.6 版本时，备份和覆盖脚本的正确做法是什么？",
+			"category": "版本与兼容性",
+			"goldChunkIds": [
+				"docs/docx/rmmv软件版本（必看）.md#11",
+				"docs/docx/rmmv软件版本（必看）.md#12",
+				"docs/docx/rmmv软件版本（必看）.md#15"
+			],
+			"noop": {
+				"finalIds": [
+					"docs/docx/rmmv软件版本（必看）.md#11",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#9",
+					"docs/docx/rmmv软件版本（必看）.md#12",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#10",
+					"docs/docx/萌新索引（必看）.md#35"
+				],
+				"recallAt5": 0.6666666666666666,
+				"mrrAt5": 1,
+				"ndcgAt5": 0.7039180890341348
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/注意_v3.82升级说明.md#261",
+					"docs/docx/rmmv软件版本（必看）.md#15",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#13",
+					"docs/docx/rmmv软件版本（必看）.md#12",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv工程数据转移方法.md#10"
+				],
+				"recallAt5": 0.6666666666666666,
+				"mrrAt5": 0.5,
+				"ndcgAt5": 0.49818925746641285,
+				"status": "OK",
+				"latencyMs": 5464
+			}
+		},
+		{
+			"id": "qa-015",
+			"question": "v1.40 优化更新中为所有插件添加了什么？",
+			"category": "插件优化",
+			"goldChunkIds": ["docs/docx/关于插件优化.md#4"],
+			"noop": {
+				"finalIds": [
+					"docs/docx/关于插件优化.md#4",
+					"docs/docx/关于插件优化.md#2",
+					"docs/docx/关于插件优化.md#10",
+					"docs/docx/关于插件优化.md#1",
+					"docs/docx/关于插件优化.md#3"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/关于插件优化.md#4",
+					"docs/docx/关于插件优化.md#2",
+					"docs/docx/关于插件优化.md#10",
+					"docs/docx/关于插件优化.md#1",
+					"docs/docx/关于插件优化.md#3"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"status": "OK",
+				"latencyMs": 2561
+			}
+		},
+		{
+			"id": "qa-016",
+			"question": "v2.90 优化更新中推翻了 YEP 的哪个核心，分离出了哪些插件？",
+			"category": "插件优化",
+			"goldChunkIds": ["docs/docx/关于插件优化.md#26"],
+			"noop": {
+				"finalIds": [
+					"docs/docx/注意_v3.82升级说明.md#14",
+					"docs/docx/插件详细手册/23.窗口字符/关于窗口字符底层全更新说明(v3.70).md#6",
+					"docs/docx/关于插件优化.md#26",
+					"docs/docx/注意_v3.82升级说明.md#12",
+					"docs/docx/插件详细手册/插件效果图速览v3.80.md#9"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 0.3333333333333333,
+				"ndcgAt5": 0.5
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/关于插件优化.md#26",
+					"docs/docx/注意_v3.82升级说明.md#14",
+					"docs/docx/插件详细手册/23.窗口字符/关于窗口字符底层全更新说明(v3.70).md#6",
+					"docs/docx/注意_v3.82升级说明.md#12",
+					"docs/docx/插件详细手册/插件效果图速览v3.80.md#9"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"status": "OK",
+				"latencyMs": 1079
+			}
+		},
+		{
+			"id": "qa-017",
+			"question": "示例里的插件可以免费商用吗？有哪些需要注意的限制？",
+			"category": "使用条款",
+			"goldChunkIds": [
+				"docs/docx/插件详细手册/关于使用条款与商用说明.md#0",
+				"docs/docx/插件详细手册/关于使用条款与商用说明.md#4",
+				"docs/docx/插件详细手册/关于使用条款与商用说明.md#3"
+			],
+			"noop": {
+				"finalIds": [
+					"docs/docx/插件详细手册/关于使用条款与商用说明.md#0",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#14",
+					"docs/docx/插件详细手册/关于使用条款与商用说明.md#41",
+					"docs/docx/插件详细手册/关于使用条款与商用说明.md#23",
+					"docs/docx/萌新索引（必看）.md#26"
+				],
+				"recallAt5": 0.3333333333333333,
+				"mrrAt5": 1,
+				"ndcgAt5": 0.541942129480027
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/插件详细手册/关于使用条款与商用说明.md#0",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#14",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#1",
+					"docs/docx/萌新索引（必看）.md#13",
+					"docs/docx/插件详细手册/关于使用条款与商用说明.md#9"
+				],
+				"recallAt5": 0.3333333333333333,
+				"mrrAt5": 1,
+				"ndcgAt5": 0.541942129480027,
+				"status": "OK",
+				"latencyMs": 2099
+			}
+		},
+		{
+			"id": "qa-018",
+			"question": "小爱丽丝设定中的容灾中国结有什么作用？",
+			"category": "角色设定",
+			"goldChunkIds": [
+				"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#27",
+				"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#28"
+			],
+			"noop": {
+				"finalIds": [
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#27",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#60",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#42",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#24",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#1"
+				],
+				"recallAt5": 0.5,
+				"mrrAt5": 1,
+				"ndcgAt5": 0.7871546029909718
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#27",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#28",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#60",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#42",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#24"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"status": "OK",
+				"latencyMs": 7564
+			}
+		},
+		{
+			"id": "qa-019",
+			"question": "小爱丽丝的实体蝴蝶结（EntityBow）是做什么用的？",
+			"category": "角色设定",
+			"goldChunkIds": ["docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#24"],
+			"noop": {
+				"finalIds": [
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#24",
+					"docs/docx/插件详细手册/9.物体触发/物体设计-复制事件的批量管理.md#15",
+					"docs/docx/插件详细手册/16.图片/特效设计-购物频道.md#11",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#63",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#50"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#24",
+					"docs/docx/插件详细手册/9.物体触发/物体设计-复制事件的批量管理.md#15",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#26",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#27",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#28"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"status": "OK",
+				"latencyMs": 2727
+			}
+		},
+		{
+			"id": "qa-020",
+			"question": "在小爱丽丝设定里，她们和人类有多大区别？",
+			"category": "角色设定",
+			"goldChunkIds": ["docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#31"],
+			"noop": {
+				"finalIds": [
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#31",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#0",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#37",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#33",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#26"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#31",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#0",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#43",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#26",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#33"
+				],
+				"recallAt5": 1,
+				"mrrAt5": 1,
+				"ndcgAt5": 1,
+				"status": "OK",
+				"latencyMs": 6973
+			}
+		},
+		{
+			"id": "neg-001",
+			"question": "小爱丽丝购物频道里售卖的商品定价规则是什么？",
+			"category": "角色设定·不可回答",
+			"goldChunkIds": [],
+			"noop": {
+				"finalIds": [
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#71",
+					"docs/docx/插件详细手册/18.面板/关于全自定义商店界面.md#8",
+					"docs/docx/插件详细手册/18.面板/关于限量商店界面.md#7",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#69",
+					"docs/docx/插件详细手册/16.图片/特效设计-购物频道.md#8"
+				],
+				"recallAt5": 0,
+				"mrrAt5": 0,
+				"ndcgAt5": null
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/插件详细手册/18.面板/关于全自定义商店界面.md#8",
+					"docs/docx/插件详细手册/18.面板/关于限量商店界面.md#7",
+					"docs/docx/插件详细手册/16.图片/特效设计-购物频道.md#0",
+					"docs/docx/插件详细手册/16.图片/特效设计-购物频道.md#8",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#71"
+				],
+				"recallAt5": 0,
+				"mrrAt5": 0,
+				"ndcgAt5": null,
+				"status": "OK",
+				"latencyMs": 5318
+			}
+		},
+		{
+			"id": "neg-002",
+			"question": "量子妹的生日具体是哪一天？",
+			"category": "角色设定·不可回答",
+			"goldChunkIds": [],
+			"noop": {
+				"finalIds": [
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#17",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#57",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#7",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#0",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#8"
+				],
+				"recallAt5": 0,
+				"mrrAt5": 0,
+				"ndcgAt5": null
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#6",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#7",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#0",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#8",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#3"
+				],
+				"recallAt5": 0,
+				"mrrAt5": 0,
+				"ndcgAt5": null,
+				"status": "OK",
+				"latencyMs": 2898
+			}
+		},
+		{
+			"id": "neg-003",
+			"question": "Rmmv 官方正版软件在淘宝上的售价是多少钱？",
+			"category": "版本与兼容性·不可回答",
+			"goldChunkIds": [],
+			"noop": {
+				"finalIds": [
+					"docs/docx/rmmv软件版本（必看）.md#5",
+					"docs/docx/rmmv软件版本（必看）.md#0",
+					"docs/docx/rmmv软件版本（必看）.md#7",
+					"docs/docx/rmmv软件版本（必看）.md#1",
+					"docs/docx/rmmv软件版本（必看）.md#14"
+				],
+				"recallAt5": 0,
+				"mrrAt5": 0,
+				"ndcgAt5": null
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/rmmv软件版本（必看）.md#5",
+					"docs/docx/rmmv软件版本（必看）.md#0",
+					"docs/docx/rmmv软件版本（必看）.md#7",
+					"docs/docx/rmmv软件版本（必看）.md#1",
+					"docs/docx/rmmv软件版本（必看）.md#14"
+				],
+				"recallAt5": 0,
+				"mrrAt5": 0,
+				"ndcgAt5": null,
+				"status": "OK",
+				"latencyMs": 2933
+			}
+		},
+		{
+			"id": "neg-004",
+			"question": "作者用于答疑的官方 QQ 群号具体是多少？",
+			"category": "FAQ·不可回答",
+			"goldChunkIds": [],
+			"noop": {
+				"finalIds": [
+					"docs/docx/插件小工具/部署AI绘画工具.md#2",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#52",
+					"docs/docx/插件详细手册/23.窗口字符/关于窗口字符的Emoji表.md#67",
+					"docs/docx/插件详细手册/23.窗口字符/关于窗口字符的Emoji表.md#66",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#56"
+				],
+				"recallAt5": 0,
+				"mrrAt5": 0,
+				"ndcgAt5": null
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/Rmmv中的常见问题.md#6",
+					"docs/docx/萌新索引（必看）.md#26",
+					"docs/docx/插件详细手册/0.问题解答集合（FAQ）/基本问题索引.md#14",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#56",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#52"
+				],
+				"recallAt5": 0,
+				"mrrAt5": 0,
+				"ndcgAt5": null,
+				"status": "OK",
+				"latencyMs": 1892
+			}
+		},
+		{
+			"id": "neg-005",
+			"question": "小爱丽丝的容灾中国结在商店里卖多少钱？",
+			"category": "角色设定·不可回答",
+			"goldChunkIds": [],
+			"noop": {
+				"finalIds": [
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#27",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#60",
+					"docs/docx/插件详细手册/18.面板/关于全自定义商店界面.md#9",
+					"docs/docx/插件详细手册/18.面板/关于全自定义商店界面.md#8",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#72"
+				],
+				"recallAt5": 0,
+				"mrrAt5": 0,
+				"ndcgAt5": null
+			},
+			"llm": {
+				"finalIds": [
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#27",
+					"docs/docx/插件详细手册/18.面板/关于全自定义商店界面.md#9",
+					"docs/docx/插件详细手册/18.面板/关于限量商店界面.md#7",
+					"docs/docx/插件详细手册/18.面板/关于全自定义商店界面.md#8",
+					"docs/docx/插件详细手册/99.小爱丽丝设定/小爱丽丝设定介绍.md#60"
+				],
+				"recallAt5": 0,
+				"mrrAt5": 0,
+				"ndcgAt5": null,
+				"status": "OK",
+				"latencyMs": 9657
+			}
+		}
+	],
+	"note": "流式首 token 实测另见 u2-first-token.json；本文件仅检索层对照。judge id 与 metric id 的映射已按 sourcePath#chunkIndex 兼容。"
+}
