@@ -88,10 +88,10 @@
 
 ### 13. 喜鹊公网模型目录
 
-- 结论：上游基址是 `https://magpie.ruan-cat.com/v1`。菜单向该地址的 `/v1/models` 取当前钥匙可见的模型，钥匙只留在服务端。dev 与 `http://localhost:4174/` 已用 `group/chat` 完成对话。
-- 证据：`packages/ai-rag-api/server/services/magpie-models.ts`。使用者 2026-11-28 在 dev 和 preview 的截图。
-- 状态：active
-- 后续：公网切换（be370a0 等）发生在生产证据 SHA `83b1e27` 之后；2026-11-30 核对时公网切换后的生产对话**尚未复验**，线上证据只覆盖到「知识库服务尚未配置」那次失败。7.3 的字面验收（SHA 等于当次成功部署）成立，但不覆盖当前上游。补验证需重新部署 + 浏览器，超出本次文档清理范围，未执行。见 `evidence/2026-11-28-production-browser.md`。
+- 结论：上游基址是 `https://magpie.ruan-cat.com/v1`。菜单向该地址的 `/v1/models` 取当前钥匙可见的模型，钥匙只留在服务端。dev 与 `http://localhost:4174/` 已用 `group/chat` 完成对话；2026-11-30 两个生产域名也已用 `group/super` 实测对话成功。
+- 证据：`packages/ai-rag-api/server/services/magpie-models.ts`；`evidence/2026-11-28-production-browser.md` 第 5 节（公网切换后两域名浏览器复验，含回复文本与截图路径）。
+- 状态：resolved
+- 后续：7.3 字面验收与当前生产实现都已闭环。此前"公网切换后未复验"的标注是文档过时，已由 2026-11-30 浏览器实测取代；agent-browser daemon 本轮 10060 超时，按技能三岔口改走 Chrome DevTools CDP 兜底，属工具路径差异，不影响验收结论。
 
 ### 14. 模型选中项底色与空断言（未修复，仅记录）
 
