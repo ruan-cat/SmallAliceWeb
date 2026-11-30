@@ -2,7 +2,7 @@
 
 本文件是 `2026-11-27-ai-chat-dock-design` 的唯一任务源。执行时按 `do-long-task`：一次只做一个任务，验证通过再勾选。发现遗漏先把任务写回本文件，再改代码。
 
-行为以 `specs/ai-rag/chat-ui/spec.md` 为准，做法以 `design.md` 为准。不修改 `openspec/changes/2026-10-31-ai-rag-phase4/`。不实现正文内引用锚点。不改 `packages/ai-rag-api`。不把文档站改成 `container-with-shadow`。不安装 Playwright，不执行 `wrangler deploy` 或 `vercel deploy`。
+行为以 `specs/ai-rag/chat-ui/spec.md` 为准，做法以 `design.md` 为准。不修改 `openspec/changes/2026-10-31-ai-rag-phase4/`。正文内引用锚点已在提交 `1a65ed7` 实现（见第 9 节），原「不实现正文内引用锚点」的禁令已作废。不改 `packages/ai-rag-api`。不把文档站改成 `container-with-shadow`。不安装 Playwright，不执行 `wrangler deploy` 或 `vercel deploy`。
 
 提交不自动进行。切片在 `design.md` 第 5.1 节，而且只在使用者明确要求时提交。不把仓库里已有的 `prompts/` 改动纳入。
 
@@ -45,8 +45,8 @@
 
 - [x] 4.1 [修改] `packages/ai-vue/src/tests/ms4-model-picker.test.ts` - 保留「无候选且无错误时不渲染」和「错误可重试」。把 `el-segmented` 断言改为模型菜单：触发器位于输入区底部左侧，回复进行中仍可打开。验收：该文件的 vitest 在 4.3 完成后通过。推荐模型：`composer-2.5`。
 - [x] 4.2 [修改] `packages/ai-vue/src/tests/ai-chat.test.ts` - 改写「不传 headerStatus 时文案为本地助手」：不传时状态行不出现，标题缺省仍是「AI 对话」；传入非空 `headerStatus` 时状态行显示该文案。保留停止生成、错误条和来源链接用例。验收：该文件在 4.3 与 4.4 完成后通过。推荐模型：`composer-2.5`。
-- [x] 4.3 [修改] `packages/ai-vue/src/components/ai-chat/AiChat.vue` - 两套模板分支都移除 `ElSegmented`。接入 `AiModelSelect`，并把 `modelsLoading` 传下去。发送按钮仍使用 `XSender` 内部按钮；触发器放进已有插槽，没有插槽时用样式放到输入卡片底部左侧。两套分支里的 `notification-control` 插槽包进 `class="ai-chat__notification-control"`。有 `exampleQuestions` 时展示 2.3 的空态。不新增正文 `[来源 N]` 解析，页脚来源链接保留。验收：`pnpm --filter @ruan-cat-drill-doc/ai-vue exec vitest run src/tests/ms4-model-picker.test.ts src/tests/ai-chat.test.ts` 通过，且文件中不再出现 `el-segmented`。推荐模型：`composer-2.5`。
-- [x] 4.4 [修改] `packages/ai-vue/src/components/ai-chat/AiChatFloatingButton.vue` - 页头标题继续缺省为「AI 对话」。去掉可见的「AI」字标。状态行只在 `headerStatus` 为非空字符串时渲染。打开后面板为右侧整高区域，`role="region"`，左缘分隔条接入 `useDockResize`，并把当前宽度写到文档根节点的 `--ai-chat-dock-width`，关闭时移除。展开和收起使用 320ms、`cubic-bezier(0.32, 0.72, 0, 1)`；拖拽中和 `prefers-reduced-motion: reduce` 时不播放过渡。验收：4.2 的页头用例通过，并且 3.1 的计算被该组件调用。推荐模型：`composer-2.5`。
+- [x] 4.3 [修改] `packages/ai-vue/src/components/ai-chat/AiChat.vue` - 两套模板分支都移除 `ElSegmented`。接入 `AiModelSelect`，并把 `modelsLoading` 传下去。发送按钮仍使用 `XSender` 内部按钮；触发器放进已有插槽，没有插槽时用样式放到输入卡片底部左侧。两套分支里的 `notification-control` 插槽包进 `class="ai-chat__notification-control"`。有 `exampleQuestions` 时展示 2.3 的空态。页脚来源链接保留。本条原写「不新增正文 `[来源 N]` 解析」，该禁令已被 11-29 的 `1a65ed7` 取代，见第 9 节。验收：`pnpm --filter @ruan-cat-drill-doc/ai-vue exec vitest run src/tests/ms4-model-picker.test.ts src/tests/ai-chat.test.ts` 通过，且文件中不再出现 `el-segmented`。推荐模型：`composer-2.5`。
+- [x] 4.4 [修改] `packages/ai-vue/src/components/ai-chat/AiChatFloatingButton.vue` - 页头标题继续缺省为「AI 对话」。去掉可见的「AI」字标。状态行只在 `headerStatus` 为非空字符串时渲染。打开后面板为右侧整高区域，`role="region"`，左缘分隔条接入 `useDockResize`，并把当前宽度写到文档根节点的 `--ai-chat-dock-width`，关闭时移除。展开和收起使用 320ms 的透明度与 `translateX(100%)` 位移，打开用 `--ai-chat-ease-out`（`cubic-bezier(0.23, 1, 0.32, 1)`）、收起用 `--ai-chat-ease-in`（`cubic-bezier(0.68, 0, 0.77, 0)`），与 `DESIGN.md` 第 6.2 节和设计原型一致；拖拽中和 `prefers-reduced-motion: reduce` 时不播放过渡。验收：4.2 的页头用例通过，并且 3.1 的计算被该组件调用。推荐模型：`composer-2.5`。
 - [x] 4.5 [验证] `packages/ai-vue/src/components/ai-chat/AiChat.vue` - 只审核两套模板：模型触发器在输入区底部左侧，发送按钮仍是 `XSender` 内部按钮，页脚来源链接还在，没有正文 `[来源 N]` 解析。不改文件。不通过时退回 4.3。验收：审核结论写明通过或退回，相关测试命令仍通过。推荐模型：`grok-4.7-high`。
 - [x] 4.6 [验证] `packages/ai-vue/src/components/ai-chat/AiChatFloatingButton.vue` - 只审核页头缺省不再出现「本地助手」、显式 `headerStatus` 仍显示、面板带 `role="region"`、宽度变量在打开时写入并在关闭时移除。不改文件。不通过时退回 4.4。验收：审核结论写明通过或退回，4.2 的页头用例仍通过。推荐模型：`grok-4.7-high`。
 
@@ -85,6 +85,13 @@
 > 模型：8.1、8.3、8.4 用低。8.2 用中，把风险写成可执行的发现。
 
 - [x] 8.1 [验证] `openspec/changes/2026-11-27-ai-chat-dock-design/agent-progress.md` - 覆盖写当前快照：checkpoint、当前 task、状态、最近验证、阻塞、下一步、最多 3 个证据索引。验收：文件在 change 根目录，行数不超过 40。推荐模型：`composer-2.5-fast`。
-- [x] 8.2 [验证] `openspec/changes/2026-11-27-ai-chat-dock-design/agent-findings.md` - 记录仍然有效的风险：dist 必须先构建、`dev` push 会更新线上同一个 Worker 且该次成功部署可以做生产验收、phase4 任务 2.6 需等本变更的模板稳定、phase4 任务 2.7 需在本变更的 `use-knowledge-chat.test.ts` 之后补 sources 断言。没有新发现时也保留这四条。验收：每条有结论、证据位置和状态。推荐模型：`composer-2.5`。
+- [x] 8.2 [验证] `openspec/changes/2026-11-27-ai-chat-dock-design/agent-findings.md` - 记录仍然有效的风险：dist 必须先构建、`dev` push 会更新线上同一个 Worker 且该次成功部署可以做生产验收、phase4 任务 2.6 已由本变更提前实现来源锚点（见第 9 节，不再重复）、phase4 任务 2.7 需在本变更的 `use-knowledge-chat.test.ts` 之后补 sources 断言。没有新发现时也保留这四条。验收：每条有结论、证据位置和状态。推荐模型：`composer-2.5`。
 - [x] 8.3 [验证] `openspec/changes/2026-10-31-ai-rag-phase4/tasks.md` - 确认本变更没有改动 phase4 目录。验收：`git diff -- openspec/changes/2026-10-31-ai-rag-phase4` 为空。推荐模型：`composer-2.5-fast`。
 - [x] 8.4 [验证] `openspec/changes/2026-11-27-ai-chat-dock-design/tasks.md` - 运行 `openspec validate 2026-11-27-ai-chat-dock-design --strict`。验收：退出码为 0，输出没有 ERROR。推荐模型：`composer-2.5-fast`。
+
+## 9. 实施后补记：正文来源锚点
+
+> 本节在 2026-11-30 文档腐烂度清理时回写。原第 0 节「不实现正文内引用锚点」和第 4.3 条「不新增正文 `[来源 N]` 解析」的禁令，与 11-29 的实际实现不符，现以本节为准。
+
+- [x] 9.1 [新增] `packages/ai-vue/src/components/ai-chat/utils/source-anchor.ts` - 提交 `1a65ed7` 已实现 `renderSourceAnchors`：把回答中的 `[来源N]` 转成指向 `sources[N-1].sourceHref` 的 Markdown 链接，由既有 MarkdownRender 渲染成可点击锚点；N 越界、来源缺失或 `sourceHref` 为空时保留原标记。AiChat.vue 两套模板分支（约 270 行与 392 行）都调用该函数，页脚来源链接仍保留。验收：`packages/ai-vue/src/tests/source-anchor.test.ts` 覆盖该转换。
+- [x] 9.2 [说明] `openspec/changes/2026-10-31-ai-rag-phase4/tasks.md` - 该锚点功能原属 phase4 任务 2.6，现由本变更提前实现。phase4 2.6 执行时应以本变更后的稳定模板为基线，避免重复实现；本变更不改 phase4 工件。

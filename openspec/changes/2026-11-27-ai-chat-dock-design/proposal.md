@@ -27,6 +27,6 @@
 
 - **代码**：`packages/ai-vue` 的 `AiChat.vue`、`AiChatFloatingButton.vue`、`types.ts`、`styles/index.scss`，以及新增的模型选择组件；`packages/ai-vitepress-plugins` 的 `AiChatVitePressShell.vue` 与 `client/style.css`；文档站主题 `docs/.vitepress/theme/index.ts` 与 `docs/.vitepress/theme/style.css` 只负责把文档列让出面板宽度。`packages/ai-vue-doc` 不改 Nuxt 外壳，组件演示会跟着 `ai-vue` 的样式走。
 - **构建**：文档站解析的是这两个包的 `dist` 导出。浏览器验收前必须先构建 `@ruan-cat-drill-doc/ai-vue` 与 `@ruan-cat-drill-doc/ai-vitepress-plugins`，否则站点仍显示旧皮。
-- **与 `2026-10-31-ai-rag-phase4` 的边界**：该 change 仍是 0/44，主体在 `packages/ai-rag-api` 与 `packages/ai-rag-core`。文件交集只有 `AiChat.vue` 与 `AiChatVitePressShell.vue` 的任务 2.6（答案内引用锚点）。本变更不改 phase4 工件，不实现正文内 `[来源 N]` 锚点，只保留现有页脚来源链接。phase4 的 2.6 应等本变更的模板稳定后再做。
+- **与 `2026-10-31-ai-rag-phase4` 的边界**：该 change 主体在 `packages/ai-rag-api` 与 `packages/ai-rag-core`。文件交集只有 `AiChat.vue` 与 `AiChatVitePressShell.vue` 的任务 2.6（答案内引用锚点）。本变更不改 phase4 工件。正文内 `[来源 N]` 锚点原计划留给 phase4 2.6，但 11-29 的提交 `1a65ed7` 已在本变更内提前实现 `renderSourceAnchors`（两套模板分支接入，页脚来源链接仍保留，见 `tasks.md` 第 9 节）。phase4 的 2.6 应等本变更的模板稳定后以现有实现为基线，避免重复。
 - **测试面**：包内 vitest；本地 `pnpm run docs:dev`（8080）加 Nitro API（3000）；本地生产构建后的 `pnpm run docs:preview`；线上验收认 Worker `small-alice-web-docs` 在 `https://drill.ruan-cat.com` 与 `https://small-alice-web.ruan-cat.com` 上的视口。`dev` 或 `main` 的文档站 workflow 成功上传后都算这次验收，因为两条分支部署的是同一个 Worker。仓库没有云端 Preview，也没有 Playwright。
 - **非目标**：不改 RAG 检索、重排、同步、评估；不把文档站改回 `container-with-shadow`；不执行 `wrangler deploy` 或 `vercel deploy`；不提交当前工作区里无关的 `prompts/` 改动。

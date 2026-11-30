@@ -4,7 +4,7 @@
 
 `packages/ai-vue` 与 `packages/ai-vitepress-plugins` 的 `exports` 指向 `dist`。文档站 dev 读到的是已构建产物。`IkpTheme` 只有 `colors`、`fontFamily`、`fontSize`、`zIndex` 四类。圆角和密度不随品牌色派生。样式在 `styles/index.scss` 与 `styles/shadow-scoped.ts` 各有一份。
 
-`openspec/changes/2026-10-31-ai-rag-phase4` 的任务全部未勾选。它的任务 2.6 也会改 `AiChat.vue` 与 `AiChatVitePressShell.vue`，改的是答案正文里的引用锚点。页脚来源链接已经存在。仓库没有 Playwright，也没有独立的云端 Preview。`.github/workflows/docs-cloudflare-worker.yaml` 在 `dev` 与 `main` 的 push 上都会把文档站 `wrangler deploy` 到同一个 Worker `small-alice-web-docs`。
+`openspec/changes/2026-10-31-ai-rag-phase4` 的任务 2.6 会改 `AiChat.vue` 与 `AiChatVitePressShell.vue`，改的是答案正文里的引用锚点；该锚点已由本变更提交 `1a65ed7` 提前实现（见 `tasks.md` 第 9 节），2.6 后续以稳定模板为基线避免重复。页脚来源链接已经存在。仓库没有 Playwright，也没有独立的云端 Preview。`.github/workflows/docs-cloudflare-worker.yaml` 在 `dev` 与 `main` 的 push 上都会把文档站 `wrangler deploy` 到同一个 Worker `small-alice-web-docs`。
 
 ## 2. Goals / Non-Goals
 
@@ -17,7 +17,7 @@
 
 ### 2.2 Non-Goals
 
-- 不实现 phase4 任务 2.6 的正文内引用锚点，不改 `packages/ai-rag-api` 与 `packages/ai-rag-core`。
+- 正文内引用锚点原属 phase4 任务 2.6，但 11-29 的提交 `1a65ed7` 已在本变更内提前实现（见 `tasks.md` 第 9 节）；phase4 2.6 后续以稳定模板为基线避免重复。不改 `packages/ai-rag-api` 与 `packages/ai-rag-core`。
 - 不把文档站改成 `container-with-shadow`。
 - 不扩展 `IkpTheme`，不改 `flattenThemeToCssVars`。
 - 不重写 VitePress preset 的 Layout。
@@ -51,7 +51,7 @@
 
 ### 3.5 与 phase4 的文件交集按顺序避开
 
-本变更可以改 `AiChat.vue` 的布局、模型区和气泡外观，并保留页脚来源链接。不新增正文 `[来源 N]` 解析。phase4 任务 2.6 等本变更合并后再在稳定模板上补锚点。phase4 任务 2.7 也会改 `packages/ai-vitepress-plugins/src/tests/use-knowledge-chat.test.ts`。本变更的 5.1 只追加 `modelsLoading` 用例，不改 phase4 要覆盖的 sources 断言。phase4 执行到 2.7 时在本变更之后的文件上补测试，不反向改本变更的规格。本变更不编辑 phase4 的 `tasks.md`、`design.md` 或 specs。`useChatCompletionAttention` 的标题、通知条件和点击回焦保持现有合同，本变更不改它的实现。
+本变更可以改 `AiChat.vue` 的布局、模型区和气泡外观，并保留页脚来源链接。正文 `[来源 N]` 解析原计划留给 phase4 任务 2.6，但 11-29 的提交 `1a65ed7` 已在本变更内提前实现 `renderSourceAnchors`（见 `tasks.md` 第 9 节），两套模板分支都已接入。phase4 任务 2.6 应以本变更后的稳定模板为基线，避免重复实现，不再另做锚点。phase4 任务 2.7 也会改 `packages/ai-vitepress-plugins/src/tests/use-knowledge-chat.test.ts`。本变更的 5.1 只追加 `modelsLoading` 用例，不改 phase4 要覆盖的 sources 断言。phase4 执行到 2.7 时在本变更之后的文件上补测试，不反向改本变更的规格。本变更不编辑 phase4 的 `tasks.md`、`design.md` 或 specs。`useChatCompletionAttention` 的标题、通知条件和点击回焦保持现有合同，本变更不改它的实现。
 
 ### 3.6 分组与加载占位不改模型接口
 
@@ -85,7 +85,7 @@
 
 - 文档站读 dist，src 改完页面不变。缓解：dev 与 preview 验收步骤里把两个包的 build 放在 `docs:dev` / `docs:preview` 之前，证据里记录构建命令。
 - `dev` 分支 push 会部署同一个文档站 Worker，本地 preview 挡不住线上变化。缓解：实现提交留在本地，直到使用者明确要求推送。使用者确认 `dev` 的文档站 workflow 成功后，这次部署就可以做生产浏览器验收；证据要写明分支、提交 SHA 和 workflow 运行。
-- `AiChat.vue` 与 phase4 任务 2.6 会先后改同一模板。缓解：本变更不动正文引用解析；合并说明写进两个 change 的执行者都要看的设计节。
+- `AiChat.vue` 与 phase4 任务 2.6 会改同一模板。缓解：正文引用解析已由本变更提交 `1a65ed7` 提前实现（见 `tasks.md` 第 9 节），phase4 2.6 以稳定模板为基线、不重复实现；说明写进两个 change 的执行者都要看的设计节。
 - `ms4-model-picker.test.ts` 与 `ai-chat.test.ts` 现在查找 `.ai-chat__model-picker` 和 `el-segmented`。缓解：这些测试跟着新菜单改，不能删掉「无候选不渲染」和「错误可重试」的断言。
 - 宽度动画可能违反减少动态偏好。缓解：规格要求 `prefers-reduced-motion: reduce` 时宽度立即到位，测试覆盖该媒体查询。
 - 空内容发送若改成自绘按钮，会再次出现 Shadow 与合成输入的假信号。缓解：发送控件继续交给 `XSender`，任务禁止第二颗发送按钮。

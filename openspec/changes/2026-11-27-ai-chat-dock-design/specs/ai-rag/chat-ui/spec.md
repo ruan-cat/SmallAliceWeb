@@ -19,7 +19,7 @@
 
 ### Requirement: 2. 面板宽度
 
-系统 MUST 以 440px 作为面板默认宽度，MUST 将宽度限制在 320px 与 `min(720px, 工作区宽度的 62%)` 之间。拖拽 MUST 跟手；越过边界时 MUST 做橡皮筋衰减，松手后 MUST 回到边界内。分隔条获焦后，左右方向键 MUST 每次调整 16px，按住 Shift 时 MUST 每次调整 48px。工作区宽度小于 720px 时，面板 MUST 占满该列并且 MUST NOT 提供拖拽。展开与收起 MUST 用 320ms、`cubic-bezier(0.32, 0.72, 0, 1)` 改变宽度；拖拽过程中 MUST NOT 播放该过渡。系统检测到 `prefers-reduced-motion: reduce` 时，宽度变化 MUST 立即完成。
+系统 MUST 以 440px 作为面板默认宽度，MUST 将宽度限制在 320px 与 `min(720px, 工作区宽度的 62%)` 之间。拖拽 MUST 跟手；越过边界时 MUST 做橡皮筋衰减，松手后 MUST 回到边界内。分隔条获焦后，左右方向键 MUST 每次调整 16px，按住 Shift 时 MUST 每次调整 48px。工作区宽度小于 720px 时，面板 MUST 占满该列并且 MUST NOT 提供拖拽。展开与收起 MUST 用 320ms 的透明度与 `translateX(100%)` 位移，打开用 `--ai-chat-ease-out`（`cubic-bezier(0.23, 1, 0.32, 1)`）、收起用时间反演的 `--ai-chat-ease-in`（`cubic-bezier(0.68, 0, 0.77, 0)`）；文档列的 `margin-right` MUST 用同一段时长和曲线一起让位；拖拽过程中 MUST NOT 播放该过渡。系统检测到 `prefers-reduced-motion: reduce` 时，面板位移和文档列右边距 MUST 立即到位，不播放 320ms 抽屉曲线。
 
 #### Scenario: 默认宽度
 
@@ -48,13 +48,14 @@
 #### Scenario: 减少动态时不播放抽屉曲线
 
 - **WHEN** 读者的系统偏好为减少动态，并且面板展开或收起
-- **THEN** 宽度立即到达目标值
-- **AND** 不播放 320ms 过渡
+- **THEN** 面板位移和文档列右边距立即到达目标值
+- **AND** 不播放 320ms 抽屉曲线或位移过渡
 
 #### Scenario: 展开播放抽屉曲线且拖拽时不播放
 
 - **WHEN** 读者没有减少动态偏好
-- **THEN** 面板展开和收起用 320ms 的 `cubic-bezier(0.32, 0.72, 0, 1)` 改变宽度
+- **THEN** 面板展开和收起用 320ms 的透明度与 `translateX(100%)` 位移，打开用 `--ai-chat-ease-out`（`cubic-bezier(0.23, 1, 0.32, 1)`）、收起用 `--ai-chat-ease-in`（`cubic-bezier(0.68, 0, 0.77, 0)`）
+- **AND** 文档列 `margin-right` 用同一段时长和曲线一起让位
 - **AND** 拖拽过程中不播放该过渡
 
 ### Requirement: 3. 页头只保留标题

@@ -2,16 +2,17 @@
 
 ## 1. 当前快照
 
-- 当前 checkpoint：聊天上游已换成喜鹊公网，模型菜单来自 `/v1/models`
-- 当前 task：推送后验收生产对话
-- 状态：34/34 已勾选；dev 与本地 preview 已通过
-- 最近验证：`http://localhost:4174/` 用 `group/chat` 完成对话
-- 阻塞：生产 Worker 还没有这次提交
-- 下一步：推送 `dev`，等两个 Cloudflare workflow 成功后再测生产
-- 证据索引：`evidence/2026-11-27-preview-browser.md`
+- 当前 checkpoint：2026-11-30 文档腐烂度清理完成；插件包主题桥接测试断言已修复
+- 当前 task：无执行中 task；36/36 已勾选（含第 9 节补记的来源锚点）
+- 状态：本变更的 UI 实现已完成；两个包测试均绿
+- 最近验证：`openspec validate --strict` 退出 0；ai-vue 测试 168/168、typecheck 退出 0；ai-vitepress-plugins 测试 77/77、typecheck 退出 0
+- 阻塞：无阻断项。唯一未闭环项为 agent-findings #13（公网切换后生产对话未复验），需重新部署 + 浏览器，超出文档任务范围
+- 下一步：若使用者要求，处理 #13（重新部署后复验生产对话）
+- 证据索引：`evidence/2026-11-27-preview-browser.md`、`evidence/2026-11-28-production-browser.md`
 
 ## 2. 最近验证
 
-1. 停止按钮左缘与通知、输入卡片对齐，高 28px。
-2. 打开菜单后焦点进入菜单，Esc 关闭并把焦点还给可编辑节点。
-3. phase4 目录未纳入本轮改动。
+1. 曲线数值已按 `DESIGN.md` 第 6.2 节与原型对齐：`0.23,1,0.32,1` 开 / `0.68,0,0.77,0` 收；原 spec 里的 `0.32,0.72,0,1` 是规格笔误，已修正。
+2. 正文 `[来源 N]` 锚点由提交 `1a65ed7` 实现，已回写 proposal/design/tasks 第 9 节，原禁令作废。
+3. 生产证据 SHA `83b1e27` 为当次成功部署，但早于公网喜鹊切换，生产对话未在新上游下复验，已如实标注。
+4. 插件包 `theme-style.test.ts` 两条连续子串断言改为允许折行的正则，包级 `run test` 从 75/77 变为 77/77、退出码 0。
