@@ -56,10 +56,25 @@ export function getRagLlmConfigById(id: string): (RagLlmProviderConfig & { id: R
 
 /**
  * 将私有 key 与当前公开 provider 配置组合，供 runtime 显式注入 adapter。
+ *
+ * provider-钥匙对齐断言：报错信息必须自描述到「当前 activeProvider 是谁、缺的是
+ * 哪把钥匙、该到哪三处补」，让「切 provider 时代码 / CI 工作流 / Worker vars
+ * 三处钥匙没对齐」这类错位在装配期自动暴露（明确报错），而不是靠人记得。
+ * 2026-11-30 事故：ba2f269 把 activeProvider 切成 openai，但 rag-sync-schedule.yaml
+ * 只注入 NITRO_ANTHROPIC_API_KEY，装配期抛出泛泛的 "RAG chat provider is not
+ * configured"，排查者无法从报错直接看出错位根因。
  */
 export function resolveActiveRagLlmConfig(keys: Readonly<Record<`${RagLlmProviderId}ApiKey`, string>>) {
 	const provider = getActiveRagLlmConfig();
 	const apiKey = keys[`${provider.id}ApiKey`];
-	if (!apiKey?.trim()) throw new Error("RAG chat provider is not configured");
+	if (!apiKey?.trim()) {
+		const envVarName = `NITRO_${provider.id.toUpperCase()}_API_KEY`;
+		throw new Error(
+			`RAG chat provider is not configured: activeProvider=${provider.id} 需要环境变量 ${envVarName}，` +
+				`但当前注入的钥匙为空。请检查三处是否对齐：1) GitHub Actions secrets（rag-sync-schedule.yaml env）` +
+				`2) Cloudflare Worker small-alice-web-api 的 vars；3) 本地 .env.local。` +
+				`若刚切换了 activeProvider，必须三处同步补齐 ${envVarName}。`,
+		);
+	}
 	return { ...provider, apiKey };
 }
