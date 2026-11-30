@@ -421,6 +421,25 @@
 			"localHints": {
 				"observationIds": [6533]
 			}
+		},
+		{
+			"id": "no-client-identity-headers-for-magpie",
+			"query": "不给 magpie 出站请求增加客户端标识头",
+			"capturedAt": "2026-11-30T04:39:31.000Z",
+			"failureKinds": ["fuzzy-only"],
+			"expected": {
+				"mustMatch": [
+					{
+						"topicKey": "chat-upstream/client-identity-headers",
+						"entity": "magpie-upstream-client-identity",
+						"type": "decision",
+						"titleIncludes": ["不给 magpie 出站请求增加客户端标识头"]
+					}
+				]
+			},
+			"localHints": {
+				"observationIds": [6535]
+			}
 		}
 	]
 }
