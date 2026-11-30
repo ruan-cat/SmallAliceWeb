@@ -1,0 +1,53 @@
+{
+	"schemaVersion": 1,
+	"timestamp": "2026-11-30T13:45:00Z",
+	"scope": "生产全量开启 LLM reranker 后的上线复测",
+	"authorization": "用户 2026-11-30 授权全量开启（非灰度）、通过代码提交触发生产变化、用浏览器复测",
+	"deployment": {
+		"trigger": "push dev → GitHub Actions api-cloudflare-worker.yaml → wrangler deploy",
+		"workflowRunId": "46362458336",
+		"workflowConclusion": "success",
+		"checkoutSha": "0128df6bbfd1605468cd883197d08077a2be5581",
+		"localDevHead": "0128df6bbfd1605468cd883197d08077a2be5581",
+		"worker": "small-alice-web-api",
+		"wranglerLog": "Uploaded small-alice-web-api (3.07 sec); Deployed small-alice-web-api triggers (0.68 sec)",
+		"mainRelease": "git push origin dev:main 07544e2..0128df6 (fast-forward, 未切分支未碰并发脏文件)",
+		"varsInjected": {
+			"NITRO_RERANKER": "llm",
+			"NITRO_RERANKER_MODEL": "auto/minimax-m3",
+			"NITRO_RERANKER_FALLBACK_MODEL": "auto/glm-5",
+			"NITRO_RERANKER_CANDIDATE_LIMIT": 10,
+			"NITRO_RERANKER_TIMEOUT_MS": 10000
+		},
+		"sensitiveValuesInCode": false
+	},
+	"browserVerification": {
+		"tool": "agent-browser 0.41.0 (isolated session u2-prod-verify, headed, --input-mode human)",
+		"url": "https://drill.ruan-cat.com/",
+		"title": "小爱丽丝官网",
+		"pageStatus": "HTTP 200, 首屏 204715 bytes, 0.7s",
+		"flow": [
+			"打开 AI 对话面板",
+			"contenteditable 输入框用 keyboard type 真实逐键输入（XSender Vue state 同步，发送按钮由 disabled 变可用）",
+			"提问1「小爱丽丝是谁啊？」→ 完整回答 + 参考资料来源链接，全链路通",
+			"刷新重置后提问2「Vercel 部署失败如何排查？」→ 16s 完成，正确拒答：参考资料未含 Vercel 内容，只覆盖 Rmmv 场景，无幻觉"
+		],
+		"visualConclusion": "生产问答面板正常渲染、输入生效、流式回答完整、来源链接可见；无 console 阻塞证据",
+		"sessionClosed": true,
+		"residualProcesses": 0
+	},
+	"runtimeTiming": {
+		"method": "curl POST 生产 /v1/chat 直连，测 TTFB",
+		"samples": [
+			{ "status": 200, "ttfbSec": 7.579, "totalSec": 20.56 },
+			{ "status": 200, "ttfbSec": 5.026, "totalSec": 9.45 }
+		],
+		"note": "本地 noop 基线 source 帧约 1.3s；生产 TTFB 5~7.6s 含重排开销，与本地 rerank-on 首 token 10.6s 量级吻合，为重排开启的运行时间接证据。"
+	},
+	"evidenceStrength": {
+		"deploymentApplied": "强证据：SHA 匹配 + wrangler Uploaded/Deployed + 构建产物 wrangler.json vars 已核对",
+		"rerankRuntimeEnabled": "中证据：生产对话链路正常 + TTFB 含重排开销；无 Worker 内部开关读取接口，无法直接读回 NITRO_RERANKER 值",
+		"answerQuality": "正面：对知识库未覆盖的 Vercel 问题正确拒答，不编造"
+	},
+	"conclusion": "全量 reranker 已通过代码提交触发生产部署成功，浏览器复测确认生产问答链路正常、输入与流式回答完整、来源可见、无幻觉。运行时延迟特征与重排开启一致。生产默认已全量启用，回滚路径为把 NITRO_RERANKER 改回 noop 重走 dev→main。"
+}
