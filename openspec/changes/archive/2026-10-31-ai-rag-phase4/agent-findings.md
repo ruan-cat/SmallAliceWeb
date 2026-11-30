@@ -9,9 +9,9 @@
   - 证据：`chat.ts:144-162`；`evidence/2026-11-28-u4-convergence.json`（threshold=off）。
   - 后续：U4（5.6）以黄金集 F1 拐点标定后才正式启用。影响阶段：U1 / U4。
 
-- **active｜reranker 是 noop 半成品**
-  - 结论：原 `noop-reranker.ts` 原样返回 RRF 排名；U2 已补齐 provider-agnostic 底座与 LLM 适配器，默认仍 noop、生产零额度，保留为回归防线。
-  - 证据：`server/reranker/noop-reranker.ts`、`server/runtime/rag-runtime.ts:58-80`；`evidence/2026-11-29-u2-benefit-judgment.json`。
+- **active｜reranker 默认 noop 是显式决策，Phase4 已实现可插拔 LLM reranker**
+  - 结论：当时判断为「noop 半成品」——原 `noop-reranker.ts` 原样返回 RRF 排名；后续 Phase4 已实现可插拔 LLM reranker：`rag-assembly.ts` 两阶段链路（检索 → rerank → 阈值过滤）配合 `llm-reranker.ts`（受候选数、token、超时、成本、缓存门禁约束），24 tests 全绿。默认 noop、生产零额度是显式决策而非没做，保留为回归防线。
+  - 证据：`server/reranker/noop-reranker.ts`、`server/reranker/llm-reranker.ts`、`server/runtime/rag-assembly.ts`；`evidence/2026-11-29-u2-benefit-judgment.json`。
   - 后续：opt-in 开启需调高 `NITRO_RERANKER_TIMEOUT_MS`。影响阶段：U2。
 
 - **active｜模型看不到 sourcePath，来源标注幻觉不可检测**
@@ -29,8 +29,8 @@
   - 证据：`scripts/run-rag-evaluation.ts:124-150`、`tests/run-rag-evaluation.test.ts`；`evidence/2026-11-28-u0-local-run1.json`。
   - 影响阶段：U0。
 
-- **active｜3.1 Reranker 选型：Cloudflare 账号上无可用 reranker 模型**
-  - 结论：`@cf/baai/bge-reranker-base|large` 与 `/ai/v1/rerank` 均 400「No route for that URI」；用户已选 LLM-as-judge 路径（现有 chat 额度），Cohere 需新 key 未采用。
+- **active｜3.1 Reranker 选型：Cloudflare 是否有可用 reranker 模型未证实**
+  - 结论：当时判断为「账号上无可用 reranker 模型」，依据是 canary 中 `/ai/v1/rerank` 与 `@cf/baai/bge-reranker-base|large` 返回 400「No route for that URI」。用户 2026-11-29 已驳回该结论写入记忆——400 可能由模型未开通、凭据 scope 不足或路径错误导致，不能据此定论；须查 Cloudflare 官方模型目录后才能下结论。用户已选 LLM-as-judge 路径（现有 chat 额度），Cohere 需新 key 未采用。
   - 证据：canary `native-run-bge-m3 status=200`、`v1-rerank status=400`；`evidence/2026-11-29-u2-benefit-judgment.json`。
   - 影响阶段：U2。
 
