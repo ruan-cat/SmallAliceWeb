@@ -71,6 +71,22 @@ export default defineConfig({
 			name: "small-alice-web-api",
 			vars: {
 				NITRO_DATABASE_DRIVER: "neon",
+				/**
+				 * 2026-11-30 全量开启 LLM reranker（U2 严格验收通过后）。
+				 * 仅非敏感开关值；API key / 连接串等敏感值仍只走 Worker secrets。
+				 * 回滚：把 NITRO_RERANKER 改回 "noop" 再走一遍 dev→main 部署即可。
+				 */
+				NITRO_RERANKER: "llm",
+				NITRO_RERANKER_PROVIDER: "auto",
+				NITRO_RERANKER_MODEL: "auto/minimax-m3",
+				NITRO_RERANKER_VERSION: "v1",
+				NITRO_RERANKER_FALLBACK_MODEL: "auto/glm-5",
+				NITRO_RERANKER_CANDIDATE_LIMIT: 10,
+				NITRO_RERANKER_MAX_INPUT_TOKENS: 2000,
+				NITRO_RERANKER_TIMEOUT_MS: 10000,
+				NITRO_RERANKER_MAX_RETRIES: 1,
+				NITRO_RERANKER_MAX_COST_USD: 0,
+				NITRO_RERANKER_COST_PER_1K_TOKENS: 0,
 			},
 		},
 	},
