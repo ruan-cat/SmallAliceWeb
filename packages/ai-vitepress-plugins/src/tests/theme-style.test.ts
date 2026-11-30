@@ -38,13 +38,16 @@ describe("VitePress AI 主题变量桥接", () => {
 });
 
 describe("Teek 主题变量桥接", () => {
+	/** 断言 CSS 通过 var() 引用变量，允许 var( 与变量名之间被 Prettier 折行。 */
+	const referencesVariable = (variable: string): RegExp => new RegExp(`var\\(\\s*${variable}`);
+
 	test("桥接 --tk-theme-color 到 --ai-chat-primary-color", () => {
-		expect(styleSource).toContain("var(--tk-theme-color");
+		expect(styleSource).toMatch(referencesVariable("--tk-theme-color"));
 	});
 
 	test("桥接 Teek primary 色阶别名到 hover/soft/focus 变量", () => {
-		expect(styleSource).toContain("var(--tk-color-primary-light-3");
-		expect(styleSource).toContain("var(--tk-color-primary-light-9");
+		expect(styleSource).toMatch(referencesVariable("--tk-color-primary-light-3"));
+		expect(styleSource).toMatch(referencesVariable("--tk-color-primary-light-9"));
 	});
 
 	test("桥接 --tk-bg-color 到 --ai-chat-surface-color", () => {
