@@ -36,7 +36,7 @@
 	},
 	"devDependencies": {
 		"@ruan-cat/utils": "^4.26.0",
-		"@types/node": "22.19.11",
+		"@types/node": "^22.20.7",
 		"drizzle-kit": "^0.31.4",
 		"promptfoo": "0.122.2",
 		"typescript": "5.9.3",

@@ -25,23 +25,23 @@
 		"typecheck": "vue-tsc --noEmit"
 	},
 	"devDependencies": {
-		"@types/node": "^22.19.11",
+		"@types/node": "^22.20.7",
 		"@vitejs/plugin-vue": "^5.2.4",
 		"@vitest/coverage-v8": "^5.1.2",
 		"element-plus": "^2.11.8",
 		"jsdom": "^31.0.1",
-		"sass": "^1.93.2",
+		"sass": "^1.108.2",
 		"typescript": "^5.9.3",
 		"vite": "^6.3.5",
 		"vite-plugin-dts": "^4.5.4",
 		"vitest": "^5.1.2",
-		"vue": "^3.5.28",
+		"vue": "^3.5.46",
 		"vue-element-plus-x": "^2.0.3",
-		"vue-tsc": "^3.1.5"
+		"vue-tsc": "^3.3.14"
 	},
 	"peerDependencies": {
 		"element-plus": "^2.11.8",
-		"vue": "^3.5.28",
+		"vue": "^3.5.46",
 		"vue-element-plus-x": "^2.0.3"
 	},
 	"dependencies": {
