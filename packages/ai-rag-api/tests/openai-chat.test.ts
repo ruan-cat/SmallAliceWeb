@@ -44,7 +44,9 @@ describe("OpenAI 聊天流适配器", () => {
 
 		const response = new Response('0:"回答"\n');
 		const toDataStreamResponse = vi.fn(() => response);
-		ai.StreamData.mockImplementation(() => ({ append, close }));
+		ai.StreamData.mockImplementation(function () {
+			return { append, close };
+		});
 		ai.streamText.mockReturnValue({ toDataStreamResponse });
 
 		const stream = createOpenAiChatStream({

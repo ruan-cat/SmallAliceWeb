@@ -26,7 +26,9 @@ describe("Anthropic Messages 聊天流适配器", () => {
 		const response = new Response('0:"回答"\n');
 		const toDataStreamResponse = vi.fn(() => response);
 		anthropic.createAnthropic.mockReturnValue(provider);
-		ai.StreamData.mockImplementation(() => ({ append, close }));
+		ai.StreamData.mockImplementation(function () {
+			return { append, close };
+		});
 		ai.streamText.mockReturnValue({ toDataStreamResponse });
 
 		const stream = createAnthropicChatStream({
@@ -147,7 +149,9 @@ describe("Anthropic Messages 聊天流适配器", () => {
 		const info = vi.spyOn(console, "info").mockImplementation(() => undefined);
 		const append = vi.fn();
 		const close = vi.fn();
-		ai.StreamData.mockImplementation(() => ({ append, close }));
+		ai.StreamData.mockImplementation(function () {
+			return { append, close };
+		});
 		ai.streamText.mockReturnValue({ toDataStreamResponse: vi.fn(() => new Response("")) });
 		const provider = { messages: vi.fn(() => ({ provider: "anthropic-model" })) };
 		anthropic.createAnthropic.mockReturnValue(provider);
