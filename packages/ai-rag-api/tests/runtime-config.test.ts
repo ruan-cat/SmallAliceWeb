@@ -13,9 +13,11 @@ describe("RAG API runtime configuration", () => {
 			syncDatabaseUrl: "",
 			embeddingModel: "",
 			rerankerMode: "noop",
-			rerankerCandidateLimit: 20,
+			rerankerCandidateLimit: 10,
 			rerankerMaxInputTokens: 2000,
-			rerankerTimeoutMs: 800,
+			rerankerTimeoutMs: 10000,
+			rerankerMaxRetries: 1,
+			rerankerCostPer1kTokens: 0,
 			chatTopK: 5,
 			scoreThreshold: undefined,
 			cloudflareAccountId: "",
@@ -64,6 +66,9 @@ describe("RAG API runtime configuration", () => {
 			rerankerMaxInputTokens: "NITRO_RERANKER_MAX_INPUT_TOKENS",
 			rerankerTimeoutMs: "NITRO_RERANKER_TIMEOUT_MS",
 			rerankerMaxCostUsd: "NITRO_RERANKER_MAX_COST_USD",
+			rerankerFallbackModel: "NITRO_RERANKER_FALLBACK_MODEL",
+			rerankerMaxRetries: "NITRO_RERANKER_MAX_RETRIES",
+			rerankerCostPer1kTokens: "NITRO_RERANKER_COST_PER_1K_TOKENS",
 		});
 		expect(Object.values(envFieldMap)).not.toContain("NITRO_RERANKER_MODE");
 	});
@@ -93,5 +98,19 @@ describe("RAG API runtime configuration", () => {
 			rerankerTimeoutMs: 800,
 			rerankerMaxCostUsd: 0.1,
 		});
+	});
+
+	test("reranker 备用模型与门禁字段解析，非法值回退默认", () => {
+		const resolved = resolveRagRuntimeConfig({
+			rerankerFallbackModel: "auto/glm-5",
+			rerankerMaxRetries: "2",
+			rerankerCostPer1kTokens: "0.002",
+		});
+		expect(resolved.rerankerFallbackModel).toBe("auto/glm-5");
+		expect(resolved.rerankerMaxRetries).toBe(2);
+		expect(resolved.rerankerCostPer1kTokens).toBe(0.002);
+		expect(resolveRagRuntimeConfig({ rerankerMaxRetries: "-1" }).rerankerMaxRetries).toBe(1);
+		expect(resolveRagRuntimeConfig({}).rerankerCandidateLimit).toBe(10);
+		expect(resolveRagRuntimeConfig({}).rerankerTimeoutMs).toBe(10000);
 	});
 });

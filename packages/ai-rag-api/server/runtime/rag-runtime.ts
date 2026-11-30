@@ -50,6 +50,10 @@ export type ResolvedRagConfig = {
 	rerankerMaxInputTokens: number;
 	rerankerTimeoutMs: number;
 	rerankerMaxCostUsd: number;
+	/** 主 reranker 失败时降级的备用模型；空串表示不降级。 */
+	rerankerFallbackModel: string;
+	rerankerMaxRetries: number;
+	rerankerCostPer1kTokens: number;
 	/** 对话检索条数缺省值；配置缺失时保持旧行为 top_k=5。 */
 	chatTopK?: number;
 	/** 检索分数阈值；undefined 表示阈值过滤关闭（旧行为）。 */
@@ -85,10 +89,13 @@ export function resolveRagRuntimeConfig(raw: Record<string, unknown>): ResolvedR
 		rerankerProvider: String(raw.rerankerProvider ?? ""),
 		rerankerModel: String(raw.rerankerModel ?? ""),
 		rerankerVersion: String(raw.rerankerVersion ?? ""),
-		rerankerCandidateLimit: toPositiveInteger(raw.rerankerCandidateLimit, 20),
+		rerankerCandidateLimit: toPositiveInteger(raw.rerankerCandidateLimit, 10),
 		rerankerMaxInputTokens: toPositiveInteger(raw.rerankerMaxInputTokens, 2000),
-		rerankerTimeoutMs: toPositiveInteger(raw.rerankerTimeoutMs, 800),
+		rerankerTimeoutMs: toPositiveInteger(raw.rerankerTimeoutMs, 10000),
 		rerankerMaxCostUsd: toNonNegativeNumber(raw.rerankerMaxCostUsd, 0),
+		rerankerFallbackModel: String(raw.rerankerFallbackModel ?? ""),
+		rerankerMaxRetries: toNonNegativeInteger(raw.rerankerMaxRetries, 1),
+		rerankerCostPer1kTokens: toNonNegativeNumber(raw.rerankerCostPer1kTokens, 0),
 		chatTopK: Math.min(toPositiveInteger(raw.chatTopK, 5), 20),
 		scoreThreshold: toOptionalUnitIntervalNumber(raw.scoreThreshold),
 		cloudflareAccountId: String(raw.cloudflareAccountId ?? ""),
@@ -106,6 +113,11 @@ export function resolveRagRuntimeConfig(raw: Record<string, unknown>): ResolvedR
 function toPositiveInteger(value: unknown, fallback: number): number {
 	const parsed = Number(value);
 	return Number.isInteger(parsed) && parsed > 0 ? parsed : fallback;
+}
+
+function toNonNegativeInteger(value: unknown, fallback: number): number {
+	const parsed = Number(value);
+	return Number.isInteger(parsed) && parsed >= 0 ? parsed : fallback;
 }
 
 function toNonNegativeNumber(value: unknown, fallback: number): number {
@@ -238,21 +250,40 @@ export async function createRagRuntime(
 		createReranker: () => {
 			const activeProvider = getActiveRagLlmConfig();
 			if (!config.openaiApiKey.trim()) throw new Error("RAG reranker provider is not configured");
-			const client = createAiSdkRerankerClient({
-				apiKey: config.openaiApiKey,
-				baseUrl: activeProvider.baseUrl,
-				model: config.rerankerModel.trim() || activeProvider.model,
-			});
-			return createLlmReranker({
-				client,
-				provider: config.rerankerProvider,
-				model: config.rerankerModel.trim() || activeProvider.model,
+			const primaryModel = config.rerankerModel.trim() || activeProvider.model;
+			const common = {
+				provider: config.rerankerProvider.trim() || "auto",
 				version: config.rerankerVersion,
 				candidateLimit: config.rerankerCandidateLimit,
 				maxInputTokens: config.rerankerMaxInputTokens,
 				timeoutMs: config.rerankerTimeoutMs,
 				maxCostUsd: config.rerankerMaxCostUsd,
-			});
+				maxRetries: config.rerankerMaxRetries,
+				costPer1kTokens: config.rerankerCostPer1kTokens,
+			};
+			const makeClient = (model: string) =>
+				createAiSdkRerankerClient({
+					apiKey: config.openaiApiKey,
+					baseUrl: activeProvider.baseUrl,
+					model,
+				});
+			const primary = createLlmReranker({ ...common, client: makeClient(primaryModel), model: primaryModel });
+			const fallbackModel = config.rerankerFallbackModel.trim();
+			if (!fallbackModel) return primary;
+			const fallback = createLlmReranker({ ...common, client: makeClient(fallbackModel), model: fallbackModel });
+			/** 主模型 failed 时降级到备模型；skipped/failed-noop 的语义由最终 provider 决定。 */
+			return {
+				rerank: async (input) => {
+					const result = await primary.rerank(input);
+					if (result.status !== "failed") return result;
+					const backup = await fallback.rerank(input);
+					if (backup.status === "failed") return backup;
+					return {
+						...backup,
+						failureReason: `primary(${primaryModel}) failed: ${result.failureReason ?? "unknown"}`,
+					};
+				},
+			};
 		},
 	};
 	const runtime = await createRagRuntimeContext(config, factories);

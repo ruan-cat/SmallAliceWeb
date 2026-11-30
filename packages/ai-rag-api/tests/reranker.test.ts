@@ -34,7 +34,7 @@ describe("RAG reranker provider", () => {
 		expect(result.items).toEqual(candidates);
 	});
 
-	test("LLM 成功时只能返回输入候选的重排子集", async () => {
+	test("LLM 成功时按打分重排，未打分的候选按原顺序补回不丢失", async () => {
 		const reranker = createLlmReranker({
 			client: {
 				complete: async () => ({
@@ -62,18 +62,16 @@ describe("RAG reranker provider", () => {
 			model: "test-model",
 			version: "v1",
 		});
-		expect(result.items.map((item) => item.id)).toEqual(["c", "a"]);
+		expect(result.items.map((item) => item.id)).toEqual(["c", "a", "b"]);
 		expect(result.items[0]).toMatchObject({ content: "第三候选", score: 0.9 });
 	});
 
-	test("候选数或 token 预算超限时跳过，不调用 LLM", async () => {
-		let calls = 0;
+	test("候选数超限时截断到上限重排，尾部候选补回，不丢弃", async () => {
 		const reranker = createLlmReranker({
 			client: {
-				complete: async () => {
-					calls += 1;
-					return { text: "{}" };
-				},
+				complete: async () => ({
+					text: JSON.stringify({ rankedIds: [{ id: "b", score: 0.9 }] }),
+				}),
 			},
 			provider: "test",
 			model: "model",
@@ -82,11 +80,13 @@ describe("RAG reranker provider", () => {
 			maxInputTokens: 1000,
 			timeoutMs: 100,
 		});
-		const tooMany = await reranker.rerank({ query: "q", candidates });
-		expect(tooMany).toMatchObject({
-			status: "skipped",
-			failureReason: "candidate-limit",
-		});
+		const result = await reranker.rerank({ query: "q", candidates });
+		expect(result.status).toBe("applied");
+		expect(result.items.map((item) => item.id)).toEqual(["b", "a", "c"]);
+	});
+
+	test("token 预算超限时跳过，不调用 LLM", async () => {
+		let calls = 0;
 		const lowBudget = createLlmReranker({
 			client: {
 				complete: async () => {
@@ -211,5 +211,88 @@ describe("RAG reranker provider", () => {
 		expect(calls).toBe(1);
 		expect(second).toEqual(first);
 		expect(first.tokenCount).toBe(12);
+	});
+
+	test("兼容 markdown 代码围栏与百分制分数归一化", async () => {
+		const reranker = createLlmReranker({
+			client: {
+				complete: async () => ({
+					text: '```json\n{"rankedIds":[{"id":"b","score":88},{"id":"a","score":20}]}\n```',
+				}),
+			},
+			provider: "test",
+			model: "model",
+			version: "v1",
+			candidateLimit: 3,
+			maxInputTokens: 1000,
+			timeoutMs: 100,
+		});
+		const result = await reranker.rerank({ query: "q", candidates });
+		expect(result.status).toBe("applied");
+		expect(result.items.map((item) => item.id)).toEqual(["b", "a", "c"]);
+		expect(result.items[0].score).toBeCloseTo(0.88);
+	});
+
+	test("空输出与纯文本视为 invalid-json 并回退", async () => {
+		for (const text of ["", "  ", "not-json"]) {
+			const reranker = createLlmReranker({
+				client: { complete: async () => ({ text }) },
+				provider: "test",
+				model: "model",
+				version: "v1",
+				candidateLimit: 3,
+				maxInputTokens: 1000,
+				timeoutMs: 100,
+			});
+			await expect(reranker.rerank({ query: "q", candidates })).resolves.toMatchObject({
+				status: "failed",
+				failureReason: "invalid-json",
+				items: candidates,
+			});
+		}
+	});
+
+	test("maxOutputTokens 与输入预算分离，成本超限时跳过", async () => {
+		let seenMaxTokens = 0;
+		const reranker = createLlmReranker({
+			client: {
+				complete: async ({ maxTokens }) => {
+					seenMaxTokens = maxTokens;
+					return { text: JSON.stringify({ rankedIds: [{ id: "a", score: 1 }] }) };
+				},
+			},
+			provider: "test",
+			model: "model",
+			version: "v1",
+			candidateLimit: 3,
+			maxInputTokens: 1000,
+			maxOutputTokens: 256,
+			timeoutMs: 100,
+		});
+		await reranker.rerank({ query: "q", candidates });
+		expect(seenMaxTokens).toBe(256);
+
+		let costCalls = 0;
+		const costly = createLlmReranker({
+			client: {
+				complete: async () => {
+					costCalls += 1;
+					return { text: "{}" };
+				},
+			},
+			provider: "test",
+			model: "model",
+			version: "v1",
+			candidateLimit: 3,
+			maxInputTokens: 1000,
+			timeoutMs: 100,
+			maxCostUsd: 0.0001,
+			costPer1kTokens: 1,
+		});
+		await expect(costly.rerank({ query: "q", candidates })).resolves.toMatchObject({
+			status: "skipped",
+			failureReason: "cost-budget",
+		});
+		expect(costCalls).toBe(0);
 	});
 });
