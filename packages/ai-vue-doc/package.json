@@ -18,7 +18,7 @@
 		"@ruan-cat-drill-doc/ai-vue": "workspace:*",
 		"@vueuse/nuxt": "14.3.0",
 		"@ztl-uwu/nuxt-content": "2.13.9",
-		"element-plus": "^2.13.5",
+		"element-plus": "^2.14.9",
 		"h3": "1.15.11",
 		"nuxt": "^3.21.2",
 		"shadcn-docs-nuxt": "1.1.9",
