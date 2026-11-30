@@ -47,12 +47,17 @@
 	},
 	"conclusion": "严格验收两项硬指标已补齐。25 题整体检索指标正向（MRR@5 0.68→0.74、NDCG@5 0.657→0.715、Recall@5 0.68→0.733），但需如实披露：12 个 bad case 中仅 4 个 MRR 改善、1 个恶化、7 个不变，收益主要来自整体排位前移而非逐一修复 bad case。换用 minimax-m3 后 judge 单次延迟 min 1079/p50 3365/p95 7564/max 9657ms，25/25 全在 10s 门禁内且 0 失败；端到端首 token 均值 10.6s（noop 6.7s），峰值 12.4s。质量关与延迟关按 U2 判据均已达成。",
 	"recommendation": {
-		"enableDefault": "条件满足，建议开启",
+		"enableDefault": "已授权全量开启（2026-11-30）",
 		"rationale": "质量与延迟双达标，且已实现主备降级与 10s 硬门禁兜底；此前默认 noop 的两大阻塞（23s 延迟、输出不合规）已消除。",
+		"execution": {
+			"authorization": "用户 2026-11-30 明确授权全量开启（非灰度），并要求通过代码提交触发生产变化",
+			"mechanism": "nitro.config.ts cloudflare.wrangler.vars 注入 NITRO_RERANKER=llm 等全套非敏感变量，push dev/main 经 GitHub Actions + wrangler 部署到 Worker small-alice-web-api",
+			"rollback": "把 NITRO_RERANKER 改回 noop 再走一遍 dev→main 部署"
+		},
 		"remainingSteps": [
-			"用户确认后在 Worker 侧注入 NITRO_RERANKER=llm 等环境变量（云端配置，需授权）",
-			"灰度观察线上首 token 与额度消耗，noop-reranker 保留为回滚开关"
+			"上线后用真实浏览器在生产域名复测全量重排生效与对话响应",
+			"noop-reranker 保留为回滚开关，观察线上首 token 与额度消耗"
 		],
-		"caveat": "本轮首 token 样本仅 3 题且为本地 dev server；生产 Worker 的冷启动与网络抖动需上线后灰度复测。"
+		"caveat": "首 token 对照样本仅 3 题且为本地 dev server；生产 Worker 的冷启动与网络抖动需上线后复测。"
 	}
 }
