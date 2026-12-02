@@ -7,7 +7,7 @@ export default {
 	content: [
 		"./content/**/*",
 		"./app/**/*.vue",
-		"./components/**/*.vue",
+		"./app/components/**/*.vue",
 		"../../node_modules/shadcn-docs-nuxt/**/*.{vue,js,ts,mjs}",
 	],
 	theme: {

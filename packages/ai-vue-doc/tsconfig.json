@@ -16,7 +16,7 @@
 		".nuxt/imports.d.ts",
 		".nuxt/types/**/*.d.ts",
 		".nuxt/schema/**/*.d.ts",
-		"app.config.ts",
+		"app/app.config.ts",
 		"nuxt.config.ts",
 		"pages/**/*.vue",
 		"plugins/**/*.ts",

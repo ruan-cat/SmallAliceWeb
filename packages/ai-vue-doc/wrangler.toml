@@ -1,0 +1,7 @@
+name = "small-alice-ai-vue-doc"
+compatibility_date = "2026-09-18"
+preview_urls = false
+
+[[routes]]
+pattern = "ai-vue-doc.ruan-cat.com"
+custom_domain = true
