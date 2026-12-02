@@ -84,10 +84,11 @@ docs/docx
 
 **现行生产（2026-11-11 起）**
 
-|      Worker 名称       |       用途       |                               生产域名                               |
-| :--------------------: | :--------------: | :------------------------------------------------------------------: |
-| `small-alice-web-docs` | VitePress 文档站 | `https://drill.ruan-cat.com`、`https://small-alice-web.ruan-cat.com` |
-| `small-alice-web-api`  |  Nitro API 接口  |         `https://smallalice-docs-ai-nitro-api.ruan-cat.com/`         |
+|       Worker 名称        |       用途        |                               生产域名                               |
+| :----------------------: | :---------------: | :------------------------------------------------------------------: |
+|  `small-alice-web-docs`  | VitePress 文档站  | `https://drill.ruan-cat.com`、`https://small-alice-web.ruan-cat.com` |
+|  `small-alice-web-api`   |  Nitro API 接口   |         `https://smallalice-docs-ai-nitro-api.ruan-cat.com/`         |
+| `small-alice-ai-vue-doc` | Nuxt 4 组件文档站 |                  `https://ai-vue-doc.ruan-cat.com`                   |
 
 **历史 Vercel 项目名（仅回滚对照；对应 Worker 已删除同名占位，不得当作现行 Worker 名）**
 
