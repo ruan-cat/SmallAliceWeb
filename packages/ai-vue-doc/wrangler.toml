@@ -2,6 +2,7 @@ name = "small-alice-ai-vue-doc"
 compatibility_date = "2026-09-18"
 preview_urls = false
 
-[[routes]]
-pattern = "ai-vue-doc.ruan-cat.com"
-custom_domain = true
+# 自定义域名 ai-vue-doc.ruan-cat.com 已用账号登录态绑定。
+# 这里不写 [[routes]]：GitHub Actions 的 CLOUDFLARE_API_TOKEN 不能调用
+# /zones/*/workers/routes，写进去会在脚本已经上传之后把工作流打红。
+# small-alice-web-api 和 small-alice-web-docs 同样不在配置里声明路由。
