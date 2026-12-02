@@ -65,3 +65,5 @@
 - [ ] 6.7 [视觉验证] 本机 Google Chrome + Agent Browser - 按 `reports/2026-8-24-use-agent-browser/2026-08-24-agent-browser-local-chrome-and-route-incident.md` 先审计本地 SVG POC，再对生产指定三页和覆盖清单抽样逐图截图判读；不得用图片加载统计或全页缩略图替代目标图视口证据。
 - [ ] 6.8 [决策] `openspec/changes/2026-8-23-fix-emf/evidence` - 汇总 SVG 与 PNG 相对 GDI+ 的分类结论、未通过类别和生产默认格式决策；只有 6.5 至 6.7 对默认切换无阻断项时，才新增单独任务修改 `transformers.ts` 以 `.svg` 作为默认落盘格式。
 - [x] 6.9 [用户授权的默认切换] `scripts/build-doc-in-vercel/transformers.ts` - 按 2026-08-24 用户明确指令，将 EMF/WMF 分支改为调用 `convertEmfToSvg` 并以 `.svg` 落盘；保持 PNG/JPEG/GIF 分支不变。重建本地文档，确认真实 EMF 产物为 SVG，再按 Git Integration 重新发布 Production 并用 Agent Browser 检查生产 SVG 的资源扩展名和目标图布局（`main@54e1532`、`dpl_J6jGa8LpiMchKGri6DMd4ECL6UjW` Ready；目标资源 HTTP `200 image/svg+xml`，目标图视口截图已人工判读）。
+
+> **用户验收声明（2026-11-30）**：用户明确确认 009 fix-emf 任务已完成并完成**人工视觉验收**。此声明 supersede memorix 旧观测 #5602（2026-08-24「五页 EMF 通过不代表全量转换合格/全量质量未解决」），该旧观测已 `resolve` 归档；现行口径存于 memorix 新观测 #6536。6.6/6.7/6.8 上方未勾选 `[x]` 仅因当时未手动勾选，不代表未验收；按用户判定，本 change 视为已由用户完成人工视觉验收、不再以「全量未解决」重新打开。
