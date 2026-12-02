@@ -16,6 +16,9 @@ packages:
 
 overrides:
   entities: ^7.0.1
+  # htmlparser2 6 仍按 entities 2 读取 lib/decode_codepoint。全局钉到 7 会让
+  # VitePress 的 markdown-it-mathjax3 加载失败，并被包成“缺少该依赖”。
+  htmlparser2>entities: 2.2.0
   source-map-js: ^1.2.1
 
 patchedDependencies:
