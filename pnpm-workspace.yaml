@@ -14,5 +14,9 @@ packages:
   - "scripts/*"
   - "packages/*"
 
+overrides:
+  entities: ^7.0.1
+  source-map-js: ^1.2.1
+
 patchedDependencies:
   emf-converter@2.0.2: patches/emf-converter@2.0.2.patch
