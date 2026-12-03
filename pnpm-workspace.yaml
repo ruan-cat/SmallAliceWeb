@@ -7,7 +7,7 @@ allowBuilds:
   onnxruntime-node: true
   protobufjs: true
   sharp: true
-  simple-git-hooks: true
+  simple-git-hooks: false
   vue-demi: true
 
 packages:

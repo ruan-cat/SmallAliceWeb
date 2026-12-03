@@ -22,9 +22,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # 环境初始化按 sxzz setup-js 的可迁移顺序执行：checkout PR head → pnpm → Node → 安装依赖。
-      # Action 版本固定为本仓库 ci.yaml 已审查使用的版本；pnpm 版本由 action 自动读取 package.json#packageManager。
+      # 已在用的 checkout v6、pnpm/action-setup v5、setup-node v6 固定到不可变提交 SHA；pnpm 版本由 action 自动读取 package.json#packageManager。
       - name: 检出 PR head 提交
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           # sxzz 模板需二次 detach 覆盖检出；actions/checkout 直接支持 ref，一步检出到 PR head（detached HEAD），防止把 merge commit 推回来源分支。
           ref: ${{ github.event.pull_request.head.sha }}
@@ -34,10 +34,10 @@ jobs:
           persist-credentials: true
 
       - name: 安装 pnpm
-        uses: pnpm/action-setup@v5 # 版本输入留空，自动读取 package.json#packageManager（pnpm@10.29.2）
+        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5；版本输入留空，自动读取 package.json#packageManager
 
       - name: 配置 Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           # 默认对齐 engines.node 与 ci.yaml 的 22.x；可用仓库变量 NODE_VERSION 覆盖。
           node-version: ${{ vars.NODE_VERSION || '22.x' }}

@@ -539,10 +539,10 @@ export function successResponse<T>(data: T, message: string = "操作成功") {
 
 现行钩子语义（`simple-git-hooks.mjs`）：
 
-1. `post-commit` 只还原「幽灵文件」：工作区内容与 HEAD 实质一致、唯一差异是 CRLF/LF 行尾（`git diff --ignore-cr-at-eol --quiet` exit=0）的文件，从 index（LF）写回工作区，修复 Windows AI 编辑器残留的"幽灵 git modified"。
-2. 工作区存在真实未提交改动（exit=1）的文件**绝不 restore**，钩子打印 `[post-commit] skip(含未提交改动): <path>` 警告并跳过。
+1. `post-commit` 只还原「幽灵文件」：工作区内容与 HEAD 实质一致、唯一差异是 CRLF/LF 行尾（`git diff --ignore-cr-at-eol --quiet` exit=0）的文件，用 `git cat-file blob` 把 index（LF）写回工作区，修复 Windows AI 编辑器残留的"幽灵 git modified"。不要用 `git restore --worktree`，Git 认为文件干净时它不会改掉盘上的 CRLF。
+2. 工作区存在真实未提交改动（exit=1）的文件绝不写回，钩子打印 `[post-commit] skip(含未提交改动): <path>` 警告并跳过。
 3. 提交后若发现某文件被静默还原，优先怀疑钩子而非并行会话：检查终端是否有上述 skip 警告。要完全跳过钩子副作用，用 `SKIP_SIMPLE_GIT_HOOKS=1 git commit ...`。
-4. 修改 `simple-git-hooks.mjs` 后必须执行一次 `npx simple-git-hooks` 让 `.git/hooks/*` 重新生成，否则改动不生效。
+4. 修改 `simple-git-hooks.mjs` 后，在主工作区执行 init-prettier-git-hooks 技能目录里的 `scripts/install-simple-git-hooks.mjs`，让 `.git/hooks/*` 重新生成。不要把该脚本复制进本仓库，也不要在 linked worktree 里安装。
 
 ## agent-browser 使用纪律（2026-10-31 起生效）
 

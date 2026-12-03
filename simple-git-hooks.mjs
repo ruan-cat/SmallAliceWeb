@@ -2,8 +2,12 @@
  * @filename: simple-git-hooks.mjs
  * @description 配置 simple-git-hooks 的 git 钩子。
  *
- * 每次修改该文件后 务必执行一次 `npx simple-git-hooks` 命令
- * 否则这些钩子不会生效
+ * 每次修改该文件后，在主工作区执行 init-prettier-git-hooks 技能目录里的
+ * `scripts/install-simple-git-hooks.mjs`。不要把该脚本复制进本仓库。
+ * linked worktree 不要在这里安装钩子。
+ *
+ * post-commit 使用 index blob 写回仅行尾差异。禁止改回 `git restore --worktree`：
+ * Git 认为文件干净时，restore 不会改掉盘上的 CRLF。
  */
 export default {
 	/**
@@ -20,11 +24,12 @@ export default {
 	 * 残留在工作区的"幽灵 git modified"。
 	 *
 	 * 安全语义：仅还原"幽灵"文件，绝不覆盖真实未提交改动。
-	 * 逐文件用 `git diff --ignore-cr-at-eol --quiet` 判定——exit=0 表示工作区与 HEAD
-	 * 内容实质相同（仅行尾差异），此时 restore 是安全的幂等操作；exit=1 表示工作区
-	 * 存在真实未提交改动，跳过并打印警告（2026-11-30 事故：旧实现无条件 restore
-	 * HEAD~1..HEAD 全部 ACMR 文件，曾静默覆盖另一会话未提交的 workflow 修复）。
+	 * 逐文件用 `git diff --ignore-cr-at-eol --quiet` 判定——exit=0 才用
+	 * `git cat-file blob` 把 index（LF）写回工作区；exit=1 表示工作区存在真实未提交改动，
+	 * 跳过并打印警告（2026-11-30 事故：旧实现无条件 restore HEAD~1..HEAD 全部 ACMR 文件，
+	 * 曾静默覆盖另一会话未提交的 workflow 修复）。`git restore --worktree` 在 Git
+	 * 认为文件干净时不会改掉盘上的 CRLF。
 	 */
 	"post-commit":
-		'git diff HEAD~1..HEAD --diff-filter=ACMR --name-only -z 2>/dev/null | xargs -0 -I{} sh -c \'git diff --ignore-cr-at-eol --quiet -- "$1" 2>/dev/null && git restore --worktree -- "$1" 2>/dev/null || echo "[post-commit] skip(含未提交改动): $1"\' _ {} 2>/dev/null || true',
+		'git diff HEAD~1..HEAD --diff-filter=ACMR --name-only -z 2>/dev/null | xargs -0 -I{} sh -c \'f="$1"; git diff --ignore-cr-at-eol --quiet -- "$f" || { echo "[post-commit] skip(含未提交改动): $f" >&2; exit 0; }; tmp=$(mktemp) || exit 0; git cat-file blob ":$f" > "$tmp" || { rm -f "$tmp"; exit 0; }; cmp -s "$tmp" "$f" || { mv "$tmp" "$f"; git update-index --refresh -- "$f" >/dev/null 2>&1; }; rm -f "$tmp"\' _ {} || true',
 };
