@@ -9,33 +9,7 @@ template-version: "2.0.0"
   - **阅读方式**：使用此技能前，先读 SKILL.md 了解流程，再根据「案例索引」章节按需读取相关的独立案例文件。
   - **写入方式**：新增经验时，创建独立案例文件，同时在 SKILL.md 的「案例索引」追加摘要。禁止将完整事故正文写入 SKILL.md。
 
-- `openspec-apply-change`
-  - 路径：`.agents/skills/openspec-apply-change/SKILL.md`
-  - 用途：Implement tasks from an OpenSpec change.
-  - 触发时机：当用户要求开始实施、继续实施或处理 OpenSpec 变更中的任务时使用。
-  - 参考作用：以 change 内 proposal / design / tasks 三件套作为实施与验收口径。
-  - 约束：只推进 tasks 中未勾选项；发现实现与 spec 冲突时，先回到 change 修订，不得改代码绕过 spec。
-
-- `openspec-archive-change`
-  - 路径：`.agents/skills/openspec-archive-change/SKILL.md`
-  - 用途：Archive a completed change in the experimental workflow.
-  - 触发时机：当用户要求归档已完成的变更时使用。
-  - 参考作用：归档目录是本仓库变更的最终留档位置。
-  - 约束：只有实施完成且验证通过后才归档；未通过验证的 change 禁止归档。
-
-- `openspec-ff-change`
-  - 路径：`.agents/skills/openspec-ff-change/SKILL.md`
-  - 用途：Fast-forward through OpenSpec artifact creation.
-  - 触发时机：当用户要求快速创建所有实施所需制品而不逐步确认时使用。
-  - 参考作用：需求已经对齐时压缩逐制品确认的往返成本。
-  - 约束：仅在用户明确要求快进时使用；默认走逐个确认。
-
-- `openspec-new-change`
-  - 路径：`.agents/skills/openspec-new-change/SKILL.md`
-  - 用途：Start a new OpenSpec change using the experimental artifact workflow.
-  - 触发时机：当用户要求创建新功能、修复或结构化变更时使用。
-  - 参考作用：change 目录结构与命名约定的起点。
-  - 约束：先对齐 proposal 再建制品，避免边写边改方向。
+OpenSpec 工作流使用本机全局技能 `openspec`（Codex 为 `$openspec`，其他代理为 `/openspec`）。不要在 `.agents/skills/` 再放 `openspec-*`。
 
 - `ask-matt`
   - 路径：`.agents/skills/ask-matt/SKILL.md`
