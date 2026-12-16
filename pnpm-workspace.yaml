@@ -23,3 +23,6 @@ overrides:
 
 patchedDependencies:
   emf-converter@2.0.2: patches/emf-converter@2.0.2.patch
+
+minimumReleaseAgeExclude:
+  - "@ruan-cat/commitlint-config@5.2.0"
