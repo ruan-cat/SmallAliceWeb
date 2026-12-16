@@ -54,7 +54,7 @@
 		"@ruan-cat-drill-doc/ai-vue-doc": "workspace:*",
 		"@ruan-cat-temp/decompress-porn-img-package": "workspace:*",
 		"@ruan-cat-temp/get-cursor-token": "workspace:*",
-		"@ruan-cat/commitlint-config": "5.2.0",
+		"@ruan-cat/commitlint-config": "5.2.1",
 		"@ruan-cat/domains": "^2.6.0",
 		"@ruan-cat/taze-config": "^1.1.4",
 		"@ruan-cat/utils": "^4.26.0",

@@ -197,8 +197,8 @@ importers:
         specifier: workspace:*
         version: link:scripts/get-cursor-token
       '@ruan-cat/commitlint-config':
-        specifier: 5.2.0
-        version: 5.2.0(async-validator@4.2.5)(commitizen@4.3.1(@types/node@22.20.7)(typescript@6.0.3))(cz-git@1.12.0)(debug@4.4.3(supports-color@10.2.2))(focus-trap@7.8.0)(fuse.js@7.1.0)(magicast@0.5.3)(supports-color@10.2.2)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3))
+        specifier: 5.2.1
+        version: 5.2.1(async-validator@4.2.5)(commitizen@4.3.1(@types/node@22.20.7)(typescript@6.0.3))(cz-git@1.12.0)(debug@4.4.3(supports-color@10.2.2))(focus-trap@7.8.0)(fuse.js@7.1.0)(magicast@0.5.3)(supports-color@10.2.2)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3))
       '@ruan-cat/domains':
         specifier: ^2.6.0
         version: 2.6.0
@@ -6516,8 +6516,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@ruan-cat/commitlint-config@5.2.0':
-    resolution: {integrity: sha512-Z3XmGszo1hWdtWWrkf2PG8u/tPExZkvmd4z2L3h7/LiT0WX0q7DSY9NzPCIKdHad6HzMYyR+8DErDvj6PQB3gQ==}
+  '@ruan-cat/commitlint-config@5.2.1':
+    resolution: {integrity: sha512-eI5Wfz4pa3S3DEY3Eo+vh3BDpQpKkjborIKOXQlfBLb2/dDT3amUCWIe4Bp17U4Ep132ExVXSv2MjzTWyqwgdA==}
     engines: {node: '>=24.24.0'}
     hasBin: true
     peerDependencies:
@@ -22434,7 +22434,7 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.69.2':
     optional: true
 
-  '@ruan-cat/commitlint-config@5.2.0(async-validator@4.2.5)(commitizen@4.3.1(@types/node@22.20.7)(typescript@6.0.3))(cz-git@1.12.0)(debug@4.4.3(supports-color@10.2.2))(focus-trap@7.8.0)(fuse.js@7.1.0)(magicast@0.5.3)(supports-color@10.2.2)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3))':
+  '@ruan-cat/commitlint-config@5.2.1(async-validator@4.2.5)(commitizen@4.3.1(@types/node@22.20.7)(typescript@6.0.3))(cz-git@1.12.0)(debug@4.4.3(supports-color@10.2.2))(focus-trap@7.8.0)(fuse.js@7.1.0)(magicast@0.5.3)(supports-color@10.2.2)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3))':
     dependencies:
       '@ruan-cat/utils': 4.26.0(async-validator@4.2.5)(debug@4.4.3(supports-color@10.2.2))(focus-trap@7.8.0)(fuse.js@7.1.0)(js-yaml@4.3.1)(supports-color@10.2.2)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3))
       changelogen: 0.6.2(magicast@0.5.3)
