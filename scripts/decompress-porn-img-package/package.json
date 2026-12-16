@@ -14,7 +14,7 @@
 		"release": "changelogen --bump --release --push --output CHANGELOG.md"
 	},
 	"engines": {
-		"node": ">=22.14.0"
+		"node": ">=24.24.0"
 	},
 	"bin": {
 		"@ruan-cat-temp/decompress-porn-img-package": "dist/cli.mjs",

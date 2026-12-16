@@ -4,6 +4,9 @@
 	"private": true,
 	"homepage": "https://ai-vue-doc.ruan-cat.com",
 	"type": "module",
+	"engines": {
+		"node": ">=24.24.0"
+	},
 	"scripts": {
 		"dev": "nuxt dev",
 		"predev": "nuxt prepare",

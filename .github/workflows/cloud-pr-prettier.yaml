@@ -86,8 +86,8 @@ jobs:
         if: steps.pr.outputs.skip == 'false' && steps.gate.outputs.skip == 'false'
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          # 默认对齐 engines.node 与 ci.yaml 的 22.x；可用仓库变量 NODE_VERSION 覆盖。
-          node-version: ${{ vars.NODE_VERSION || '22.x' }}
+          # 固定到仓库使用的 Node.js 版本。
+          node-version: "24.24.0"
           cache: pnpm
 
       - name: 检查独立运行前提

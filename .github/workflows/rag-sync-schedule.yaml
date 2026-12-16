@@ -36,7 +36,7 @@ jobs:
       - uses: pnpm/action-setup@v5 # 读取根 package.json packageManager（pnpm@12.4.1）
       - uses: actions/setup-node@v6
         with:
-          node-version: 22.x
+          node-version: "24.24.0"
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @ruan-cat-drill-doc/ai-rag-core build

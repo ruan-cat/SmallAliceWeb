@@ -19,6 +19,9 @@
 			"default": "./dist/style.css"
 		}
 	},
+	"engines": {
+		"node": ">=24.24.0"
+	},
 	"scripts": {
 		"build": "vite build",
 		"test": "vitest run",
