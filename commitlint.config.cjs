@@ -5,4 +5,5 @@ module.exports = require("@ruan-cat/commitlint-config").getUserConfig({
 		// 推荐不打印提交范围
 		isPrintScopes: false,
 	},
+	skillScopes: true,
 });
