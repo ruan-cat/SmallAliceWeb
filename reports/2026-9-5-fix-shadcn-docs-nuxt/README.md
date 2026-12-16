@@ -47,12 +47,12 @@
 ### 第 3 层（最核心）：h3 v2 RC 污染 pnpm 提升层，四个未声明 h3 的包全部中招
 
 - **根因链**：`ai-rag-api` → `nitro@3.0-beta` → `h3@2.0.1-rc.22` 被 pnpm 提升到 `.pnpm/node_modules/`。h3 v1/v2 共存时**提升层只保留 v2**。四个包在自己的 package.json 里完全未声明 h3，运行时代码却裸 `import "h3"`，全部解析到提升层 v2：
-  | 中招包 | 症状 |
-  | --- | --- |
-  | `nuxt-og-image@5.1.9` | `sendError` 导出缺失 → SSR 全站 500 |
+  | 中招包                         | 症状                                                                                                                                |
+  | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+  | `nuxt-og-image@5.1.9`          | `sendError` 导出缺失 → SSR 全站 500                                                                                                 |
   | `@ztl-uwu/nuxt-content@2.13.9` | `getQuery` 对 v1 事件对象执行 `new URL(相对路径)` → `ERR_INVALID_URL` → Content API 全挂 → 所有页面渲染 404 UI（**HTTP 200 假象**） |
-  | `@nuxtjs/mdc@0.18.4 / 0.20.2` | `/api/_mdc/highlight` 同类 `Invalid URL`，代码高亮失效 |
-  | `@nuxt/icon@1.15.0` | `/api/_nuxt_icon/lucide.json` 同类 `Invalid URL` |
+  | `@nuxtjs/mdc@0.18.4 / 0.20.2`  | `/api/_mdc/highlight` 同类 `Invalid URL`，代码高亮失效                                                                              |
+  | `@nuxt/icon@1.15.0`            | `/api/_nuxt_icon/lucide.json` 同类 `Invalid URL`                                                                                    |
 - **为什么以前能跑**：`ai-rag-api` 引入 nitro v3 beta 之前，提升层 h3 恰好是 v1，裸导入"意外一致"——这是典型的**隐性依赖运气**。
 - **修复**：根 `package.json` 的 `pnpm.packageExtensions` 为四个包逐包注入 `h3: 1.15.11` 声明。选 packageExtensions 而非全局 override：后者会破坏 `ai-rag-api` 真正需要的 h3 v2。
 - **排雷方法**：放弃"报一个错修一个包"，写脚本扫描 `.pnpm` 内 `@nuxt/*`、`@nuxtjs/*` 作用域全部包，找出所有「未声明 h3 但代码 `from "h3"`」的组合，一次收敛。
@@ -140,16 +140,16 @@ safe-delete shim 的 genie-trash 失败会输出 fail-closed stderr，但实际�
 
 ## 6. 修复清单（文件级）
 
-| 文件                                                                                       | 改动                                                                                                                                       | 提交      |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | --------- |
-| `package.json`（根）                                                                       | `pnpm.packageExtensions` 5 项注入 h3@1.15.11、`overrides` 固定 nuxt-og-image 5.1.9、`patchedDependencies` 登记 fork 补丁                   | `5e5fda1` |
-| `patches/@ztl-uwu__nuxt-content@2.13.9.patch`                                              | 新增：修正 fork 硬编码的 optimizeDeps 旧前缀                                                                                               | `5e5fda1` |
-| `packages/ai-vue-doc/plugins/ai-vue.ts → ai-vue.client.ts`                                 | rename：客户端专属插件，规避 SSR DOM API 崩溃                                                                                              | `c7980d8` |
-| `packages/ai-vue-doc/nuxt.config.ts`                                                       | `vite.optimizeDeps.include`（element-plus + mermaid）；nitro win32 保持 `trace: false` 并注释文档化，非 win32 补 `traceInclude: ["sharp"]` | `c7980d8` |
-| `packages/ai-vue-doc/app.config.ts`                                                        | `header.logo` 指向 `/favicon.svg`（明暗共用）                                                                                              | `c7980d8` |
-| `packages/ai-vue-doc/components/content/AiChatBasicDemo.vue`                               | AiChat 改 `defineAsyncComponent` 客户端懒加载                                                                                              | `c7980d8` |
-| `packages/ai-vue-doc/package.json`                                                         | build 脚本固化 `cross-env NODE_OPTIONS=--max-old-space-size=8192`；devDeps +`cross-env`、+`sharp@0.33.5`                                   | `c3db7bf` |
-| `.agents/skills/record-bug-fix-memory/2026-09-05-ai-vue-doc-local-dev-fix.md` + `SKILL.md` | 事故案例沉淀（12 条经验 + 索引）                                                                                                           | `a4d60fb` |
+| 文件                                                                                 | 改动                                                                                                                                       | 提交      |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | --------- |
+| `package.json`（根）                                                                 | `pnpm.packageExtensions` 5 项注入 h3@1.15.11、`overrides` 固定 nuxt-og-image 5.1.9、`patchedDependencies` 登记 fork 补丁                   | `5e5fda1` |
+| `patches/@ztl-uwu__nuxt-content@2.13.9.patch`                                        | 新增：修正 fork 硬编码的 optimizeDeps 旧前缀                                                                                               | `5e5fda1` |
+| `packages/ai-vue-doc/plugins/ai-vue.ts → ai-vue.client.ts`                           | rename：客户端专属插件，规避 SSR DOM API 崩溃                                                                                              | `c7980d8` |
+| `packages/ai-vue-doc/nuxt.config.ts`                                                 | `vite.optimizeDeps.include`（element-plus + mermaid）；nitro win32 保持 `trace: false` 并注释文档化，非 win32 补 `traceInclude: ["sharp"]` | `c7980d8` |
+| `packages/ai-vue-doc/app.config.ts`                                                  | `header.logo` 指向 `/favicon.svg`（明暗共用）                                                                                              | `c7980d8` |
+| `packages/ai-vue-doc/components/content/AiChatBasicDemo.vue`                         | AiChat 改 `defineAsyncComponent` 客户端懒加载                                                                                              | `c7980d8` |
+| `packages/ai-vue-doc/package.json`                                                   | build 脚本固化 `cross-env NODE_OPTIONS=--max-old-space-size=8192`；devDeps +`cross-env`、+`sharp@0.33.5`                                   | `c3db7bf` |
+| `docs/incidents/2026-09-05-ai-vue-doc-local-dev-fix.md` + `docs/incidents/README.md` | 事故案例沉淀（12 条经验 + 索引）                                                                                                           | `a4d60fb` |
 
 全部通过 pre-commit（lint-staged）、commit-msg（commitlint）钩子，未使用 `--no-verify`。
 
@@ -173,7 +173,7 @@ safe-delete shim 的 genie-trash 失败会输出 fail-closed stderr，但实际�
 ## 8. 知识沉淀
 
 - **memorix**：obs #5881（dev 四层修复）、#5885（sharp 警告根因 + logo 陷阱修正）、#5886（shim 拦截 pnpm add）、#5887（fork patch）、#5888（AiChat defineAsyncComponent + build/dev 冲突）。
-- **案例文件**：`.agents/skills/record-bug-fix-memory/2026-09-05-ai-vue-doc-local-dev-fix.md`（12 条经验）。
+- **案例文件**：`docs/incidents/2026-09-05-ai-vue-doc-local-dev-fix.md`（12 条经验）。
 - **技能升级**：`init-shadcn-docs-nuxt` 事故记忆 14 → 20 条，版本 1.3.0 → 1.4.0（ai-plugins 源与 WorkBuddy 副本已对齐）；`nitro-api-development` 经评估**不升级**——本次 nitro 知识点属 Nuxt 内嵌 Nitro 构建层，写入会污染其"独立 API 编写"的范围。
 - **工作日志**：`.workbuddy/memory/2026-09-05.md` 续 1-7 段。
 

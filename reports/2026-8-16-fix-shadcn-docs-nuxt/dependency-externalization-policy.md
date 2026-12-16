@@ -212,7 +212,7 @@ final Nitro build OOM？
 - [`experiments/e5-minimal-heap-headroom.md`](./experiments/e5-minimal-heap-headroom.md)
 - [`experiments/e6-runtime-output-package-alias.md`](./experiments/e6-runtime-output-package-alias.md)
 - [`next-steps/r05-production-bundling-regression-guard.md`](./next-steps/r05-production-bundling-regression-guard.md)
-- `.agents/skills/record-bug-fix-memory/2026-08-18-nitro-pnpm-alias-tracing.md`
+- `docs/incidents/2026-08-18-nitro-pnpm-alias-tracing.md`
 
 ## 14. 最终原则
 

@@ -19,4 +19,4 @@ VitePress 文档站与 Nitro RAG API monorepo。根 `CLAUDE.md`、`GEMINI.md` �
 ## 配置、钩子与复盘
 
 - [钩子保护](.agents/references/project-operations.md#配置与钩子)不可放宽。禁止在 post-commit 无条件 `git restore --worktree`；真实未提交改动必须跳过，仅可修复已提交文件的 CRLF/LF 幽灵差异。
-- 修复后或用户要求复盘时走[事故记录技能](.agents/skills/record-bug-fix-memory/SKILL.md)。按要求写报告到 `docs/reports/YYYY-MM-DD-英文短横线名.md`，中文一级标题带日期，开头注明 Agent 和模型、日志块标 `log`。
+- 已解决问题见 [事故索引](docs/incidents/README.md)。新增复盘用全局 `record-bug-fix-memory` 技能记录。按要求写报告到 `docs/reports/YYYY-MM-DD-英文短横线名.md`，中文一级标题带日期，开头注明 Agent 和模型、日志块标 `log`。

@@ -179,8 +179,8 @@ CI 的真实 HTTP smoke 是本轮最重要的长期测试升级之一。
 
 - [`dependency-externalization-policy.md`](./dependency-externalization-policy.md)：`noExternal` / `inline` 专项边界。
 - [`complex-dependency-troubleshooting-methodology.md`](./complex-dependency-troubleshooting-methodology.md)：复杂依赖、证据采集、临时工具退役通用方法。
-- `.agents/skills/record-bug-fix-memory/2026-08-18-nitro-pnpm-alias-tracing.md`：standalone alias 事故经验。
-- `.agents/skills/record-bug-fix-memory/2026-08-20-temporary-build-wrapper-diagnostics-retirement.md`：临时 wrapper 与错误取证退役经验。
+- `docs/incidents/2026-08-18-nitro-pnpm-alias-tracing.md`：standalone alias 事故经验。
+- `docs/incidents/2026-08-20-temporary-build-wrapper-diagnostics-retirement.md`：临时 wrapper 与错误取证退役经验。
 
 ### 后续技术加固
 
