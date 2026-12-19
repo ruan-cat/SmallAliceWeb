@@ -30,7 +30,7 @@ pnpm exec bumpp --dry-run --release patch --yes
 
 ## 3. 关键误导点
 
-- **技能文档本身就是雷**：`init-release-base-relizy-and-bumpp` 的验收分支把 `bumpp --dry-run --release patch` 写成"只读 dry-run"，但 bumpp 从未提供该 flag。文档里同时把 `relizy-runner release --dry-run ...` 与它并列，`relizy-runner` 的 `--dry-run` 是真实存在的，这种并列制造了"bumpp 也一样安全"的错误类推。
+- **技能文档本身就是雷**：`init-release-base-relizy-and-bumpp` 的验收分支把 `bumpp --dry-run --release patch` 写成"只读 dry-run"，但 bumpp 从未提供该 flag。文档里同时把 `relizy-runner release --dry-run ...` 与它并列，`relizy-runner` 的 `--dry-run` 是真实存在的，这种并列制造了 "bumpp 也一样安全"的错误类推。
 - **"命令名里带 dry 就等于只读"是错误假设**：任何声称 dry-run 的命令，执行 `--help` 核查 flag 是否存在，成本 3 秒；我在造成后果之后才跑了 `--help`。
 - **共享工作树未被察觉**：会话开始时工作树只有 `M prompts/01.prompts.md`，执行期间并发出现他人对 `docs/CHANGELOG.md`、`packages/ai-vitepress-plugins/**`、`packages/ai-vue/**` 的修改与陌生截图。`bumpp` 默认提交**全部已跟踪改动**，因此把这些并发工作和用户自己的 `prompts/01.prompts.md` 一起打包进了发布提交。
 
@@ -62,4 +62,4 @@ gh run list --workflow release.yaml  最新记录仍为 2026-10-31（发版工�
 1. `pnpm exec bumpp --help` 核实意图所用 flag 真实存在，bumpp 无只读模式，禁止用它做校验。
 2. 未经授权不得 `git commit` / `git push` / 打 tag；本仓库 `AGENTS.md` 与用户当轮裁决均把提交列为禁止项。
 3. 运行会提交"全部已跟踪改动"的命令前，先 `git status --porcelain` 比对会话基线，出现他人文件即停机。
-4. 引用第三方技能文档里的"dry-run"命令时，把"该 flag 是否存在"列为前置验证项，而不是信任文档表述。
+4. 引用第三方技能文档里的 "dry-run" 命令时，把"该 flag 是否存在"列为前置验证项，而不是信任文档表述。

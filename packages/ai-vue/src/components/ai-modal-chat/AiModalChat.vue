@@ -66,12 +66,7 @@ defineExpose({ open, close, toggle: () => (isOpen.value = !isOpen.value) });
 			{{ triggerLabel }}
 		</button>
 		<transition name="ai-modal-fade">
-			<div
-				v-if="isOpen"
-				class="ai-modal-chat__overlay"
-				role="presentation"
-				@click.self="close"
-			>
+			<div v-if="isOpen" class="ai-modal-chat__overlay" role="presentation" @click.self="close">
 				<div
 					id="ai-modal-chat-dialog"
 					class="ai-modal-chat__dialog"

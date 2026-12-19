@@ -240,7 +240,7 @@ Hybrid Search：BM25 + 向量并行检索 → RRF 融合（k=60）
 
 - **类型**：GOTCHA（gotcha）
 - **创建时间**：2026-07-31T14:25:54.580Z
-- **Topic**：discovery/windows-neonctl-一次性命令-cpu-自旋与官方-neon-替代规范 | Rev: 3
+- **Topic**：discovery/windows-neonctl- 一次性命令 -cpu- 自旋与官方 -neon- 替代规范 | Rev: 3
 
 Windows 上 neonctl@2.30.1 的一次性命令（包括 dist/cli.js --help）可形成 cmd.exe -> node.exe 的无端口 CPU 自旋，不能作为可重试的普通超时。项目不修复或回退到 neonctl，而是严格禁止其进入可执行入口；需操作 Neon 时仅使用用户已安装、认证且明确授权的官方 neon CLI。最终守卫实现为 TypeScript：scripts/guard-neon-cli.ts 使用 std-env 的 isWindows；Windows 扫描可执行配置并阻断 neonctl，非 Windows 平台快速退出。Turbo 将 //#neon:guard 设为根文档构建和类型检查任务的依赖，因此不再以根 package.json 的 && 串联调度。
 

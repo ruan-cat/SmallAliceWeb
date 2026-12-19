@@ -5,9 +5,7 @@ import {
 	type RetrievalMetricsInput,
 } from "../server/evaluation/retrieval-metrics";
 
-function input(
-	overrides: Partial<RetrievalMetricsInput> = {},
-): RetrievalMetricsInput {
+function input(overrides: Partial<RetrievalMetricsInput> = {}): RetrievalMetricsInput {
 	return {
 		candidateIds: ["a", "b", "c"],
 		finalIds: ["b", "a"],

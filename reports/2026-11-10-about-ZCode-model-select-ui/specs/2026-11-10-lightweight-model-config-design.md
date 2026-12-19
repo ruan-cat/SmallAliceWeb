@@ -84,7 +84,7 @@ SmallAliceWeb 挂件当前的大模型配置写死在 `packages/ai-rag-api/src/l
 | 7   | 测试连接端点不落库，直接吃表单当前值（含未保存 key）探测                                                                                  | deepseek `discoverModels` 语义，「添加前先测」体验最佳                                              |
 | 8   | 写接口不做任何鉴权与用户隔离                                                                                                              | 用户拍板 D1（2026-11-11）：公网站点 drill.ruan-cat.com 全公开，任何人可写 provider 与 key，故意设计 |
 | 9   | 推荐值在**创建时物化**进 `provider_models`（非读取时动态解析）                                                                            | 轻量版实现简单；规则集更新后已入库模型不重算（已知取舍，后续版本可改动态解析）                      |
-| 10  | 规则集**自维护精简版**：只搬 `modelRules` + `modelApiRules` 两类 + 万能兜底，不搬 templateModel/builtinProviderModel 规则与 z.ai 模板体系 | 无模板体系需求；`providerSiteRules`（model+协议+baseUrl 三维匹配）后续按需再加                      |
+| 10  | 规则集**自维护精简版**：只搬 `modelRules` + `modelApiRules` 两类 + 万能兜底，不搬 templateModel/builtinProviderModel 规则与 z.ai 模板体系 | 无模板体系需求；`providerSiteRules`（model+ 协议 +baseUrl 三维匹配）后续按需再加                    |
 | 11  | **不搬**受限 CEL 解释器：思考档位映射用结构化 `reasoningLevels` 数组表达                                                                  | 规则文件不写 map DSL 表达式；约 700 行解释器的复杂度轻量版不需要                                    |
 
 ## 五、数据模型（Neon 两表；2026-11-11 修订：三表简化为两表）

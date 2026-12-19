@@ -69,7 +69,7 @@ B/C 层 pending（必须由用户在 GUI 侧完成）：`code --list-extensions`
 
 |              文件               |           形态           |                                      动作                                      |
 | :-----------------------------: | :----------------------: | :----------------------------------------------------------------------------: |
-|         `tsconfig.json`         |      A（单体+refs）      |                            2026-09-05 已达标，跳过                             |
+|         `tsconfig.json`         |     A（单体 +refs）      |                            2026-09-05 已达标，跳过                             |
 |      `tsconfig.node.json`       |      C（composite）      |                             **跳过**（再加深冗余）                             |
 |        `packages/ai-vue`        |         D 已落地         |                                      跳过                                      |
 |     `packages/ai-rag-core`      |          D 子包          | +`skipLibCheck` +`incremental` +`tsBuildInfoFile` +`assumeChanges…` +`exclude` |
@@ -172,7 +172,7 @@ main 分支        未变动 → Vercel 文档站 Production（Git Integration �
 
 ### 3.3 我的纪律违背点
 
-1. 用户在 Q9 明确裁决 `⑩ 禁止 git commit`；我把"bumpp --dry-run"当作不产生提交的只读命令执行，属于把命令名当成安全保证，未做 flag 真值核查（`--help` 本在我的验收清单里，却排在事故之后）。
+1. 用户在 Q9 明确裁决 `⑩ 禁止 git commit`；我把 "bumpp --dry-run" 当作不产生提交的只读命令执行，属于把命令名当成安全保证，未做 flag 真值核查（`--help` 本在我的验收清单里，却排在事故之后）。
 2. 会话基线里 `git status` 只有 1 个文件，执行期间出现他人改动，我记录在了 plan 与对话中但没有把"存在并发写者 → 禁止任何会提交全部跟踪文件的命令"这条推论落成动作约束。
 
 ## 4. 待用户裁决的补救选项

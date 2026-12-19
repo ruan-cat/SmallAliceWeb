@@ -97,15 +97,19 @@ On a valid warm resume, only check that all six files exist and are non-empty �
 **IMPORTANT: Run the CLI on demand with `npx --yes @superdesign/cli@latest`. Start every session with the bare command — it IS the preflight.**
 
 1. Preflight once:
+
    ```
    npx --yes @superdesign/cli@latest
    ```
+
    The bare command verifies everything in one shot: that the CLI runs at all, an `auth:` status line (`authenticated as team "…"` vs `not authenticated — run superdesign login`), and a list of recent projects. On a valid warm resume, use the saved `projectId`/`activeDraftId` directly. Otherwise read the recent-project list when deciding whether to reuse an existing project or `create-project`; `fetch-design-nodes --project-id <id>` is the fallback for recovering draft ids when durable resume state is unavailable or rejected.
 
 2. If the `auth:` line says not authenticated, run login NOW, before any real command:
+
    ```
    npx --yes @superdesign/cli@latest login
    ```
+
    Wait for login to complete successfully before proceeding.
 
 3. Run the intended commands with the same `npx --yes @superdesign/cli@latest` prefix. A session can still expire mid-flow — handle a later auth/login error per the failure block below.

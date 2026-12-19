@@ -51,10 +51,7 @@ export function chunkMarkdown(
 	options: Partial<MarkdownChunkOptions> = {},
 ): MarkdownChunk[] {
 	const settings = { ...defaultOptions, ...options };
-	const root = unified()
-		.use(remarkParse)
-		.use(remarkGfm)
-		.parse(markdown) as MdastNode;
+	const root = unified().use(remarkParse).use(remarkGfm).parse(markdown) as MdastNode;
 	const chunks: Omit<MarkdownChunk, "chunkIndex">[] = [];
 	const headingPath: string[] = [];
 	let headingIndex = -1;
@@ -68,18 +65,11 @@ export function chunkMarkdown(
 		let pending: ProseBlock[] = [];
 		const flushPending = () => {
 			if (pending.length === 0) return;
-			appendProseChunks(
-				chunks,
-				pending,
-				sourcePath,
-				headingPath,
-				currentHeadingIndex,
-				settings,
-			);
+			appendProseChunks(chunks, pending, sourcePath, headingPath, currentHeadingIndex, settings);
 			pending = [];
 		};
 
-		for (let index = 0; index < blocks.length; ) {
+		for (let index = 0; index < blocks.length;) {
 			const block = blocks[index];
 			const next = blocks[index + 1];
 			if (next && isFaqPair(block.content, next.content)) {
@@ -105,15 +95,8 @@ export function chunkMarkdown(
 			flushProse();
 			headingIndex += 1;
 			currentHeadingIndex = headingIndex;
-			const parentPath = headingPath
-				.slice(0, node.depth - 1)
-				.filter((heading) => heading !== undefined);
-			headingPath.splice(
-				0,
-				headingPath.length,
-				...parentPath,
-				nodeText(node).trim(),
-			);
+			const parentPath = headingPath.slice(0, node.depth - 1).filter((heading) => heading !== undefined);
+			headingPath.splice(0, headingPath.length, ...parentPath, nodeText(node).trim());
 			continue;
 		}
 
@@ -135,12 +118,7 @@ export function chunkMarkdown(
 			flushProse();
 			const language = node.lang?.trim() ?? "";
 			chunks.push({
-				...createMetadata(
-					sourcePath,
-					headingPath,
-					currentHeadingIndex,
-					new Set(),
-				),
+				...createMetadata(sourcePath, headingPath, currentHeadingIndex, new Set()),
 				content: `\`\`\`${language}\n${node.value ?? ""}\n\`\`\``,
 				chunkKind: "code",
 			});
@@ -150,8 +128,7 @@ export function chunkMarkdown(
 		if (node.type === "paragraph") {
 			const text = nodeText(node).trim();
 			const urls = imageUrls(node);
-			if (text || urls.length > 0)
-				prose.push({ content: text, imageUrls: urls });
+			if (text || urls.length > 0) prose.push({ content: text, imageUrls: urls });
 		}
 	}
 
@@ -194,19 +171,14 @@ function appendProseChunks(
 		.join("\n\n");
 	const urls = new Set(blocks.flatMap((block) => block.imageUrls));
 	const metadata = createMetadata(sourcePath, headingPath, headingIndex, urls);
-	for (const part of content
-		? splitProseContent(content, settings.targetTokens, settings.overlapTokens)
-		: [""]) {
+	for (const part of content ? splitProseContent(content, settings.targetTokens, settings.overlapTokens) : [""]) {
 		chunks.push({ ...metadata, content: part, chunkKind: "prose" });
 	}
 }
 
 /** 判断相邻段落是否构成 FAQ 问答原子单元。 */
 function isFaqPair(question: string, answer: string): boolean {
-	return (
-		/^(?:问题|question|q)\s*[:：]/i.test(question) &&
-		/^(?:答案|answer|a)\s*[:：]/i.test(answer)
-	);
+	return /^(?:问题|question|q)\s*[:：]/i.test(question) && /^(?:答案|answer|a)\s*[:：]/i.test(answer);
 }
 
 /** 将 GFM 表格以保留表头的连续行组转为 table chunk。 */
@@ -224,12 +196,7 @@ function appendTableChunks(
 	const header = renderTableRow(rows[0]);
 	const divider = `| ${Array.from({ length: rows[0].children?.length ?? 1 }, () => "---").join(" | ")} |`;
 	const body = rows.slice(1);
-	const metadata = createMetadata(
-		sourcePath,
-		headingPath,
-		headingIndex,
-		new Set(imageUrls(table)),
-	);
+	const metadata = createMetadata(sourcePath, headingPath, headingIndex, new Set(imageUrls(table)));
 	const groupSize = Math.max(1, tableRowsPerChunk);
 	if (body.length === 0) {
 		chunks.push({
@@ -244,15 +211,7 @@ function appendTableChunks(
 
 	for (let start = 0; start < body.length; start += groupSize) {
 		const group = body.slice(start, start + groupSize);
-		appendTableGroup(
-			chunks,
-			metadata,
-			header,
-			divider,
-			group,
-			start,
-			targetTokens,
-		);
+		appendTableGroup(chunks, metadata, header, divider, group, start, targetTokens);
 	}
 }
 
@@ -269,24 +228,8 @@ function appendTableGroup(
 	const content = [header, divider, ...rows.map(renderTableRow)].join("\n");
 	if (rows.length > 1 && approximateTokenCount(content) > targetTokens) {
 		const middle = Math.ceil(rows.length / 2);
-		appendTableGroup(
-			chunks,
-			metadata,
-			header,
-			divider,
-			rows.slice(0, middle),
-			rowStart,
-			targetTokens,
-		);
-		appendTableGroup(
-			chunks,
-			metadata,
-			header,
-			divider,
-			rows.slice(middle),
-			rowStart + middle,
-			targetTokens,
-		);
+		appendTableGroup(chunks, metadata, header, divider, rows.slice(0, middle), rowStart, targetTokens);
+		appendTableGroup(chunks, metadata, header, divider, rows.slice(middle), rowStart + middle, targetTokens);
 		return;
 	}
 
@@ -323,15 +266,11 @@ function nodeText(node: MdastNode): string {
 }
 
 /** 仅在文本超过 token 目标时按句子边界切分，并在相邻块间保留重叠。 */
-function splitProseContent(
-	content: string,
-	targetTokens: number,
-	overlapTokens: number,
-): string[] {
+function splitProseContent(content: string, targetTokens: number, overlapTokens: number): string[] {
 	const tokens = tokenize(content);
 	if (tokens.length <= targetTokens) return [content.trim()];
 	const result: string[] = [];
-	for (let start = 0; start < tokens.length; ) {
+	for (let start = 0; start < tokens.length;) {
 		const maxEnd = Math.min(start + targetTokens, tokens.length);
 		const end = chooseSentenceEnd(tokens, start, maxEnd);
 		const startOffset = tokens[start].index ?? 0;
@@ -345,11 +284,7 @@ function splitProseContent(
 	return result;
 }
 
-function chooseSentenceEnd(
-	tokens: RegExpMatchArray[],
-	start: number,
-	maxEnd: number,
-): number {
+function chooseSentenceEnd(tokens: RegExpMatchArray[], start: number, maxEnd: number): number {
 	if (maxEnd === tokens.length) return maxEnd;
 	for (let index = maxEnd; index > start + 1; index -= 1) {
 		if (isSentenceEnd(tokens[index - 1][0])) return index;
@@ -357,11 +292,7 @@ function chooseSentenceEnd(
 	return maxEnd;
 }
 
-function chooseSentenceStart(
-	tokens: RegExpMatchArray[],
-	desiredStart: number,
-	end: number,
-): number {
+function chooseSentenceStart(tokens: RegExpMatchArray[], desiredStart: number, end: number): number {
 	for (let index = desiredStart; index < end; index += 1) {
 		if (isSentenceEnd(tokens[index - 1][0])) return index;
 	}

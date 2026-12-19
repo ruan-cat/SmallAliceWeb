@@ -31,7 +31,7 @@
 - [x] [新增] `openspec/changes/handle-x-emf-img/evidence/YYYY-MM-DD-local-pipeline.md` - 本地管线级验证证据：**直接跑 `pnpm run build:doc-in-vercel`（tsx 直跑，禁用 `pnpm run build`——turbo inputs 不含 drill-docx 可能命中缓存跳过转换）**，核对 `docs/docx/**/*.md` 中原占位图位置变为 `.png` 扩展名的相对链接、EMF 转换成功/失败计数输出正确、构建无中断、序号空洞属预期，记录命令与输出摘要
 - [x] [新增] `openspec/changes/handle-x-emf-img/evidence/YYYY-MM-DD-vercel-build.md` - Vercel 容器级验证证据：走 `pnpm run deploy-vercel`（docs 项目 `small-alice-web-odse`）或 Git 集成触发真实构建（**不得使用 `.vercel/project.json` 当前凭据——其指向 nitro API 项目**），核对构建日志含 EMF 转换统计、中文字体渲染无豆腐块、无系统依赖缺失报错、构建时长与内存增长可接受，记录部署 URL 与日志摘要
 - [x] [新增] `openspec/changes/handle-x-emf-img/evidence/YYYY-MM-DD-visual-check.md` - 目视对比证据：抽取至少 5 张转换后 PNG 与 Word 原图对比（样本注明来源，本地 drill-docx 与 GitHub 仓库样本可能不一致），记录文字（重点中文）、图表、颜色三类要素的渲染质量结论与遗留瑕疵清单
-- [x] [新增] `openspec/changes/handle-x-emf-img/evidence/YYYY-MM-DD-ci-check.md` - CI 自检证据：任务合入 dev 后核对 `.github/workflows/ci.yaml` 的 ubuntu 构建日志（该 CI 完整执行 clone+docx 转换+vitepress+Nuxt 冒烟，`NODE_OPTIONS` 为 5120MB），记录构建时长、内存表现与 `图片处理失败` 条目数量
+- [x] [新增] `openspec/changes/handle-x-emf-img/evidence/YYYY-MM-DD-ci-check.md` - CI 自检证据：任务合入 dev 后核对 `.github/workflows/ci.yaml` 的 ubuntu 构建日志（该 CI 完整执行 clone+docx 转换 +vitepress+Nuxt 冒烟，`NODE_OPTIONS` 为 5120MB），记录构建时长、内存表现与 `图片处理失败` 条目数量
 
 ## 收尾门禁
 

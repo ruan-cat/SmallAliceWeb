@@ -29,7 +29,7 @@
 - 不建 CI 评估门禁（知识源 gitignored、CI 扫 0 文件，gotcha #5955；方案 C 边界）。
 - 不引入 PGroonga/OpenSearch。
 - 不更换 embedding 模型（bge-m3/1024 维为现状基线，`cloudflare-embedding.ts:1-2`）。
-- 生成侧 LLM-as-Judge 指标 **纳入本期**（2026-11-29 用户授权修订，见 proposal 决策 5.4）：仅消费 gold-set 已预留字段、只做确定性+LLM 混合评分、缺省只读，不进 CI。
+- 生成侧 LLM-as-Judge 指标 **纳入本期**（2026-11-29 用户授权修订，见 proposal 决策 5.4）：仅消费 gold-set 已预留字段、只做确定性 +LLM 混合评分、缺省只读，不进 CI。
 
 ## 3. Decisions
 
@@ -51,7 +51,7 @@
 
 **决策**：
 
-- 配置化：top*k / scoreThreshold 接入 `rag-runtime.ts` 配置体系，env 命名对齐仓库既有 `NITRO*_`与`plugins/rag.ts:11-23`的`envFieldMap`（`NITRO*CHAT_TOP_K`、`NITRO_SCORE_THRESHOLD`；**执行期纠偏 2026-11-28**：原设计写 `RAG*_`与仓库实际约定不符——Worker 只通过`envFieldMap`抬升`NITRO*\*`，`RAG*_`在 Worker 上读不到；代码按`NITRO\__`落地）。缺省 top_k=5（现状`chat.ts:146`）、threshold 关闭。
+- 配置化：top*k / scoreThreshold 接入 `rag-runtime.ts` 配置体系，env 命名对齐仓库既有 `NITRO*_` 与 `plugins/rag.ts:11-23` 的 `envFieldMap`（`NITRO*CHAT_TOP_K`、`NITRO_SCORE_THRESHOLD`；**执行期纠偏 2026-11-28**：原设计写 `RAG*_` 与仓库实际约定不符——Worker 只通过 `envFieldMap` 抬升 `NITRO*\*`，`RAG*_` 在 Worker 上读不到；代码按 `NITRO\__` 落地）。缺省 top_k=5（现状 `chat.ts:146`）、threshold 关闭。
 - 请求级覆盖：`/v1/chat` 与 `/v1/search` 支持 body.topK / body.scoreThreshold，服务端 clamp（topK ∈ [1,20]、threshold ∈ [0,1]）；现状 retrieve 仅 `{limit}` 参数（`chat.ts:56`）。
 - 阈值拒答路径：RRF 已产分数（`rrf.ts:13-59`），score < τ 的候选被过滤，全部低于 τ 时返回空并触发显式拒答文案；拒答在流式响应下以同样语义成立。
 - sourcePath 进入模型上下文：Prompt 参考资料由纯 content 数组（`chat.ts:153`）改为带来源标注的形态（如 `[N] (sourcePath) content`），使「来源错误标注」类幻觉可检测。

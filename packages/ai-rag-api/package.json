@@ -4,9 +4,6 @@
 	"private": true,
 	"homepage": "https://smallalice-docs-ai-nitro-api.ruan-cat.com/",
 	"type": "module",
-	"engines": {
-		"node": ">=24.24.0"
-	},
 	"scripts": {
 		"predev": "pnpm --filter @ruan-cat-drill-doc/ai-rag-core build",
 		"dev": "nitro dev",
@@ -44,5 +41,8 @@
 		"promptfoo": "^0.126.0",
 		"typescript": "5.9.3",
 		"vitest": "^5.1.2"
+	},
+	"engines": {
+		"node": ">=24.24.0"
 	}
 }

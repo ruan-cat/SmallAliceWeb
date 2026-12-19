@@ -10,11 +10,10 @@ vi.mock("vue-element-plus-x", async () => {
 		props: { content: { type: String, default: "" }, placement: { type: String, default: "start" } },
 		setup(props, { slots }) {
 			return () =>
-				vh(
-					"article",
-					{ "data-library-component": "Bubble", "data-placement": props.placement },
-					[vh("div", { class: "bubble-content" }, slots.content?.()), vh("footer", { class: "bubble-footer" }, slots.footer?.())],
-				);
+				vh("article", { "data-library-component": "Bubble", "data-placement": props.placement }, [
+					vh("div", { class: "bubble-content" }, slots.content?.()),
+					vh("footer", { class: "bubble-footer" }, slots.footer?.()),
+				]);
 		},
 	});
 

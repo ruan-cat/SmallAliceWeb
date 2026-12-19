@@ -3,9 +3,6 @@
 	"version": "1.0.0",
 	"private": true,
 	"type": "module",
-	"engines": {
-		"node": ">=24.24.0"
-	},
 	"scripts": {
 		"test": "vitest run --exclude tests/emf-audit-corpus.test.ts",
 		"test:audit-corpus": "vitest run tests/emf-audit-corpus.test.ts"
@@ -14,5 +11,8 @@
 		"@napi-rs/canvas": "^1.0.7",
 		"emf-converter": "2.0.2",
 		"vitest": "^5.1.2"
+	},
+	"engines": {
+		"node": ">=24.24.0"
 	}
 }

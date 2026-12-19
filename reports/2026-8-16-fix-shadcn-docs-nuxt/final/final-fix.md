@@ -89,17 +89,17 @@ ERR_MODULE_NOT_FOUND: Cannot find package '@popperjs/core'
 
 ## 5. 明确拒绝的方案
 
-| 方案 | 结果 | 结论 |
-| --- | --- | --- |
-| Linux `externals.trace=false` | ❌ | 不采用 |
-| legacy externals | ❌ | 不采用 |
-| server sourcemap off | ❌ | 不采用 |
-| treeshake off | ❌ | 不采用 |
-| 8/12/16 GiB 作为默认解 | 只能控制症状 | 不采用 |
-| inline Element Plus | 5120 build OOM | 不采用 |
-| `traceOpts.traceAlias` | build ✅ / runtime ❌ | 不采用 |
-| global `nodeLinker: hoisted` | 5120 OOM | 不采用 |
-| targeted public hoist | build/runtime ✅ | 仅 fallback |
+| 方案                          | 结果                  | 结论        |
+| ----------------------------- | --------------------- | ----------- |
+| Linux `externals.trace=false` | ❌                    | 不采用      |
+| legacy externals              | ❌                    | 不采用      |
+| server sourcemap off          | ❌                    | 不采用      |
+| treeshake off                 | ❌                    | 不采用      |
+| 8/12/16 GiB 作为默认解        | 只能控制症状          | 不采用      |
+| inline Element Plus           | 5120 build OOM        | 不采用      |
+| `traceOpts.traceAlias`        | build ✅ / runtime ❌ | 不采用      |
+| global `nodeLinker: hoisted`  | 5120 OOM              | 不采用      |
+| targeted public hoist         | build/runtime ✅      | 仅 fallback |
 
 ## 6. CI 的长期验收升级
 

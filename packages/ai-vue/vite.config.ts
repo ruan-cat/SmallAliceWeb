@@ -10,8 +10,7 @@ export default defineConfig({
 				mount: "src/mount.ts",
 			},
 			formats: ["es", "cjs"],
-			fileName: (format, entryName) =>
-				format === "es" ? `${entryName}.js` : `${entryName}.cjs`,
+			fileName: (format, entryName) => (format === "es" ? `${entryName}.js` : `${entryName}.cjs`),
 			cssFileName: "style",
 		},
 		rollupOptions: {

@@ -6,14 +6,14 @@
 
 ## 测试环境
 
-| 项目          | 取值                                                                              |
-| :----------- | :-------------------------------------------------------------------------------- |
-| 浏览器内核      | Chromium（in-app Browser）                                                          |
-| 站点 URL      | http://localhost:8080/                                                            |
-| 渲染管线       | Shadow DOM（外层 DOM 不可见）                                                        |
-| 后端装配       | Nitro API dev **未启动**（DATABASE_URL 未配 + 无真实 OpenAI/Anthropic key）     |
-| 验证目标       | `GET /v1/models` 静态下发 `{models: [{id, label, model}]}` 不含 baseUrl/凭据（plan 16.3） |
-| 实施链路       | ai-rag-api `src/llm-config.ts` 加 label 字段 + `getRagLlmConfigById`；`server/routes/v1/models.get.ts` 新增静态下发路由 |
+| 项目       | 取值                                                                                                                    |
+| :--------- | :---------------------------------------------------------------------------------------------------------------------- |
+| 浏览器内核 | Chromium（in-app Browser）                                                                                              |
+| 站点 URL   | http://localhost:8080/                                                                                                  |
+| 渲染管线   | Shadow DOM（外层 DOM 不可见）                                                                                           |
+| 后端装配   | Nitro API dev **未启动**（DATABASE_URL 未配 + 无真实 OpenAI/Anthropic key）                                             |
+| 验证目标   | `GET /v1/models` 静态下发 `{models: [{id, label, model}]}` 不含 baseUrl/凭据（plan 16.3）                               |
+| 实施链路   | ai-rag-api `src/llm-config.ts` 加 label 字段 + `getRagLlmConfigById`；`server/routes/v1/models.get.ts` 新增静态下发路由 |
 
 ## 操作步骤
 
@@ -67,11 +67,11 @@ browser action=query kind=network status=["2xx", "4xx", "5xx"] resourceTypes=["f
 
 MS-1 的实际功能验证已通过 vitest 严格覆盖：
 
-| 用例文件                              | 用例数  | 关键断言                                                                                              |
-| :----------------------------------- | :---- | :----------------------------------------------------------------------------------------------------- |
-| `tests/llm-config.test.ts`            | 4 → 6 | label 字段正确（`Claude Sonnet 5` / `GPT-5.6 Luna`）；`getRagLlmConfigById` 合法 id 返回、未知 id 返回 undefined |
-| `tests/routes/models-http.test.ts`    | 4    | 端点 200 响应 + 两个条目 + 不含 baseUrl/apiKey + POST 形态独立                                            |
-| `tests/anthropic-chat.test.ts` 等 4 个 | 0 → 0 | typecheck 补 label 后通过；既有用例无回归                                                                |
+| 用例文件                               | 用例数 | 关键断言                                                                                                         |
+| :------------------------------------- | :----- | :--------------------------------------------------------------------------------------------------------------- |
+| `tests/llm-config.test.ts`             | 4 → 6  | label 字段正确（`Claude Sonnet 5` / `GPT-5.6 Luna`）；`getRagLlmConfigById` 合法 id 返回、未知 id 返回 undefined |
+| `tests/routes/models-http.test.ts`     | 4      | 端点 200 响应 + 两个条目 + 不含 baseUrl/apiKey + POST 形态独立                                                   |
+| `tests/anthropic-chat.test.ts` 等 4 个 | 0 → 0  | typecheck 补 label 后通过；既有用例无回归                                                                        |
 
 **ai-rag-api 153/153 全绿零回归；vue-tsc + tsc --noEmit 0 错误。**
 
@@ -86,10 +86,10 @@ MS-1 的实际功能验证已通过 vitest 严格覆盖：
 
 ## 结论判定
 
-| 阶段项目       | 状态     | 说明                                                                |
-| :------------ | :------ | :------------------------------------------------------------------- |
-| 渲染层       | ✅ 通过 | dock 展开 + 控制台干净 + 资源全 200                                    |
-| /v1/models 端点契约 | ✅ 通过 | vitest 4 用例覆盖响应结构 / 条目数 / 无凭据 / 方法形态               |
-| 端到端联调    | ⚠️ 待联调补做 | Nitro dev 未起 + docs mock + ShadowRoot 三层依赖未到位——前端 MS-3/MS-4 接入后浏览器实测 |
+| 阶段项目            | 状态          | 说明                                                                                    |
+| :------------------ | :------------ | :-------------------------------------------------------------------------------------- |
+| 渲染层              | ✅ 通过       | dock 展开 + 控制台干净 + 资源全 200                                                     |
+| /v1/models 端点契约 | ✅ 通过       | vitest 4 用例覆盖响应结构 / 条目数 / 无凭据 / 方法形态                                  |
+| 端到端联调          | ⚠️ 待联调补做 | Nitro dev 未起 + docs mock + ShadowRoot 三层依赖未到位——前端 MS-3/MS-4 接入后浏览器实测 |
 
 **MS-1 阶段浏览器实测渲染层 ✅；后端契约 vitest 全绿；端到端交互 ⚠️ 留待 MS-3/MS-4 + Nitro API dev 联调补做。**

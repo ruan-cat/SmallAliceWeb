@@ -154,9 +154,7 @@ describe("P4 mountAiChat 函数式入口（子入口通用版本）", () => {
 	});
 
 	test("选择器找不到节点抛 Error", () => {
-		expect(() =>
-			mountAiChat("#not-exist-id", { component: AiChat, componentProps: {} }),
-		).toThrow(/Target not found/);
+		expect(() => mountAiChat("#not-exist-id", { component: AiChat, componentProps: {} })).toThrow(/Target not found/);
 	});
 
 	test("onChatEvent 回调被桥接到 componentProps.onChatEvent", async () => {

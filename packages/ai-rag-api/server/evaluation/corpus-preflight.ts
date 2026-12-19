@@ -1,8 +1,4 @@
-export type CorpusPreflightStatus =
-	| "ready"
-	| "corpus-missing"
-	| "corpus-stale"
-	| "embedding-missing";
+export type CorpusPreflightStatus = "ready" | "corpus-missing" | "corpus-stale" | "embedding-missing";
 
 export type CorpusPreflightRequest = {
 	sourcePath: string;
@@ -32,9 +28,7 @@ export type CorpusSnapshot = {
 	chunks: readonly CorpusChunkSnapshot[];
 };
 
-export type CorpusSnapshotProvider = (
-	sourcePath: string,
-) => Promise<CorpusSnapshot | null>;
+export type CorpusSnapshotProvider = (sourcePath: string) => Promise<CorpusSnapshot | null>;
 
 export type CorpusPreflightResult = {
 	sourcePath: string;
@@ -63,13 +57,11 @@ export async function preflightCorpus(
 		return result(request, "corpus-stale", "无法读取语料或同步状态");
 	}
 
-	if (!snapshot)
-		return result(request, "corpus-missing", "目标 sourcePath 不存在");
+	if (!snapshot) return result(request, "corpus-missing", "目标 sourcePath 不存在");
 	const base = {
 		sourcePath: request.sourcePath,
 		chunkCount: snapshot.chunks.length,
-		embeddingCount: snapshot.chunks.filter((chunk) => chunk.embeddingPresent)
-			.length,
+		embeddingCount: snapshot.chunks.filter((chunk) => chunk.embeddingPresent).length,
 		profileVersion: snapshot.profileVersion,
 		embeddingModel: snapshot.embeddingModel,
 		lastSyncedAt: snapshot.lastSyncedAt,
@@ -100,10 +92,7 @@ export async function preflightCorpus(
 			reason: "同步状态不可证明为 succeeded",
 		};
 	}
-	if (
-		request.contentHash &&
-		snapshot.contentHash.toLowerCase() !== request.contentHash.toLowerCase()
-	) {
+	if (request.contentHash && snapshot.contentHash.toLowerCase() !== request.contentHash.toLowerCase()) {
 		return {
 			...base,
 			status: "corpus-stale",
@@ -111,10 +100,7 @@ export async function preflightCorpus(
 			reason: "文档 contentHash 不匹配",
 		};
 	}
-	if (
-		snapshot.profileVersion !== request.profileVersion ||
-		snapshot.embeddingModel !== request.embeddingModel
-	) {
+	if (snapshot.profileVersion !== request.profileVersion || snapshot.embeddingModel !== request.embeddingModel) {
 		return {
 			...base,
 			status: "corpus-stale",
@@ -124,9 +110,7 @@ export async function preflightCorpus(
 	}
 	if (
 		snapshot.chunks.some(
-			(chunk) =>
-				chunk.profileVersion !== request.profileVersion ||
-				chunk.embeddingModel !== request.embeddingModel,
+			(chunk) => chunk.profileVersion !== request.profileVersion || chunk.embeddingModel !== request.embeddingModel,
 		)
 	) {
 		return {
@@ -146,14 +130,10 @@ export async function preflightCorpus(
 	}
 
 	const headingPathMatched = request.headingPath
-		? snapshot.chunks.some((chunk) =>
-				startsWithPath(chunk.headingPath, request.headingPath!),
-			)
+		? snapshot.chunks.some((chunk) => startsWithPath(chunk.headingPath, request.headingPath!))
 		: true;
 	const chunkIdsMatched = request.chunkIds
-		? request.chunkIds.every((id) =>
-				snapshot.chunks.some((chunk) => chunk.id === id),
-			)
+		? request.chunkIds.every((id) => snapshot.chunks.some((chunk) => chunk.id === id))
 		: true;
 	if (!headingPathMatched || !chunkIdsMatched) {
 		return {
@@ -162,9 +142,7 @@ export async function preflightCorpus(
 			eligibleForMetrics: false,
 			headingPathMatched,
 			chunkIdsMatched,
-			reason: !headingPathMatched
-				? "目标 headingPath 不存在"
-				: "目标 chunk ID 不存在",
+			reason: !headingPathMatched ? "目标 headingPath 不存在" : "目标 chunk ID 不存在",
 		};
 	}
 
@@ -180,21 +158,11 @@ export async function preflightCorpus(
 /** 与 preflightCorpus 同义的明确命名入口，便于评测 runner 语义化调用。 */
 export const runCorpusPreflight = preflightCorpus;
 
-function startsWithPath(
-	actual: readonly string[],
-	expected: readonly string[],
-): boolean {
-	return (
-		expected.length <= actual.length &&
-		expected.every((part, index) => actual[index] === part)
-	);
+function startsWithPath(actual: readonly string[], expected: readonly string[]): boolean {
+	return expected.length <= actual.length && expected.every((part, index) => actual[index] === part);
 }
 
-function result(
-	request: CorpusPreflightRequest,
-	status: CorpusPreflightStatus,
-	reason: string,
-): CorpusPreflightResult {
+function result(request: CorpusPreflightRequest, status: CorpusPreflightStatus, reason: string): CorpusPreflightResult {
 	return {
 		sourcePath: request.sourcePath,
 		status,

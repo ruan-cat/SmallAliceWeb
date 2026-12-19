@@ -6,14 +6,14 @@
 
 ## 测试环境
 
-| 项目          | 取值                                                                |
-| :----------- | :------------------------------------------------------------------ |
-| 浏览器内核      | Chromium（in-app Browser）                                           |
-| 站点 URL      | http://localhost:8080/                                              |
-| 渲染管线       | Shadow DOM（外层 DOM 不可见）                                        |
-| 后端装配       | mock 模式（useMockAiChat 内部假响应）                                |
-| 验证目标       | 文档页 A 提问「这个怎么配」回答针对当前页（plan 14.8 验收第一条）       |
-| 实施链路       | ai-vitepress-plugins collectPageContext → useKnowledgeChat getPageContext → prepareRequestBody 透传 → 后端 pageContextSchema 校验 → system prompt buildPageContextSegment 注入 |
+| 项目       | 取值                                                                                                                                                                           |
+| :--------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 浏览器内核 | Chromium（in-app Browser）                                                                                                                                                     |
+| 站点 URL   | http://localhost:8080/                                                                                                                                                         |
+| 渲染管线   | Shadow DOM（外层 DOM 不可见）                                                                                                                                                  |
+| 后端装配   | mock 模式（useMockAiChat 内部假响应）                                                                                                                                          |
+| 验证目标   | 文档页 A 提问「这个怎么配」回答针对当前页（plan 14.8 验收第一条）                                                                                                              |
+| 实施链路   | ai-vitepress-plugins collectPageContext → useKnowledgeChat getPageContext → prepareRequestBody 透传 → 后端 pageContextSchema 校验 → system prompt buildPageContextSegment 注入 |
 
 ## 操作步骤
 
@@ -69,34 +69,34 @@ browser action=query kind=network limit=20
 
 FC-1 的实际功能验证已通过 `tests/use-knowledge-chat-http.test.ts` 4 个用例覆盖：
 
-| 用例 ID            | 覆盖场景                                  | 关键断言                                                                       |
-| :---------------- | :---------------------------------------- | :------------------------------------------------------------------------------ |
-| FC-1 透传         | 合法 pageContext 透传到请求体             | request.body.pageContext === { pagePath, title }                              |
-| FC-1 未传         | 未传 getPageContext 时请求体不包含字段    | request.body 不含 pageContext key（向后兼容）                                  |
-| FC-1 重采         | getPageContext 每次 send 时重新调用        | 调用计数器 >= 1，pagePath 不缓存陈旧值                                         |
-| FC-1 undefined    | getPageContext 返回 undefined 时不发送字段 | request.body 不含 pageContext key（缺省降级）                                  |
+| 用例 ID        | 覆盖场景                                   | 关键断言                                         |
+| :------------- | :----------------------------------------- | :----------------------------------------------- |
+| FC-1 透传      | 合法 pageContext 透传到请求体              | request.body.pageContext === { pagePath, title } |
+| FC-1 未传      | 未传 getPageContext 时请求体不包含字段     | request.body 不含 pageContext key（向后兼容）    |
+| FC-1 重采      | getPageContext 每次 send 时重新调用        | 调用计数器 >= 1，pagePath 不缓存陈旧值           |
+| FC-1 undefined | getPageContext 返回 undefined 时不发送字段 | request.body 不含 pageContext key（缺省降级）    |
 
 **替代结论**：FC-1 浏览器实测受 mock 模式 + Nitro API dev 未启动双重屏障无法触达真实问答回链，但 vitest 单元层已通过 4 个用例完整覆盖 pageContext 透传路径：
 
 **完整链路验证**（跨包组合）：
 
-| 链路节点               | 状态     | 证据                                                                              |
-| :-------------------- | :------ | :------------------------------------------------------------------------------- |
-| ai-vitepress-plugins collectPageContext | ✅ 代码实施 + typecheck | `collectPageContext.ts` 单元代码 + ai-vitepress-plugins typecheck 0 错误           |
-| ai-vitepress-plugins useKnowledgeChat 接受 getPageContext | ✅ vitest | 4 个用例覆盖透传 / 未传 / 重采 / undefined                                  |
-| ai-rag-core pageContextSchema           | ✅ typecheck | page-context.ts 已存在，types 导出 PageContext                            |
-| ai-rag-api chatRequestSchema 增加 pageContext | ✅ vitest | chat.test.ts 3 个用例覆盖合法 / 非法 400 / 缺失降级                     |
-| ai-rag-api assembleChatContext + buildSystemPrompt | ✅ vitest | context-sources.test.ts 4 用例 + prompt-template.test.ts 5 用例               |
+| 链路节点                                                  | 状态                    | 证据                                                                     |
+| :-------------------------------------------------------- | :---------------------- | :----------------------------------------------------------------------- |
+| ai-vitepress-plugins collectPageContext                   | ✅ 代码实施 + typecheck | `collectPageContext.ts` 单元代码 + ai-vitepress-plugins typecheck 0 错误 |
+| ai-vitepress-plugins useKnowledgeChat 接受 getPageContext | ✅ vitest               | 4 个用例覆盖透传 / 未传 / 重采 / undefined                               |
+| ai-rag-core pageContextSchema                             | ✅ typecheck            | page-context.ts 已存在，types 导出 PageContext                           |
+| ai-rag-api chatRequestSchema 增加 pageContext             | ✅ vitest               | chat.test.ts 3 个用例覆盖合法 / 非法 400 / 缺失降级                      |
+| ai-rag-api assembleChatContext + buildSystemPrompt        | ✅ vitest               | context-sources.test.ts 4 用例 + prompt-template.test.ts 5 用例          |
 
 按 plan 21.4 集成纪律：vitest 跨包全链路覆盖完整；浏览器实测受 mock 模式限制留待 Nitro API dev 联调补做。
 
 ## 结论判定
 
-| 阶段项目       | 状态     | 说明                                                                    |
-| :------------ | :------ | :----------------------------------------------------------------------- |
-| 渲染层       | ✅ 通过 | dock 展开 + 控制台干净 + 资源全 200                                       |
-| 端到端问答   | ⚠️ 待联调补做 | ShadowRoot + Nitro API dev 未起 + mock 模式——需真实 LLM 调用才能验证     |
-| vitest 单元层  | ✅ 通过 | 跨包全链路：vitepress-plugins useKnowledgeChat 4 用例 + rag-api chat 3 用例 + context-sources 4 用例 + prompt-template 5 用例 |
+| 阶段项目      | 状态          | 说明                                                                                                                          |
+| :------------ | :------------ | :---------------------------------------------------------------------------------------------------------------------------- |
+| 渲染层        | ✅ 通过       | dock 展开 + 控制台干净 + 资源全 200                                                                                           |
+| 端到端问答    | ⚠️ 待联调补做 | ShadowRoot + Nitro API dev 未起 + mock 模式——需真实 LLM 调用才能验证                                                          |
+| vitest 单元层 | ✅ 通过       | 跨包全链路：vitepress-plugins useKnowledgeChat 4 用例 + rag-api chat 3 用例 + context-sources 4 用例 + prompt-template 5 用例 |
 
 **FC-1 阶段浏览器实测渲染层 ✅；端到端问答 ⚠️ 留待 Nitro API dev 联调补做。** vitest 单元层已严格覆盖 collectPageContext → useKnowledgeChat → PrepareRequestBody → pageContextSchema 校验 → assembleChatContext → buildSystemPrompt buildPageContextSegment 全链路。
 

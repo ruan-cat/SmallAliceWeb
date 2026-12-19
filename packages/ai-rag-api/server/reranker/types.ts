@@ -27,11 +27,7 @@ export type RerankerProvider = {
 };
 
 export type LlmRerankerClient = {
-	complete: (input: {
-		prompt: string;
-		maxTokens: number;
-		signal: AbortSignal;
-	}) => Promise<{
+	complete: (input: { prompt: string; maxTokens: number; signal: AbortSignal }) => Promise<{
 		text: string;
 		usage?: { totalTokens?: number };
 	}>;

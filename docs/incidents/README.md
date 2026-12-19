@@ -74,7 +74,7 @@
 
 ### [bumpp --dry-run 不存在导致误发版并推送远端（2026-11-02）](./2026-11-02-bumpp-dry-run-not-a-dry-run.md)
 
-- 适用场景：执行发版工具链的"只读校验/dry-run"命令，尤其是引用技能文档里的 `bumpp --dry-run`；或工作树中存在他人并发改动时运行会提交全部跟踪文件的命令。
+- 适用场景：执行发版工具链的"只读校验/dry-run" 命令，尤其是引用技能文档里的 `bumpp --dry-run`；或工作树中存在他人并发改动时运行会提交全部跟踪文件的命令。
 - 关键约束：bumpp 没有 `--dry-run`/`--no-commit`/`--no-push`，未知 flag 被静默忽略且 `--commit`/`--push` 默认为 true，加 `--yes` 等于直接发布；发版命令前必须先 `--help` 核实 flag，只读校验统一用 `relizy-runner ... --dry-run`。
 
 ### [AI 聊天面板发送按钮 disabled：生产 Shadow DOM 真故障与本地合成输入假信号（2026-11-02）](./2026-11-02-chat-sender-shadow-dom-disabled.md)

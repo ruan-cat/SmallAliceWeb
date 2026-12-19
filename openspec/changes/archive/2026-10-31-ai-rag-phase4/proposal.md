@@ -13,7 +13,7 @@ SmallAliceWeb 的 RAG 生产链路（bge-m3/1024 维 embedding → 词法全文�
 ## 2. What Changes
 
 - **U0 评估基线固化与复用核实**：复用既有评估链路（`server/evaluation/` 五文件 + `rag:evaluate` CLI 的 dry/local/external 三模式），禁止从零重建评估器；固化首份基线报告（含 git commit、datasetVersion、top_k/reranker 配置状态快照）；gold-set 黄金集增量补足至 20~50 条（含 ≥20% 负样本，人工审核不可省略）；新增查询向量本地缓存（#5720 额度纪律的技术兜底）。
-- **U1 检索参数参数化 + 引用溯源**：top*k / scoreThreshold 接入 rag-runtime 配置体系（env 命名对齐仓库既有 `NITRO*\*` 约定（`NITRO_CHAT_TOP_K`/`NITRO_SCORE_THRESHOLD`，经 plugins/rag.ts envFieldMap 抬升；执行期纠偏 2026-11-28）），缺省值=旧行为（top_k=5、threshold 关闭）；`/v1/chat`与`/v1/search` 支持请求级 body.topK / body.scoreThreshold 并服务端 clamp；全低于阈值时走显式拒答文案路径（流式下成立）；sourcePath 进入模型上下文（来源标注可检测）；前端引用编号锚点呈现补强。
+- **U1 检索参数参数化 + 引用溯源**：top*k / scoreThreshold 接入 rag-runtime 配置体系（env 命名对齐仓库既有 `NITRO*\*` 约定（`NITRO_CHAT_TOP_K`/`NITRO_SCORE_THRESHOLD`，经 plugins/rag.ts envFieldMap 抬升；执行期纠偏 2026-11-28）），缺省值=旧行为（top_k=5、threshold 关闭）；`/v1/chat` 与 `/v1/search` 支持请求级 body.topK / body.scoreThreshold 并服务端 clamp；全低于阈值时走显式拒答文案路径（流式下成立）；sourcePath 进入模型上下文（来源标注可检测）；前端引用编号锚点呈现补强。
 - **U2 激活真重排序**：补成「扩召回（rerankerCandidateLimit）→ 真重排 → 重排后阈值过滤 → top_k」两阶段链路；env 开关默认 noop，noop-reranker 保留为灰度/回滚开关；reranker 供应商按摩擦从低到高选型（Cloudflare / Cohere / 自部署），全部授权与额度检查前置。
 - **U3 查询改写按判据引入**：Multi-Query 变体与原始查询一并参与检索后 RRF 合并（防关键实体丢失）；仅当 U0/U2 评估显示「检索正常但答案答非所问」的失效模式（Answer Relevancy 低于判据）才启用；env 开关默认关。
 - **U4 chunk 适性核实 + 重索引放最后**：对 `markdown-chunk.ts` 的切分单位、中文句读、表格策略与 500/50 在 bge-m3 下的适性做**只读核实**（逐项留证据）；仅当核实结论要求改切分时，才改切分并走既有 `rag:sync` 全量重同步（方案 C、non-pooled、串行）——重索引是全计划唯一大改动，置于一切之后。

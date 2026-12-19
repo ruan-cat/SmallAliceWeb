@@ -2,7 +2,7 @@
 
 ## 1. 问题现象
 
-- 症状一：`convertEmfToDataUrl` 对全部真实 EMF 样本返回 `null`（PoC 转换 8/8 失败），封装层抛"emf-converter 返回 null"。
+- 症状一：`convertEmfToDataUrl` 对全部真实 EMF 样本返回 `null`（PoC 转换 8/8 失败），封装层抛 "emf-converter 返回 null"。
 - 症状二：修复症状一后，vitest 用例 `createImageBitmap 消费 Blob 返回可 drawImage 且带 close() 的对象` 失败，`ctx.drawImage(bitmap, ...)` 抛 `TypeError: Value is not one of these types: CanvasElement, SVGCanvas, Image`。
 - 隐藏风险：症状二的 TypeError 会被 emf-converter 的 deferred image 分支 try/catch **静默吞掉**（只 warn 不中断），即使位图没画上，转换也"成功"——8/8 样本照常输出 PNG，但内容缺失，无任何报错信号。
 

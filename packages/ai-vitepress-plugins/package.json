@@ -2,6 +2,9 @@
 	"name": "@ruan-cat-drill-doc/ai-vitepress-plugins",
 	"version": "0.0.1",
 	"type": "module",
+	"sideEffects": [
+		"./dist/client/style.css"
+	],
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",
@@ -19,12 +22,6 @@
 			"default": "./dist/client/style.css"
 		}
 	},
-	"sideEffects": [
-		"./dist/client/style.css"
-	],
-	"engines": {
-		"node": ">=24.24.0"
-	},
 	"scripts": {
 		"build": "vite build",
 		"test": "vitest run",
@@ -36,13 +33,9 @@
 		"@vueuse/core": "^15.1.0",
 		"element-plus": "^2.14.9"
 	},
-	"peerDependencies": {
-		"vitepress": "^1.6.4",
-		"vue": "^3.5.46"
-	},
 	"devDependencies": {
-		"@vitejs/plugin-vue": "^5.2.4",
 		"@types/node": "^22.20.7",
+		"@vitejs/plugin-vue": "^5.2.4",
 		"jsdom": "^31.0.1",
 		"typescript": "^5.9.3",
 		"vite": "^6.3.5",
@@ -51,5 +44,12 @@
 		"vitest": "^5.1.2",
 		"vue": "^3.5.46",
 		"vue-tsc": "^3.3.14"
+	},
+	"peerDependencies": {
+		"vitepress": "^1.6.4",
+		"vue": "^3.5.46"
+	},
+	"engines": {
+		"node": ">=24.24.0"
 	}
 }

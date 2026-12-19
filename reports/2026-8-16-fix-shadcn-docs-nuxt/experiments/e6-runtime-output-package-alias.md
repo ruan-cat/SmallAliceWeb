@@ -43,7 +43,7 @@ HTTP/1.1 500 Server Error
 - server process 无法监听；
 - `/` route 不存在。
 
-而是**Nitro output 中 externalized Element Plus 缺少它通过 npm alias 声明的 Popper runtime package**。
+而是 **Nitro output 中 externalized Element Plus 缺少它通过 npm alias 声明的 Popper runtime package**。
 
 ## 上游依赖事实
 
@@ -151,11 +151,11 @@ ERR_MODULE_NOT_FOUND: Cannot find package '@popperjs/core'
 
 三条单变量比较：
 
-| 方案 | 5120 build | runtime smoke | 结论 |
-| --- | --- | --- | --- |
-| E6-A 显式 runtime alias dependency | ✅ | ✅ | **当前最小可用方案** |
-| E6-B inline `element-plus` | ❌ | — | 重新放大 bundling，排除 |
-| E6-C `traceOpts.traceAlias` | ✅ | ❌ | 当前版本组合下无效 |
+| 方案                               | 5120 build | runtime smoke | 结论                    |
+| ---------------------------------- | ---------- | ------------- | ----------------------- |
+| E6-A 显式 runtime alias dependency | ✅         | ✅            | **当前最小可用方案**    |
+| E6-B inline `element-plus`         | ❌         | —             | 重新放大 bundling，排除 |
+| E6-C `traceOpts.traceAlias`        | ✅         | ❌            | 当前版本组合下无效      |
 
 因此最终候选采用 E6-A，不带入 E6-B / E6-C。
 

@@ -24,6 +24,7 @@ Prefer real catalog components over writing UI from scratch — they ship with d
 4. Install into the project the way the result instructs (shadcn-style registry add or by writing the returned files), then wire it into the page and adapt tokens/props to the project's design system.
 
 Notes:
+
 - Free tier allows catalog search and 2 component installs per day; paid components return code only after unlock.
 - Match the project's existing conventions (Tailwind config, cn helper, component folder layout) when integrating.
 

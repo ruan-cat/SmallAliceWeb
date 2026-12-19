@@ -4,7 +4,7 @@
 > 调研目标：深入分析 [inkeep/agents](https://github.com/inkeep/agents) 的子包结构与核心能力，评估其对 [SmallAliceWeb](https://github.com/ruan-cat/SmallAliceWeb) 项目在 AI 智能客服方向的增强价值。
 > 调研分支：`2026-9-5-learn-inkeep-agents-repo`（基于 `dev` 分支）
 
-> **⚠️ 路线修订公告（2026-09-05）**：本文为云端调研阶段的历史文献。其中的多轮对话、对话历史压缩、MCP 工具调用相关结论与待办（含 7.1 实施路线图第一阶段「多轮对话 + 对话历史存储与压缩」）**已被用户四条路线约束取代**：不做多轮会话、不接 MCP、模型更换与切换为 P0、单轮回流评估。现行路线唯一以[重调研报告](./2026-09-05-inkeep-agents-local-research-report.md) 1.3 节与第四章为准；压缩三件套等设计转入备查档案（见[探索笔记 B](./research-notes/B-api-runtime.md)）。另：4.5 节与增强 7 所称「SmallAliceWeb 当前缺乏质量评估机制」**已过时**——本仓已有三层自研评估（确定性 IR 指标 / 语料预检门控 / 关键词 smoke，见 learn-agents-ui spec 11.8），缺的只是结果落库与只读查询。**后续 agent 不得把本文旧结论当作待办实施。**
+> **⚠️ 路线修订公告（2026-09-05）**：本文为云端调研阶段的历史文献。其中的多轮对话、对话历史压缩、MCP 工具调用相关结论与待办（含 7.1 实施路线图第一阶段「多轮对话 + 对话历史存储与压缩」）**已被用户四条路线约束取代**：不做多轮会话、不接 MCP、模型更换与切换为 P0、单轮回流评估。现行路线唯一以 [重调研报告](./2026-09-05-inkeep-agents-local-research-report.md) 1.3 节与第四章为准；压缩三件套等设计转入备查档案（见 [探索笔记 B](./research-notes/B-api-runtime.md)）。另：4.5 节与增强 7 所称「SmallAliceWeb 当前缺乏质量评估机制」**已过时**——本仓已有三层自研评估（确定性 IR 指标 / 语料预检门控 / 关键词 smoke，见 learn-agents-ui spec 11.8），缺的只是结果落库与只读查询。**后续 agent 不得把本文旧结论当作待办实施。**
 
 ---
 
@@ -14,7 +14,7 @@
 
 SmallAliceWeb 当前是一个基于 VitePress 的文档站点，配套了 AI RAG 知识库问答能力。其技术栈为 Neon PostgreSQL（向量存储）+ Cloudflare Workers AI（嵌入与对话）+ Nitro API（后端服务）+ Vue 组件（前端聊天界面）。当前 AI 能力聚焦于"单轮检索 → 流式回答"的简单管线，尚不具备多代理协调、工具调用、凭证管理、可观测性等企业级客服所需的能力。
 
-inkeep/agents 是一个开源的 AI Agent 框架，提供了可视化构建器 + TypeScript SDK 的双模式开发体验，支持多代理架构、MCP 工具集成、凭证管理、可观测性等完整能力。其定位与 SmallAliceWeb 向"AI 智能客服"方向演进的需求高度契合，因此值得深入调研并提炼可借鉴的增强点。
+inkeep/agents 是一个开源的 AI Agent 框架，提供了可视化构建器 + TypeScript SDK 的双模式开发体验，支持多代理架构、MCP 工具集成、凭证管理、可观测性等完整能力。其定位与 SmallAliceWeb 向 "AI 智能客服"方向演进的需求高度契合，因此值得深入调研并提炼可借鉴的增强点。
 
 ### 1.2 调研方法
 
@@ -157,7 +157,7 @@ agents-api 是整个框架的运行时核心，基于 Hono 框架构建，OpenAP
 
 **功能模块**：包含 Agent 编辑器、Data Component 设计器、Skill 管理器、MCP Server 配置器、App 管理、认证管理等完整模块。支持多租户（tenant）和组织（organization）体系。
 
-**对 SmallAliceWeb 的启示**：虽然 SmallAliceWeb 不需要完整的可视化构建器，但 agents-manage-ui 中"配置驱动 Agent"的理念值得借鉴——将 Agent 的系统提示词、工具配置、模型参数等抽象为可配置项，而非硬编码在代码中。
+**对 SmallAliceWeb 的启示**：虽然 SmallAliceWeb 不需要完整的可视化构建器，但 agents-manage-ui 中"配置驱动 Agent" 的理念值得借鉴——将 Agent 的系统提示词、工具配置、模型参数等抽象为可配置项，而非硬编码在代码中。
 
 ### 3.7 agents-ui — UI 组件库
 
@@ -169,7 +169,7 @@ agents-api 是整个框架的运行时核心，基于 Hono 框架构建，OpenAP
 
 **docs-assistant**：文档问答 Agent，使用 Inkeep RAG MCP 工具检索文档。这是最接近 SmallAliceWeb 当前场景的示例——单 Agent + RAG 工具。代码非常简洁，核心就是一个 subAgent 定义加上一个 MCP 工具引用。
 
-**customer-support**：客服协调 Agent，展示了完整的多代理架构。包含 KnowledgeBase Agent（知识库问答）、Zendesk Agent（工单管理）和 Coordinator Agent（协调者）。Coordinator 先委派给 KnowledgeBase Agent，无法满足时再委派给 Zendesk Agent。同时使用了 DataComponent 展示工单卡片。这个示例完美展示了"AI 智能客服"的落地模式。
+**customer-support**：客服协调 Agent，展示了完整的多代理架构。包含 KnowledgeBase Agent（知识库问答）、Zendesk Agent（工单管理）和 Coordinator Agent（协调者）。Coordinator 先委派给 KnowledgeBase Agent，无法满足时再委派给 Zendesk Agent。同时使用了 DataComponent 展示工单卡片。这个示例完美展示了 "AI 智能客服"的落地模式。
 
 ### 3.9 agents-work-apps — Slack/GitHub 集成
 
@@ -284,11 +284,11 @@ SmallAliceWeb 使用 Vue 3 + VitePress + Nitro 技术栈，而 inkeep/agents 使
 
 **可以借鉴设计的部分**：agents-core 的数据模型设计、ContextConfig 架构、data-reconciliation 算法、external-fetch 安全策略。这些是框架无关的设计理念，可以用 TypeScript 在任何项目中重新实现。
 
-**可以间接集成的部分**：如果 SmallAliceWeb 部署一个独立的 inkeep/agents 实例作为"Agent 后端"，前端通过 API 调用，则可以复用 inkeep/agents 的完整运行时能力。但这引入了额外的服务依赖和运维成本。
+**可以间接集成的部分**：如果 SmallAliceWeb 部署一个独立的 inkeep/agents 实例作为 "Agent 后端"，前端通过 API 调用，则可以复用 inkeep/agents 的完整运行时能力。但这引入了额外的服务依赖和运维成本。
 
 ### 5.3 许可证分析
 
-inkeep/agents 采用 Elastic License 2.0（ELv2）+ Inkeep 补充条款。这是一个"fair-code"许可证，允许广泛使用但限制了某些竞争性使用：
+inkeep/agents 采用 Elastic License 2.0（ELv2）+ Inkeep 补充条款。这是一个 "fair-code" 许可证，允许广泛使用但限制了某些竞争性使用：
 
 - ✅ 允许：内部使用、修改源码、分发修改
 - ❌ 禁止：作为托管服务提供给第三方、移除许可证限制
@@ -305,7 +305,7 @@ inkeep/agents 采用 Elastic License 2.0（ELv2）+ Inkeep 补充条款。这是
 
 **目标**：从单 Agent 模式升级为 Coordinator + Specialist 多代理模式。
 
-**实施方案**：在 ai-rag-api 中引入 Agent 定义层，将当前的"检索 → 回答"管线升级为"Coordinator Agent 判断意图 → 委派给 Specialist Agent（文档问答/工单查询/FAQ）→ 返回结果"。Coordinator 负责意图识别和路由，Specialist 负责具体执行。
+**实施方案**：在 ai-rag-api 中引入 Agent 定义层，将当前的"检索 → 回答"管线升级为 "Coordinator Agent 判断意图 → 委派给 Specialist Agent（文档问答/工单查询/FAQ）→ 返回结果"。Coordinator 负责意图识别和路由，Specialist 负责具体执行。
 
 **预期效果**：支持"查不到文档时自动转人工"、"根据问题类型选择不同回答策略"等智能路由场景。
 
@@ -429,7 +429,7 @@ inkeep/agents 采用 Elastic License 2.0（ELv2）+ Inkeep 补充条款。这是
 
 **第一阶段（基础增强，2 周）**：聚焦"多轮对话"和"动态上下文"两个最高价值增强。实现对话历史存储与压缩、ContextConfig 动态上下文注入。这两个增强不依赖复杂架构变更，可以在现有 Nitro + Vue 技术栈上快速实现，且用户感知最明显。
 
-**第二阶段（工具能力，3 周）**：聚焦"MCP 工具调用"和"DataComponent 富卡片"。实现轻量级 MCP Client、2-3 个核心工具、前端卡片渲染。这一阶段让 Agent 从"只能说"升级为"能做"，是客服场景的核心能力跃迁。
+**第二阶段（工具能力，3 周）**：聚焦 "MCP 工具调用"和 "DataComponent 富卡片"。实现轻量级 MCP Client、2-3 个核心工具、前端卡片渲染。这一阶段让 Agent 从"只能说"升级为"能做"，是客服场景的核心能力跃迁。
 
 **第三阶段（质量保障，3 周）**：聚焦"评估框架"和"可观测性"。建立测试数据集、实现评估器、集成 OpenTelemetry。这一阶段建立质量闭环，确保前两个阶段的增强可量化、可持续。
 
@@ -493,7 +493,7 @@ inkeep/agents 采用 Elastic License 2.0（ELv2）+ Inkeep 补充条款。这是
 
 ### 8.1 技术风险
 
-**多代理架构的复杂度风险**：多代理协调引入了额外的复杂度——代理间通信、上下文传递、错误处理。如果设计不当，可能导致响应延迟增加、调试困难。建议从简单的"Coordinator + 1 个 Specialist"开始，验证可行后再扩展。
+**多代理架构的复杂度风险**：多代理协调引入了额外的复杂度——代理间通信、上下文传递、错误处理。如果设计不当，可能导致响应延迟增加、调试困难。建议从简单的 "Coordinator + 1 个 Specialist" 开始，验证可行后再扩展。
 
 **MCP 工具的安全风险**：工具调用意味着 Agent 可以执行实际操作（创建工单、查询订单），如果权限控制不当，可能造成安全风险。建议：1）所有工具调用记录审计日志；2）敏感操作需要人工审批；3）工具输入参数严格验证。
 
@@ -517,7 +517,7 @@ SmallAliceWeb 当前使用 Cloudflare Workers AI 作为 LLM 提供商，而 inke
 
 ## 九、总结
 
-inkeep/agents 是一个设计精良、功能完备的企业级 AI Agent 框架。其核心价值在于多代理协调架构、MCP 工具生态、动态上下文系统和完整的评估闭环。对于 SmallAliceWeb 向"AI 智能客服"方向演进的需求，inkeep/agents 提供了极佳的架构参考。
+inkeep/agents 是一个设计精良、功能完备的企业级 AI Agent 框架。其核心价值在于多代理协调架构、MCP 工具生态、动态上下文系统和完整的评估闭环。对于 SmallAliceWeb 向 "AI 智能客服"方向演进的需求，inkeep/agents 提供了极佳的架构参考。
 
 **核心建议**：不直接引入 inkeep/agents 全家桶（技术栈不匹配、架构过重、许可证限制），而是深度借鉴其架构模式与核心设计，在 SmallAliceWeb 现有的 Nitro + Vue + Neon 技术栈上渐进式增强。优先实施多轮对话、动态上下文、MCP 工具调用和 DataComponent 富卡片四个高价值增强，建立"检索 → 回答"到"理解 → 行动"的能力跃迁。
 

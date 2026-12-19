@@ -190,7 +190,7 @@ pnpm start
 b545779e-f0c2-49a5-b6a1-cdb301cc5a88
 ```
 
-CCS Config 对话框要求的是"32 位十六进制（无连字符 UUID）"格式，因此需要去掉 `-`：
+CCS Config 对话框要求的是 "32 位十六进制（无连字符 UUID）"格式，因此需要去掉 `-`：
 
 ```log
 b545779ef0c249a5b6a1cdb301cc5a88

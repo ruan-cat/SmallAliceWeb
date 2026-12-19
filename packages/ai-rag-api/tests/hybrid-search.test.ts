@@ -1,8 +1,5 @@
 import { describe, expect, test } from "vitest";
-import {
-	hybridSearch,
-	type HybridSearchItem,
-} from "../server/search/hybrid-search";
+import { hybridSearch, type HybridSearchItem } from "../server/search/hybrid-search";
 
 const item = (id: string, content: string): HybridSearchItem => ({
 	id,
@@ -37,16 +34,8 @@ describe("hybridSearch", () => {
 			{ limit: 3 },
 		);
 
-		expect(calls).toEqual([
-			"embedding:RAG",
-			"lexical:RAG:3",
-			"vector:0.1,0.2:3",
-		]);
-		expect(results.map((result) => result.id)).toEqual([
-			"shared",
-			"lexical-only",
-			"vector-only",
-		]);
+		expect(calls).toEqual(["embedding:RAG", "lexical:RAG:3", "vector:0.1,0.2:3"]);
+		expect(results.map((result) => result.id)).toEqual(["shared", "lexical-only", "vector-only"]);
 		expect(results[1]).toMatchObject({ content: "词法", score: 1 / 61 });
 	});
 
@@ -86,10 +75,7 @@ describe("hybridSearch", () => {
 
 		expect(calls).toEqual(["lexical:20", "vector:20"]);
 		expect(result).toHaveLength(2);
-		expect(result.map((entry) => entry.parentId ?? entry.id)).toEqual([
-			"parent-a",
-			"vector-only",
-		]);
+		expect(result.map((entry) => entry.parentId ?? entry.id)).toEqual(["parent-a", "vector-only"]);
 	});
 
 	test("拒绝 candidate/final 组合与非正 RRF k", async () => {
@@ -98,12 +84,8 @@ describe("hybridSearch", () => {
 			lexicalSearch: async () => [],
 			vectorSearch: async () => [],
 		};
-		await expect(
-			hybridSearch("q", providers, { candidateLimit: 1, finalLimit: 2 }),
-		).rejects.toThrow("candidateLimit");
-		await expect(
-			hybridSearch("q", providers, { candidateLimit: 2, finalLimit: 1, k: 0 }),
-		).rejects.toThrow("k");
+		await expect(hybridSearch("q", providers, { candidateLimit: 1, finalLimit: 2 })).rejects.toThrow("candidateLimit");
+		await expect(hybridSearch("q", providers, { candidateLimit: 2, finalLimit: 1, k: 0 })).rejects.toThrow("k");
 	});
 
 	test("provider 失败时向调用方传播失败，不生成空成功结果", async () => {

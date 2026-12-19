@@ -1,8 +1,4 @@
-import {
-	hybridSearch,
-	type HybridSearchItem,
-	type HybridSearchProviders,
-} from "../server/search/hybrid-search";
+import { hybridSearch, type HybridSearchItem, type HybridSearchProviders } from "../server/search/hybrid-search";
 
 export type PromptfooAdapterConfig = {
 	mode: "lexical" | "vector" | "hybrid";
@@ -40,8 +36,7 @@ export async function runPromptfooAdapter(
 	providers?: HybridSearchProviders,
 ): Promise<PromptfooAdapterResult> {
 	const normalized = normalizeConfig(config);
-	if (!providers)
-		return makeResult("skipped", normalized, [], [], "未注入检索 provider");
+	if (!providers) return makeResult("skipped", normalized, [], [], "未注入检索 provider");
 
 	try {
 		const candidates = await searchCandidates(query, normalized, providers);
@@ -54,10 +49,7 @@ export async function runPromptfooAdapter(
 }
 
 /** Promptfoo file provider 默认不创建网络客户端，生产运行需由命令行注入 provider。 */
-export default async function promptfooProvider(
-	prompt: string,
-	context: PromptfooProviderContext = {},
-) {
+export default async function promptfooProvider(prompt: string, context: PromptfooProviderContext = {}) {
 	const result = await runPromptfooAdapter(prompt, context.config);
 	return { output: result.output, metadata: result.metadata };
 }
@@ -67,8 +59,7 @@ async function searchCandidates(
 	config: PromptfooAdapterConfig,
 	providers: HybridSearchProviders,
 ): Promise<HybridSearchItem[]> {
-	if (config.mode === "lexical")
-		return providers.lexicalSearch(query, config.candidateLimit);
+	if (config.mode === "lexical") return providers.lexicalSearch(query, config.candidateLimit);
 	if (config.mode === "vector") {
 		const embedding = await providers.createEmbedding(query);
 		return providers.vectorSearch(embedding, config.candidateLimit);
@@ -79,9 +70,7 @@ async function searchCandidates(
 	});
 }
 
-function normalizeConfig(
-	config: Partial<PromptfooAdapterConfig>,
-): PromptfooAdapterConfig {
+function normalizeConfig(config: Partial<PromptfooAdapterConfig>): PromptfooAdapterConfig {
 	const mode = config.mode ?? "hybrid";
 	const reranker = config.reranker ?? "noop";
 	const candidateLimit = config.candidateLimit ?? 20;
@@ -89,16 +78,10 @@ function normalizeConfig(
 	const rrfK = config.rrfK ?? 60;
 	if (!isMode(mode)) throw new Error("Promptfoo mode 无效");
 	if (!isReranker(reranker)) throw new Error("Promptfoo reranker 无效");
-	if (!Number.isInteger(candidateLimit) || candidateLimit < 1)
-		throw new Error("Promptfoo candidateLimit 无效");
-	if (
-		!Number.isInteger(finalLimit) ||
-		finalLimit < 1 ||
-		finalLimit > candidateLimit
-	)
+	if (!Number.isInteger(candidateLimit) || candidateLimit < 1) throw new Error("Promptfoo candidateLimit 无效");
+	if (!Number.isInteger(finalLimit) || finalLimit < 1 || finalLimit > candidateLimit)
 		throw new Error("Promptfoo finalLimit 无效");
-	if (!Number.isInteger(rrfK) || rrfK < 1)
-		throw new Error("Promptfoo rrfK 无效");
+	if (!Number.isInteger(rrfK) || rrfK < 1) throw new Error("Promptfoo rrfK 无效");
 	return {
 		mode,
 		chunkProfile: config.chunkProfile?.trim() || "500/50",
@@ -134,8 +117,6 @@ function isMode(value: string): value is PromptfooAdapterConfig["mode"] {
 	return value === "lexical" || value === "vector" || value === "hybrid";
 }
 
-function isReranker(
-	value: string,
-): value is PromptfooAdapterConfig["reranker"] {
+function isReranker(value: string): value is PromptfooAdapterConfig["reranker"] {
 	return value === "noop" || value === "llm";
 }

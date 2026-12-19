@@ -50,12 +50,7 @@ defineExpose({ toggle, open: () => (isOpen.value = true), close: () => (isOpen.v
 			{{ isOpen ? "关闭" : triggerLabel }}
 		</button>
 		<transition name="ai-sidebar-slide">
-			<aside
-				v-show="isOpen"
-				id="ai-sidebar-chat-panel"
-				class="ai-sidebar-chat__panel"
-				:style="{ width }"
-			>
+			<aside v-show="isOpen" id="ai-sidebar-chat-panel" class="ai-sidebar-chat__panel" :style="{ width }">
 				<AiChat
 					v-bind="props"
 					@send="(message) => emit('send', message)"

@@ -6,14 +6,14 @@
 
 ## 测试环境
 
-| 项目          | 取值                                                                |
-| :----------- | :------------------------------------------------------------------ |
-| 浏览器内核      | Chromium（in-app Browser）                                           |
-| 站点 URL      | http://localhost:8080/                                              |
-| 渲染管线       | Shadow DOM（外层 DOM 不可见）                                        |
-| 后端装配       | mock 模式                                                            |
-| 验证目标       | 反馈载荷含 `conversationId` + `messageId` + `rating`（plan 14.8 第 4 条） |
-| 实施链路       | ai-vue AiChatFeedback emit('submit', { type, messageId, details? }) → AiChat handleFeedbackSubmit 附加 conversationId → emit('feedback', fullPayload) → host onChatEvent 埋点 |
+| 项目       | 取值                                                                                                                                                                          |
+| :--------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 浏览器内核 | Chromium（in-app Browser）                                                                                                                                                    |
+| 站点 URL   | http://localhost:8080/                                                                                                                                                        |
+| 渲染管线   | Shadow DOM（外层 DOM 不可见）                                                                                                                                                 |
+| 后端装配   | mock 模式                                                                                                                                                                     |
+| 验证目标   | 反馈载荷含 `conversationId` + `messageId` + `rating`（plan 14.8 第 4 条）                                                                                                     |
+| 实施链路   | ai-vue AiChatFeedback emit('submit', { type, messageId, details? }) → AiChat handleFeedbackSubmit 附加 conversationId → emit('feedback', fullPayload) → host onChatEvent 埋点 |
 
 ## 操作步骤
 
@@ -59,14 +59,15 @@ browser action=query kind=console levels=["error", "warn"] limit=30
 
 FC-4 的实际功能验证已通过 `tests/fc4-feedback-conversation-id.test.ts` 4 个用例覆盖：
 
-| 用例 ID          | 覆盖场景                                  | 关键断言                                                                       |
-| :-------------- | :---------------------------------------- | :------------------------------------------------------------------------------ |
-| FC-4 正向      | 正向反馈 emit('feedback') 载荷             | feedback.type='positive' + conversationId='knowledge-chat'                       |
-| FC-4 取消      | 负面反馈未输入 details 时不 emit          | 取消详情后无 emit，避免 details 字段污染                                        |
-| FC-4 子部件职责 | AiChatFeedback 不感知 conversationId      | 子部件 emit 不含该字段，AiChat 父级补全                                          |
-| FC-4 埋点      | onChatEvent feedback_submitted 携带 conversationId | 事件 properties 内 conversationId 字段出现                                  |
+| 用例 ID         | 覆盖场景                                           | 关键断言                                                   |
+| :-------------- | :------------------------------------------------- | :--------------------------------------------------------- |
+| FC-4 正向       | 正向反馈 emit('feedback') 载荷                     | feedback.type='positive' + conversationId='knowledge-chat' |
+| FC-4 取消       | 负面反馈未输入 details 时不 emit                   | 取消详情后无 emit，避免 details 字段污染                   |
+| FC-4 子部件职责 | AiChatFeedback 不感知 conversationId               | 子部件 emit 不含该字段，AiChat 父级补全                    |
+| FC-4 埋点       | onChatEvent feedback_submitted 携带 conversationId | 事件 properties 内 conversationId 字段出现                 |
 
 **替代结论**：FC-4 浏览器实测受 ShadowRoot + mock 模式双重屏障无法触达真实反馈链路，但 vitest 单元层已通过 4 个用例完整覆盖：
+
 - AiChatFeedback 子部件 emit 职责（不携带 conversationId）
 - AiChat 父级补全 conversationId（默认 'knowledge-chat'）
 - emit('feedback') 事件完整载荷（type + messageId + details + conversationId）
@@ -74,11 +75,11 @@ FC-4 的实际功能验证已通过 `tests/fc4-feedback-conversation-id.test.ts`
 
 ## 结论判定
 
-| 阶段项目       | 状态     | 说明                                                                    |
-| :------------ | :------ | :----------------------------------------------------------------------- |
-| 渲染层       | ✅ 通过 | dock 展开 + 控制台干净 + 资源全 200                                       |
-| 反馈载荷交互   | ⚠️ 待联调补做 | ShadowRoot + mock 模式 + 后端回流评估未实现——三层依赖未到位 |
-| vitest 单元层  | ✅ 通过 | 4 个用例覆盖 AiChatFeedback 子部件 + AiChat 父级补全 + 埋点回流         |
+| 阶段项目      | 状态          | 说明                                                            |
+| :------------ | :------------ | :-------------------------------------------------------------- |
+| 渲染层        | ✅ 通过       | dock 展开 + 控制台干净 + 资源全 200                             |
+| 反馈载荷交互  | ⚠️ 待联调补做 | ShadowRoot + mock 模式 + 后端回流评估未实现——三层依赖未到位     |
+| vitest 单元层 | ✅ 通过       | 4 个用例覆盖 AiChatFeedback 子部件 + AiChat 父级补全 + 埋点回流 |
 
 **FC-4 阶段浏览器实测渲染层 ✅；反馈载荷交互 ⚠️ 留待 EV 章节 + Nitro API dev 联调补做。** vitest 单元层已严格覆盖 feedback 链路关键路径。
 

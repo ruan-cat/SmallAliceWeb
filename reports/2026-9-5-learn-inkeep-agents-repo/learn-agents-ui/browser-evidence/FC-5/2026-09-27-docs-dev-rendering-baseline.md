@@ -6,13 +6,13 @@
 
 ## 测试环境
 
-| 项目          | 取值                                                                |
-| :----------- | :------------------------------------------------------------------ |
-| 浏览器内核      | Chromium（in-app Browser）                                           |
-| 站点 URL      | http://localhost:8080/                                              |
-| 渲染管线       | Shadow DOM（外层 DOM 不可见）                                        |
-| 后端装配       | mock 模式                                                            |
-| 验证目标       | conversationId 透传到 POST /v1/chat 请求体 + 跨页面切换隔离          |
+| 项目       | 取值                                                        |
+| :--------- | :---------------------------------------------------------- |
+| 浏览器内核 | Chromium（in-app Browser）                                  |
+| 站点 URL   | http://localhost:8080/                                      |
+| 渲染管线   | Shadow DOM（外层 DOM 不可见）                               |
+| 后端装配   | mock 模式                                                   |
+| 验证目标   | conversationId 透传到 POST /v1/chat 请求体 + 跨页面切换隔离 |
 
 ## 操作步骤
 
@@ -70,21 +70,21 @@ browser action=query kind=network limit=20
 
 FC-5 的实际功能验证已通过 `tests/use-knowledge-chat-http.test.ts` 3 个用例覆盖，证据如下：
 
-| 用例 ID            | 覆盖场景                                  | 关键断言                                                                       | 文件                          |
-| :---------------- | :---------------------------------------- | :------------------------------------------------------------------------------ | :---------------------------- |
-| FC-5 default      | 默认 conversationId "knowledge-chat" 透传  | request.body.conversationId === "knowledge-chat"                              | use-knowledge-chat-http.test.ts |
-| FC-5 pageLevel    | 页面级 ID `docs/install#s-abc1` 完整透传  | request.body.conversationId === "docs/install#s-abc1"                          | use-knowledge-chat-http.test.ts |
-| FC-5 event        | response-metadata 事件携带 conversationId | `events.find(e.type === 'response-metadata')?.conversationId === "..."`        | use-knowledge-chat-http.test.ts |
+| 用例 ID        | 覆盖场景                                  | 关键断言                                                                | 文件                            |
+| :------------- | :---------------------------------------- | :---------------------------------------------------------------------- | :------------------------------ |
+| FC-5 default   | 默认 conversationId "knowledge-chat" 透传 | request.body.conversationId === "knowledge-chat"                        | use-knowledge-chat-http.test.ts |
+| FC-5 pageLevel | 页面级 ID `docs/install#s-abc1` 完整透传  | request.body.conversationId === "docs/install#s-abc1"                   | use-knowledge-chat-http.test.ts |
+| FC-5 event     | response-metadata 事件携带 conversationId | `events.find(e.type === 'response-metadata')?.conversationId === "..."` | use-knowledge-chat-http.test.ts |
 
 **替代结论**：FC-5 浏览器实测受 ShadowRoot + mock 模式双重屏障无法触达真实请求体，但 vitest 单元层已通过真实 HTTP 服务器 + 3 个用例完整覆盖默认 ID / 页面级 ID / 事件回流三个场景。
 
 ## 结论判定
 
-| 阶段项目       | 状态     | 说明                                                                    |
-| :------------ | :------ | :----------------------------------------------------------------------- |
-| 渲染层       | ✅ 通过 | dock 展开 + 控制台干净 + 资源全 200                                       |
-| 请求体交互层   | ⚠️ 待联调补做 | ShadowRoot + mock 模式限制——需 Nitro API dev 启动后补做真实端到端          |
-| vitest 单元层  | ✅ 通过 | 3 个用例覆盖 useKnowledgeChat conversationId 全链路                        |
+| 阶段项目      | 状态          | 说明                                                              |
+| :------------ | :------------ | :---------------------------------------------------------------- |
+| 渲染层        | ✅ 通过       | dock 展开 + 控制台干净 + 资源全 200                               |
+| 请求体交互层  | ⚠️ 待联调补做 | ShadowRoot + mock 模式限制——需 Nitro API dev 启动后补做真实端到端 |
+| vitest 单元层 | ✅ 通过       | 3 个用例覆盖 useKnowledgeChat conversationId 全链路               |
 
 **FC-5 阶段浏览器实测渲染层 ✅；交互层 ⚠️ 留待 Nitro API dev 联调补做。** vitest 单元层已严格覆盖 useKnowledgeChat 行为，符合「vitest 覆盖解析层/契约层，浏览器覆盖用户可见行为」的纪律。
 

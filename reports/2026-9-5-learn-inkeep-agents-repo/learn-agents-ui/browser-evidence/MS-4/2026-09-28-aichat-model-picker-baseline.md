@@ -6,14 +6,14 @@
 
 ## 测试环境
 
-| 项目          | 取值                                                                              |
-| :----------- | :-------------------------------------------------------------------------------- |
-| 浏览器内核      | Chromium（in-app Browser）                                                          |
-| 站点 URL      | http://localhost:8080/                                                            |
-| 渲染管线       | Shadow DOM（外层 DOM 不可见）                                                        |
-| 后端装配       | Nitro API dev **未启动**                                                          |
-| 验证目标       | AiChat 分段选择器条件渲染（models 缺省/空 → 不渲染）+ el-segmented 渲染 + select-model 事件触发 |
-| 实施链路       | ai-vue types.ts 新增 AiChatModelOption + models/selectedModelId props + select-model emit；AiChat.vue import ElSegmented + 两个分支（Shadow/Light）XSender 上方条件渲染 ai-chat__model-picker 容器；AiChatFloatingButton 透传新 props/emit；AiChatVitePressShell 把 useKnowledgeChat 的 state 串到 FloatingButton |
+| 项目       | 取值                                                                                                                                                                                                                                                                                                              |
+| :--------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 浏览器内核 | Chromium（in-app Browser）                                                                                                                                                                                                                                                                                        |
+| 站点 URL   | http://localhost:8080/                                                                                                                                                                                                                                                                                            |
+| 渲染管线   | Shadow DOM（外层 DOM 不可见）                                                                                                                                                                                                                                                                                     |
+| 后端装配   | Nitro API dev **未启动**                                                                                                                                                                                                                                                                                          |
+| 验证目标   | AiChat 分段选择器条件渲染（models 缺省/空 → 不渲染）+ el-segmented 渲染 + select-model 事件触发                                                                                                                                                                                                                   |
+| 实施链路   | ai-vue types.ts 新增 AiChatModelOption + models/selectedModelId props + select-model emit；AiChat.vue import ElSegmented + 两个分支（Shadow/Light）XSender 上方条件渲染 ai-chat__model-picker 容器；AiChatFloatingButton 透传新 props/emit；AiChatVitePressShell 把 useKnowledgeChat 的 state 串到 FloatingButton |
 
 ## 操作步骤
 
@@ -66,11 +66,11 @@ browser action=query kind=console levels=["error", "warn"] limit=30
 
 MS-4 的实际功能验证已通过 vitest 严格覆盖（`tests/ms4-model-picker.test.ts`，8 用例）：
 
-| 维度                | 用例数  | 关键断言                                                                                       |
-| :----------------- | :---- | :---------------------------------------------------------------------------------------------- |
-| 条件渲染            | 3    | models 缺省/空数组 → 选择器不渲染；传 models 后渲染两个选项（label 正确）；responding 中不处于 disabled 状态 |
-| 事件负载            | 2    | 切换触发 select-model，负载为字符串 id；selectedModelId 缺省时切换仍触发 select-model              |
-| FloatingButton 透传 | 2    | dock 打开后选择器出现并触发 select-model；未传 models 时 dock 打开不渲染选择器（向后兼容）         |
+| 维度                | 用例数 | 关键断言                                                                                                     |
+| :------------------ | :----- | :----------------------------------------------------------------------------------------------------------- |
+| 条件渲染            | 3      | models 缺省/空数组 → 选择器不渲染；传 models 后渲染两个选项（label 正确）；responding 中不处于 disabled 状态 |
+| 事件负载            | 2      | 切换触发 select-model，负载为字符串 id；selectedModelId 缺省时切换仍触发 select-model                        |
+| FloatingButton 透传 | 2      | dock 打开后选择器出现并触发 select-model；未传 models 时 dock 打开不渲染选择器（向后兼容）                   |
 
 **ai-vue 132/132 全绿零回归；vue-tsc + vite build 通过。**
 
@@ -88,12 +88,12 @@ MS-4 的实际功能验证已通过 vitest 严格覆盖（`tests/ms4-model-picke
 
 ## 结论判定
 
-| 阶段项目       | 状态     | 说明                                                                                |
-| :------------ | :------ | :----------------------------------------------------------------------------------- |
-| 渲染层       | ✅ 通过 | dock 展开 + 控制台干净 + 资源全 200 + mock 模式选择器不渲染（条件渲染契约正确）    |
-| 选择器条件渲染 | ✅ 通过 | vitest 3 用例覆盖：缺省/空数组/传值三态                                            |
-| select-model 事件 | ✅ 通过 | vitest 2 用例覆盖：触发负载 + 缺省状态仍触发                                    |
-| FloatingButton 透传 | ✅ 通过 | vitest 2 用例覆盖：dock 打开后选择器出现 + 未传 models 时不渲染                  |
-| 端到端联调    | ⚠️ 待联调补做 | Nitro dev 未起 + docs mock + ShadowRoot 三层依赖未到位——切真实 API 后浏览器实测补做 |
+| 阶段项目            | 状态          | 说明                                                                                |
+| :------------------ | :------------ | :---------------------------------------------------------------------------------- |
+| 渲染层              | ✅ 通过       | dock 展开 + 控制台干净 + 资源全 200 + mock 模式选择器不渲染（条件渲染契约正确）     |
+| 选择器条件渲染      | ✅ 通过       | vitest 3 用例覆盖：缺省/空数组/传值三态                                             |
+| select-model 事件   | ✅ 通过       | vitest 2 用例覆盖：触发负载 + 缺省状态仍触发                                        |
+| FloatingButton 透传 | ✅ 通过       | vitest 2 用例覆盖：dock 打开后选择器出现 + 未传 models 时不渲染                     |
+| 端到端联调          | ⚠️ 待联调补做 | Nitro dev 未起 + docs mock + ShadowRoot 三层依赖未到位——切真实 API 后浏览器实测补做 |
 
 **MS-4 阶段浏览器实测渲染层 ✅；选择器 UI vitest 全绿（8 用例）；端到端交互 ⚠️ 留待 Nitro dev + 真实 key 联调补做。**

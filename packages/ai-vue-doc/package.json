@@ -4,9 +4,6 @@
 	"private": true,
 	"homepage": "https://ai-vue-doc.ruan-cat.com",
 	"type": "module",
-	"engines": {
-		"node": ">=24.24.0"
-	},
 	"scripts": {
 		"dev": "nuxt dev",
 		"predev": "nuxt prepare",
@@ -27,15 +24,18 @@
 		"h3": "1.15.11",
 		"nuxt": "4.6.4",
 		"shadcn-docs-nuxt": "^1.2.2",
-		"vue-router": "^5.4.0",
 		"tailwindcss": "^4.2.1",
 		"tailwindcss-animate": "^1.0.7",
-		"vue": "^3.5.46"
+		"vue": "^3.5.46",
+		"vue-router": "^5.4.0"
 	},
 	"devDependencies": {
 		"@iconify-json/lucide": "^1.2.98",
 		"cross-env": "^10.1.0",
-		"vue-tsc": "^3.3.14",
-		"sharp": "0.33.5"
+		"sharp": "0.33.5",
+		"vue-tsc": "^3.3.14"
+	},
+	"engines": {
+		"node": ">=24.24.0"
 	}
 }

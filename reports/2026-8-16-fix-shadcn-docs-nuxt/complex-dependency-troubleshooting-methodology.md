@@ -67,20 +67,20 @@ Vercel                   not tested
 
 至少记录：
 
-| 维度 | 要回答的问题 |
-| --- | --- |
-| logical import specifier | 源码实际 import 的逻辑名称是什么？ |
-| importer | 谁在 import？应用、workspace package 还是第三方？ |
-| manifest owner | 哪个 package.json 应负责声明？ |
-| dependency kind | dependency / peer / optional / dev？ |
-| requested range | manifest 要求什么？ |
-| resolved version | pnpm 实际解析到什么？ |
-| real package identity | npm alias/fork 后真实包是谁？ |
-| physical realpath | 磁盘真实路径、symlink、virtual store 在哪？ |
-| exports/conditions | import/require/node/browser 命中了哪个入口？ |
-| instance count | Vue/H3/React 等 singleton 是否重复？ |
-| bundling status | Vite/Nitro 中 bundled、transformed 还是 external？ |
-| artifact status | standalone output 是否保留运行时逻辑名称？ |
+| 维度                     | 要回答的问题                                       |
+| ------------------------ | -------------------------------------------------- |
+| logical import specifier | 源码实际 import 的逻辑名称是什么？                 |
+| importer                 | 谁在 import？应用、workspace package 还是第三方？  |
+| manifest owner           | 哪个 package.json 应负责声明？                     |
+| dependency kind          | dependency / peer / optional / dev？               |
+| requested range          | manifest 要求什么？                                |
+| resolved version         | pnpm 实际解析到什么？                              |
+| real package identity    | npm alias/fork 后真实包是谁？                      |
+| physical realpath        | 磁盘真实路径、symlink、virtual store 在哪？        |
+| exports/conditions       | import/require/node/browser 命中了哪个入口？       |
+| instance count           | Vue/H3/React 等 singleton 是否重复？               |
+| bundling status          | Vite/Nitro 中 bundled、transformed 还是 external？ |
+| artifact status          | standalone output 是否保留运行时逻辑名称？         |
 
 逻辑包名与物理包必须分开。例如：
 

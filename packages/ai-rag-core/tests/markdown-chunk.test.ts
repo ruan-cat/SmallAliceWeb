@@ -3,10 +3,7 @@ import { chunkMarkdown } from "../src/markdown-chunk";
 
 describe("chunkMarkdown", () => {
 	test("保留标题路径，并把图片 URL 限制在元数据中", () => {
-		const [chunk] = chunkMarkdown(
-			"# 手册\n\n## 安装\n\n说明 ![](./images/a.png)",
-			"docs/docx/手册.md",
-		);
+		const [chunk] = chunkMarkdown("# 手册\n\n## 安装\n\n说明 ![](./images/a.png)", "docs/docx/手册.md");
 
 		expect(chunk).toMatchObject({
 			sourcePath: "docs/docx/手册.md",
@@ -28,19 +25,14 @@ describe("chunkMarkdown", () => {
 		);
 
 		expect(chunks).toHaveLength(2);
-		expect(
-			chunks.every((chunk) => chunk.content.includes("| 问题 | 解决方案 |")),
-		).toBe(true);
+		expect(chunks.every((chunk) => chunk.content.includes("| 问题 | 解决方案 |"))).toBe(true);
 		expect(chunks.map((chunk) => chunk.chunkKind)).toEqual(["table", "table"]);
 		expect(chunks.map((chunk) => chunk.chunkIndex)).toEqual([0, 1]);
 		expect(chunks.map((chunk) => chunk.tableRowStart)).toEqual([0, 2]);
 	});
 
 	test("为同一路径下的同名标题生成不同锚点", () => {
-		const chunks = chunkMarkdown(
-			"# 手册\n\n## 配置\n\n第一段\n\n## 配置\n\n第二段",
-			"docs/docx/手册.md",
-		);
+		const chunks = chunkMarkdown("# 手册\n\n## 配置\n\n第一段\n\n## 配置\n\n第二段", "docs/docx/手册.md");
 
 		expect(chunks.map((chunk) => chunk.headingPath)).toEqual([
 			["手册", "配置"],
@@ -60,16 +52,11 @@ describe("chunkMarkdown", () => {
 			headingIndex: -1,
 			headingAnchor: expect.stringMatching(/^rag-document-/),
 		});
-		expect(chunks.map((chunk) => chunk.chunkIndex)).toEqual(
-			chunks.map((_, index) => index),
-		);
+		expect(chunks.map((chunk) => chunk.chunkIndex)).toEqual(chunks.map((_, index) => index));
 	});
 
 	test("保留仅含表头的表格", () => {
-		const [chunk] = chunkMarkdown(
-			"# 术语\n\n| 名称 | 含义 |\n| --- | --- |",
-			"docs/docx/术语.md",
-		);
+		const [chunk] = chunkMarkdown("# 术语\n\n| 名称 | 含义 |\n| --- | --- |", "docs/docx/术语.md");
 
 		expect(chunk).toMatchObject({
 			chunkKind: "table",
@@ -85,11 +72,7 @@ describe("chunkMarkdown", () => {
 			overlapTokens: 1,
 		});
 
-		expect(chunks.map((chunk) => chunk.content)).toEqual([
-			"甲乙",
-			"乙丙",
-			"丙丁",
-		]);
+		expect(chunks.map((chunk) => chunk.content)).toEqual(["甲乙", "乙丙", "丙丁"]);
 	});
 
 	test("多个普通段落超出目标时跨块保留 overlap", () => {
@@ -98,10 +81,7 @@ describe("chunkMarkdown", () => {
 			overlapTokens: 1,
 		});
 
-		expect(chunks.map((chunk) => chunk.content)).toEqual([
-			"甲乙\n\n丙",
-			"丙丁",
-		]);
+		expect(chunks.map((chunk) => chunk.content)).toEqual(["甲乙\n\n丙", "丙丁"]);
 	});
 
 	test("同一标题下的 prose chunk 共享稳定 parentId", () => {
@@ -115,19 +95,13 @@ describe("chunkMarkdown", () => {
 		});
 
 		expect(new Set(first.map((chunk) => chunk.parentId)).size).toBe(1);
-		expect(first.map((chunk) => chunk.parentId)).toEqual(
-			second.map((chunk) => chunk.parentId),
-		);
+		expect(first.map((chunk) => chunk.parentId)).toEqual(second.map((chunk) => chunk.parentId));
 	});
 
 	test("FAQ 问题与答案保持同一原子 chunk", () => {
-		const [chunk] = chunkMarkdown(
-			"# FAQ\n\n问题：如何安装？\n\n答案：先安装依赖。",
-			"docs/docx/FAQ.md",
-			{
-				targetTokens: 1,
-			},
-		);
+		const [chunk] = chunkMarkdown("# FAQ\n\n问题：如何安装？\n\n答案：先安装依赖。", "docs/docx/FAQ.md", {
+			targetTokens: 1,
+		});
 
 		expect(chunk).toMatchObject({
 			chunkKind: "faq",
@@ -139,13 +113,9 @@ describe("chunkMarkdown", () => {
 	});
 
 	test("fenced code 作为完整原子 chunk，不在语法中间截断", () => {
-		const [chunk] = chunkMarkdown(
-			"# API\n\n```ts\nconst answer = 42;\n```",
-			"docs/docx/code.md",
-			{
-				targetTokens: 1,
-			},
-		);
+		const [chunk] = chunkMarkdown("# API\n\n```ts\nconst answer = 42;\n```", "docs/docx/code.md", {
+			targetTokens: 1,
+		});
 
 		expect(chunk).toMatchObject({ chunkKind: "code", chunkIndex: 0 });
 		expect(chunk.content).toBe("```ts\nconst answer = 42;\n```");
@@ -161,9 +131,7 @@ describe("chunkMarkdown", () => {
 		expect(chunks).toHaveLength(2);
 		expect(chunks.map((chunk) => chunk.tableRowStart)).toEqual([0, 2]);
 		expect(chunks.map((chunk) => chunk.tableRowEnd)).toEqual([1, 3]);
-		expect(
-			chunks.every((chunk) => chunk.content.startsWith("| 键 | 值 |")),
-		).toBe(true);
+		expect(chunks.every((chunk) => chunk.content.startsWith("| 键 | 值 |"))).toBe(true);
 	});
 
 	test("跳级标题路径不包含稀疏占位", () => {

@@ -34,22 +34,22 @@ install
 
 ## 3. 已完成实验矩阵
 
-| 实验 | 主要变量 | 结果 | 结论 |
-| --- | --- | --- | --- |
-| E0 | 8 GiB old-space | ✅ | 控制症状，不是根修复。 |
-| E1 | 删除 source alias、blanket noExternal/inline；默认 heap | ❌ final Nitro OOM | server modules 约 4028→2449，约 -39%。 |
-| E2-A | Linux `trace=false` | ❌ | 不采用。 |
-| E2-B | legacy externals | ❌ | 不采用。 |
-| E3 | server sourcemap off | ❌ | 不采用。 |
-| E4 | treeshake off | ❌ | 不采用。 |
-| E5-A | 4608 MiB | ❌ | 小于当前稳定需求。 |
-| E5-B | 5120 MiB | ✅ | 最低已测试通过档。 |
-| E5-C | 6144 MiB | ✅ | 上界稳定对照。 |
-| E6-A | app-local `@popperjs/core` alias dependency | ✅ build + HTTP | 采用。 |
-| E6-B | inline Element Plus | ❌ 5120 build | graph/working-set 回归。 |
-| E6-C | traceAlias | ✅ build / ❌ runtime | 当前组合无效。 |
-| E7-A | global hoisted linker | ❌ 5120 OOM | 不采用。 |
-| E7-B | targeted public hoist | ✅ build + runtime | fallback。 |
+| 实验 | 主要变量                                                | 结果                  | 结论                                   |
+| ---- | ------------------------------------------------------- | --------------------- | -------------------------------------- |
+| E0   | 8 GiB old-space                                         | ✅                    | 控制症状，不是根修复。                 |
+| E1   | 删除 source alias、blanket noExternal/inline；默认 heap | ❌ final Nitro OOM    | server modules 约 4028→2449，约 -39%。 |
+| E2-A | Linux `trace=false`                                     | ❌                    | 不采用。                               |
+| E2-B | legacy externals                                        | ❌                    | 不采用。                               |
+| E3   | server sourcemap off                                    | ❌                    | 不采用。                               |
+| E4   | treeshake off                                           | ❌                    | 不采用。                               |
+| E5-A | 4608 MiB                                                | ❌                    | 小于当前稳定需求。                     |
+| E5-B | 5120 MiB                                                | ✅                    | 最低已测试通过档。                     |
+| E5-C | 6144 MiB                                                | ✅                    | 上界稳定对照。                         |
+| E6-A | app-local `@popperjs/core` alias dependency             | ✅ build + HTTP       | 采用。                                 |
+| E6-B | inline Element Plus                                     | ❌ 5120 build         | graph/working-set 回归。               |
+| E6-C | traceAlias                                              | ✅ build / ❌ runtime | 当前组合无效。                         |
+| E7-A | global hoisted linker                                   | ❌ 5120 OOM           | 不采用。                               |
+| E7-B | targeted public hoist                                   | ✅ build + runtime    | fallback。                             |
 
 详细历史：[`experiments/`](./experiments/)。其中 E7 见 [`experiments/e7-pnpm-layout-alias-visibility.md`](./experiments/e7-pnpm-layout-alias-visibility.md)。
 

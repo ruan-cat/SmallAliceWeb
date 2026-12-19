@@ -81,17 +81,17 @@ Linux 仍保持 E1 的生产构建语义，只切换 Nitro externals 实现。
 
 ## 结果记录
 
-| 字段 | E2-A | E2-B |
-| --- | --- | --- |
-| Branch | `2026-8-18-nuxt-e2-trace-off-diagnostic` | `2026-8-18-nuxt-e2-legacy-externals` |
-| Commit SHA | `0db93685297d5f4d01af7625150489224c7fcc86` | `4df102608c966cd2d79d41c5adf955107a05ea38` |
-| PR | #15 Draft | #16 Draft |
-| Run / Job | `32106327534` / `95616407587` | `32106392146` / `95616598844` |
-| Heap policy | 默认 heap；未增加 `NODE_OPTIONS` | 默认 heap；未增加 `NODE_OPTIONS` |
-| CI 主体 build step | ❌ failure | ❌ failure |
-| 可靠的阶段级日志 | 未由 connector 取得 | 未由 connector 取得 |
-| max RSS / heap used | 未取得可靠数据 | 未取得可靠数据 |
-| `.output` sanity | 构建未通过，不执行 | 构建未通过，不执行 |
+| 字段                | E2-A                                       | E2-B                                       |
+| ------------------- | ------------------------------------------ | ------------------------------------------ |
+| Branch              | `2026-8-18-nuxt-e2-trace-off-diagnostic`   | `2026-8-18-nuxt-e2-legacy-externals`       |
+| Commit SHA          | `0db93685297d5f4d01af7625150489224c7fcc86` | `4df102608c966cd2d79d41c5adf955107a05ea38` |
+| PR                  | #15 Draft                                  | #16 Draft                                  |
+| Run / Job           | `32106327534` / `95616407587`              | `32106392146` / `95616598844`              |
+| Heap policy         | 默认 heap；未增加 `NODE_OPTIONS`           | 默认 heap；未增加 `NODE_OPTIONS`           |
+| CI 主体 build step  | ❌ failure                                 | ❌ failure                                 |
+| 可靠的阶段级日志    | 未由 connector 取得                        | 未由 connector 取得                        |
+| max RSS / heap used | 未取得可靠数据                             | 未取得可靠数据                             |
+| `.output` sanity    | 构建未通过，不执行                         | 构建未通过，不执行                         |
 
 ## 结论
 

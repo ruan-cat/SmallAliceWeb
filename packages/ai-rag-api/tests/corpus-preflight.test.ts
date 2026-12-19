@@ -10,9 +10,7 @@ const contentHash = "a".repeat(64);
 const profileVersion = "markdown-structure-v2";
 const embeddingModel = "@cf/baai/bge-m3";
 
-function request(
-	overrides: Partial<CorpusPreflightRequest> = {},
-): CorpusPreflightRequest {
+function request(overrides: Partial<CorpusPreflightRequest> = {}): CorpusPreflightRequest {
 	return {
 		sourcePath,
 		headingPath: ["指南", "安装"],
@@ -57,15 +55,11 @@ describe("RAG corpus preflight", () => {
 	});
 
 	test("目标文档缺失或 chunk 为 0 时标记 corpus-missing", async () => {
-		await expect(
-			preflightCorpus(request(), async () => null),
-		).resolves.toMatchObject({
+		await expect(preflightCorpus(request(), async () => null)).resolves.toMatchObject({
 			status: "corpus-missing",
 			eligibleForMetrics: false,
 		});
-		await expect(
-			preflightCorpus(request(), async () => snapshot({ chunks: [] })),
-		).resolves.toMatchObject({
+		await expect(preflightCorpus(request(), async () => snapshot({ chunks: [] }))).resolves.toMatchObject({
 			status: "corpus-missing",
 			eligibleForMetrics: false,
 		});
@@ -86,17 +80,13 @@ describe("RAG corpus preflight", () => {
 
 	test("content、profile、model 或 heading 不匹配时标记 corpus-stale", async () => {
 		await expect(
-			preflightCorpus(request(), async () =>
-				snapshot({ contentHash: "b".repeat(64) }),
-			),
+			preflightCorpus(request(), async () => snapshot({ contentHash: "b".repeat(64) })),
 		).resolves.toMatchObject({
 			status: "corpus-stale",
 			eligibleForMetrics: false,
 		});
 		await expect(
-			preflightCorpus(request(), async () =>
-				snapshot({ profileVersion: "old-profile" }),
-			),
+			preflightCorpus(request(), async () => snapshot({ profileVersion: "old-profile" })),
 		).resolves.toMatchObject({
 			status: "corpus-stale",
 			eligibleForMetrics: false,
@@ -114,11 +104,7 @@ describe("RAG corpus preflight", () => {
 	});
 
 	test("同步状态不可读或 provider 失败时不伪造 ready", async () => {
-		await expect(
-			preflightCorpus(request(), async () =>
-				snapshot({ syncStatus: undefined }),
-			),
-		).resolves.toMatchObject({
+		await expect(preflightCorpus(request(), async () => snapshot({ syncStatus: undefined }))).resolves.toMatchObject({
 			status: "corpus-stale",
 			eligibleForMetrics: false,
 		});

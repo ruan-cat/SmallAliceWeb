@@ -19,9 +19,7 @@ describe("embedding 检索文本", () => {
 			content: "根正文",
 		};
 
-		expect(buildEmbeddingText(input)).toBe(
-			"文档：docs/docx/root.md\n章节：\n正文：根正文",
-		);
+		expect(buildEmbeddingText(input)).toBe("文档：docs/docx/root.md\n章节：\n正文：根正文");
 		expect(buildEmbeddingText(input)).toBe(buildEmbeddingText(input));
 	});
 

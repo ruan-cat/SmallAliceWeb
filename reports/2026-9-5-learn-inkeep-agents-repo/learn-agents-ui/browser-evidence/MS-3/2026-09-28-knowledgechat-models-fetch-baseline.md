@@ -6,14 +6,14 @@
 
 ## 测试环境
 
-| 项目          | 取值                                                                              |
-| :----------- | :-------------------------------------------------------------------------------- |
-| 浏览器内核      | Chromium（in-app Browser）                                                          |
-| 站点 URL      | http://localhost:8080/                                                            |
-| 渲染管线       | Shadow DOM（外层 DOM 不可见）                                                        |
-| 后端装配       | Nitro API dev **未启动**                                                          |
-| 验证目标       | useKnowledgeChat 拉取 `/v1/models`（失败静默 → models 空 → 选择器不渲染）+ provider 字段透传到请求体 + localStorage 持久化 |
-| 实施链路       | ai-vitepress-plugins `useKnowledgeChat.ts` 加 models/selectedProvider state + loadModels 异步拉取（相对路径触发，绝对 URL 跳过自动拉取）+ experimental_prepareRequestBody 注入 provider 字段 + selectModel 白名单校验 + refreshModels 暴露；AiChatVitePressShell 透传新 state |
+| 项目       | 取值                                                                                                                                                                                                                                                                          |
+| :--------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 浏览器内核 | Chromium（in-app Browser）                                                                                                                                                                                                                                                    |
+| 站点 URL   | http://localhost:8080/                                                                                                                                                                                                                                                        |
+| 渲染管线   | Shadow DOM（外层 DOM 不可见）                                                                                                                                                                                                                                                 |
+| 后端装配   | Nitro API dev **未启动**                                                                                                                                                                                                                                                      |
+| 验证目标   | useKnowledgeChat 拉取 `/v1/models`（失败静默 → models 空 → 选择器不渲染）+ provider 字段透传到请求体 + localStorage 持久化                                                                                                                                                    |
+| 实施链路   | ai-vitepress-plugins `useKnowledgeChat.ts` 加 models/selectedProvider state + loadModels 异步拉取（相对路径触发，绝对 URL 跳过自动拉取）+ experimental_prepareRequestBody 注入 provider 字段 + selectModel 白名单校验 + refreshModels 暴露；AiChatVitePressShell 透传新 state |
 
 ## 操作步骤
 
@@ -69,12 +69,12 @@ browser action=query kind=network status=["2xx", "4xx", "5xx"] resourceTypes=["f
 
 MS-3 的实际功能验证已通过 vitest 严格覆盖（`tests/ms3-model-switching.test.ts`，19 用例）：
 
-| 维度               | 用例数  | 关键断言                                                                                          |
-| :----------------- | :---- | :------------------------------------------------------------------------------------------------- |
-| state 单元层       | 5    | initialModels 注入时不拉 fetch；selectModel 白名单校验；initialProvider 优先级高于 localStorage；白名单外回退默认 |
-| /v1/models 拉取行为 | 9    | api 绝对 URL 跳过自动拉取；fetch reject 静默；body 非法 JSON 静默；非 ok 状态码静默；localStorage 命中恢复；脏值回退 list[0]；无 localStorage 回退 list[0]；URL 派生 `/v1/chat` → `/v1/models` |
-| refreshModels 暴露 | 1    | 宿主手动调用可重新拉取（onMounted 后刷新场景）                                                       |
-| 请求体携带 provider | 3    | selectedProvider 设置时携带；缺省时不携带；selectModel 后下一次 send 携带新 provider                  |
+| 维度                | 用例数 | 关键断言                                                                                                                                                                                       |
+| :------------------ | :----- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| state 单元层        | 5      | initialModels 注入时不拉 fetch；selectModel 白名单校验；initialProvider 优先级高于 localStorage；白名单外回退默认                                                                              |
+| /v1/models 拉取行为 | 9      | api 绝对 URL 跳过自动拉取；fetch reject 静默；body 非法 JSON 静默；非 ok 状态码静默；localStorage 命中恢复；脏值回退 list[0]；无 localStorage 回退 list[0]；URL 派生 `/v1/chat` → `/v1/models` |
+| refreshModels 暴露  | 1      | 宿主手动调用可重新拉取（onMounted 后刷新场景）                                                                                                                                                 |
+| 请求体携带 provider | 3      | selectedProvider 设置时携带；缺省时不携带；selectModel 后下一次 send 携带新 provider                                                                                                           |
 
 **ai-vitepress-plugins 72/72 全绿零回归；vue-tsc + tsc --noEmit 0 错误。**
 
@@ -92,12 +92,12 @@ MS-3 的实际功能验证已通过 vitest 严格覆盖（`tests/ms3-model-switc
 
 ## 结论判定
 
-| 阶段项目            | 状态     | 说明                                                                                |
-| :----------------- | :------ | :----------------------------------------------------------------------------------- |
-| 渲染层            | ✅ 通过 | dock 展开 + 控制台干净 + 资源全 200 + 失败静默（mock 模式符合预期）                |
-| /v1/models 拉取契约 | ✅ 通过 | vitest 9 用例覆盖：URL 派生 / 静默 / 恢复 / 脏值回退                              |
-| state 单元层       | ✅ 通过 | vitest 5 用例覆盖：selectModel / initialProvider / 白名单                          |
-| 请求体 provider 注入 | ✅ 通过 | vitest 3 用例覆盖：携带 / 缺省 / 切换即时生效                                     |
-| 端到端联调         | ⚠️ 待联调补做 | Nitro dev 未起 + docs mock + ShadowRoot 三层依赖未到位——切真实 API 后浏览器实测补做 |
+| 阶段项目             | 状态          | 说明                                                                                |
+| :------------------- | :------------ | :---------------------------------------------------------------------------------- |
+| 渲染层               | ✅ 通过       | dock 展开 + 控制台干净 + 资源全 200 + 失败静默（mock 模式符合预期）                 |
+| /v1/models 拉取契约  | ✅ 通过       | vitest 9 用例覆盖：URL 派生 / 静默 / 恢复 / 脏值回退                                |
+| state 单元层         | ✅ 通过       | vitest 5 用例覆盖：selectModel / initialProvider / 白名单                           |
+| 请求体 provider 注入 | ✅ 通过       | vitest 3 用例覆盖：携带 / 缺省 / 切换即时生效                                       |
+| 端到端联调           | ⚠️ 待联调补做 | Nitro dev 未起 + docs mock + ShadowRoot 三层依赖未到位——切真实 API 后浏览器实测补做 |
 
 **MS-3 阶段浏览器实测渲染层 ✅；前端接线 vitest 全绿（19 用例）；端到端交互 ⚠️ 留待 Nitro dev + 真实 key 联调补做。**

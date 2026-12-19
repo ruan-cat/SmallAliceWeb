@@ -6,7 +6,7 @@ PGroonga 和 OpenSearch 都能做“按词找文档”，但不是同一层的�
 
 对 SmallAliceWeb 的当前阶段，推荐先保留 PostgreSQL 词法检索与 pgvector，做一个只读 PGroonga Pilot；暂不引入 OpenSearch。理由是知识源、chunk、embedding、同步事务和 advisory lock 都以 PostgreSQL 为事实源，拆出第二个搜索系统会引入双写、一致性、故障恢复和额外成本。只有 Pilot 证明中文召回率或延迟达到明确门槛，且 Neon 能提供可审计的 PGroonga 运行方式时，才进入迁移决策。
 
-**Neon 官方目录核验（2026-08-31）**：当前 [Neon PostgreSQL 扩展目录](https://neon.com/docs/extensions/pg-extensions)可检索到 `pg_trgm` 与 `vector`，未列出 `pgroonga`；[Neon 兼容性文档](https://neon.com/docs/reference/compatibility)明确说明 Neon 角色不能安装 Neon 未支持的扩展。因此，PGroonga 不能按自建 PostgreSQL 的方式直接在当前 Neon 项目执行 `CREATE EXTENSION pgroonga`；除非 Neon 后续加入支持，否则 Pilot 必须放在独立 PostgreSQL/托管实例中。最终仍可用项目数据库的 `pg_available_extensions` 做一次实例级复核。
+**Neon 官方目录核验（2026-08-31）**：当前 [Neon PostgreSQL 扩展目录](https://neon.com/docs/extensions/pg-extensions) 可检索到 `pg_trgm` 与 `vector`，未列出 `pgroonga`；[Neon 兼容性文档](https://neon.com/docs/reference/compatibility) 明确说明 Neon 角色不能安装 Neon 未支持的扩展。因此，PGroonga 不能按自建 PostgreSQL 的方式直接在当前 Neon 项目执行 `CREATE EXTENSION pgroonga`；除非 Neon 后续加入支持，否则 Pilot 必须放在独立 PostgreSQL/托管实例中。最终仍可用项目数据库的 `pg_available_extensions` 做一次实例级复核。
 
 ## 2. 当前实现与规格基线
 

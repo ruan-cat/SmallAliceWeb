@@ -10,7 +10,8 @@ const props = defineProps<{
 }>();
 
 /** 把 0~1 的相关度渲染为整数百分比，未传则不显示 */
-const scorePercent = (): number | null => (typeof props.data.score === "number" ? Math.round(props.data.score * 100) : null);
+const scorePercent = (): number | null =>
+	typeof props.data.score === "number" ? Math.round(props.data.score * 100) : null;
 </script>
 
 <template>

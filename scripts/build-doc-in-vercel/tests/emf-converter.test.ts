@@ -19,7 +19,7 @@ function readFixture(name: string): Buffer {
 /** 将 EMF+ comment 改为无副作用的 EMR_SETICMMODE，用于验证 Dual 文件仅回放 GDI 回退层。 */
 function asGdiFallback(buffer: Buffer): Buffer {
 	const fallback = Buffer.from(buffer);
-	for (let offset = 0; offset + 8 <= fallback.length; ) {
+	for (let offset = 0; offset + 8 <= fallback.length;) {
 		const recordType = fallback.readUInt32LE(offset);
 		const recordSize = fallback.readUInt32LE(offset + 4);
 		if (recordSize < 8 || offset + recordSize > fallback.length) {

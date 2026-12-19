@@ -336,7 +336,7 @@ du -sh --exclude=node_modules */ 2>/dev/null | sort -rh | head -10
 
 ### 6.3 改进建议
 
-**建议 1：Skill 加载遵循"Just-in-Time"原则**
+**建议 1：Skill 加载遵循 "Just-in-Time" 原则**
 
 ```markdown
 ## Skill 加载时机
@@ -404,7 +404,7 @@ du -sh --exclude=node_modules */ 2>/dev/null | sort -rh | head -10
 
 ### 7.3 改进建议
 
-**建议 1：建立"Token 预算"意识**
+**建议 1：建立 "Token 预算"意识**
 
 ```markdown
 ## Token 预算分配（以 100K 为上限）

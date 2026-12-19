@@ -6,14 +6,14 @@
 
 ## 测试环境
 
-| 项目          | 取值                                                                              |
-| :----------- | :-------------------------------------------------------------------------------- |
-| 浏览器内核      | Chromium（in-app Browser）                                                          |
-| 站点 URL      | http://localhost:8080/                                                            |
-| 渲染管线       | Shadow DOM（外层 DOM 不可见）                                                        |
-| 后端装配       | Nitro API dev **未启动**                                                          |
-| 验证目标       | chat 请求体携带 `provider` 字段（合法 anthropic/openai 走对应 adapter；非法 400；缺失回退 activeProvider；未配置 key 返回 500 `RAG provider <id> not configured`） |
-| 实施链路       | ai-rag-api `server/contracts/chat.ts` schema 加 provider enum + catch RagProviderNotConfiguredError；`server/runtime/rag-assembly.ts` 引入 RagProviderNotConfiguredError + buildModelAdapters + stream 按 provider 分发（async 函数包装为 rejected promise） |
+| 项目       | 取值                                                                                                                                                                                                                                                         |
+| :--------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 浏览器内核 | Chromium（in-app Browser）                                                                                                                                                                                                                                   |
+| 站点 URL   | http://localhost:8080/                                                                                                                                                                                                                                       |
+| 渲染管线   | Shadow DOM（外层 DOM 不可见）                                                                                                                                                                                                                                |
+| 后端装配   | Nitro API dev **未启动**                                                                                                                                                                                                                                     |
+| 验证目标   | chat 请求体携带 `provider` 字段（合法 anthropic/openai 走对应 adapter；非法 400；缺失回退 activeProvider；未配置 key 返回 500 `RAG provider <id> not configured`）                                                                                           |
+| 实施链路   | ai-rag-api `server/contracts/chat.ts` schema 加 provider enum + catch RagProviderNotConfiguredError；`server/runtime/rag-assembly.ts` 引入 RagProviderNotConfiguredError + buildModelAdapters + stream 按 provider 分发（async 函数包装为 rejected promise） |
 
 ## 操作步骤
 
@@ -67,11 +67,11 @@ browser action=query kind=network status=["2xx"] resourceTypes=["fetch", "xhr"] 
 
 MS-2 的实际功能验证已通过 vitest 严格覆盖：
 
-| 用例文件                                | 用例数  | 关键断言                                                                                                |
-| :------------------------------------- | :---- | :------------------------------------------------------------------------------------------------------- |
-| `tests/ms2-model-provider.test.ts`      | 13    | schema 校验（合法/缺省/非法 4 用例）+ 双 adapter 装配（缺 key 不构造）+ activeProvider 缺省回退（2 用例）+ 双 provider 流式路由（2 用例）+ HTTP 集成 4 用例 + 缺 activeProvider key 503 + handleChatRequest 500 转译 |
-| `tests/runtime-assembly.test.ts`        | 10   | 更新断言：双 adapter 都构造（`model:openai` + `model:anthropic`）；保持 503 守卫行为不变                       |
-| `tests/anthropic-chat.test.ts` 等 4 个  | typecheck 补 label | 既有 adapter 单元测试零回归                                                                          |
+| 用例文件                               | 用例数             | 关键断言                                                                                                                                                                                                             |
+| :------------------------------------- | :----------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/ms2-model-provider.test.ts`     | 13                 | schema 校验（合法/缺省/非法 4 用例）+ 双 adapter 装配（缺 key 不构造）+ activeProvider 缺省回退（2 用例）+ 双 provider 流式路由（2 用例）+ HTTP 集成 4 用例 + 缺 activeProvider key 503 + handleChatRequest 500 转译 |
+| `tests/runtime-assembly.test.ts`       | 10                 | 更新断言：双 adapter 都构造（`model:openai` + `model:anthropic`）；保持 503 守卫行为不变                                                                                                                             |
+| `tests/anthropic-chat.test.ts` 等 4 个 | typecheck 补 label | 既有 adapter 单元测试零回归                                                                                                                                                                                          |
 
 **ai-rag-api 166/166 全绿零回归；vue-tsc + tsc --noEmit 0 错误。**
 
@@ -85,13 +85,13 @@ MS-2 的实际功能验证已通过 vitest 严格覆盖：
 
 ## 结论判定
 
-| 阶段项目            | 状态     | 说明                                                                              |
-| :----------------- | :------ | :--------------------------------------------------------------------------------- |
-| 渲染层            | ✅ 通过 | dock 展开 + 控制台干净 + 资源全 200                                              |
-| chat 契约 / provider 白名单 | ✅ 通过 | vitest 4 用例覆盖 schema 校验（合法/缺省/非法/类型错误）                            |
-| 双 adapter 装配与分发  | ✅ 通过 | vitest 6 用例覆盖：缺 key 不构造 + activeProvider 缺省回退 + 显式 provider 路由 + 错误类属性 + 缺 activeProvider key 503 守卫 |
-| HTTP 集成 4 态      | ✅ 通过 | vitest 4 用例覆盖：合法 provider 流式 200 / 非法 provider 400 / 缺省回退 / 缺 key 500 |
-| handleChatRequest 错误转译 | ✅ 通过 | vitest 1 用例覆盖 RagProviderNotConfiguredError → 500 + 可识别 message              |
-| 端到端联调         | ⚠️ 待联调补做 | Nitro dev 未起 + docs mock + ShadowRoot 三层依赖未到位——前端 MS-3 接入 + 真实 key 联调补做 |
+| 阶段项目                    | 状态          | 说明                                                                                                                          |
+| :-------------------------- | :------------ | :---------------------------------------------------------------------------------------------------------------------------- |
+| 渲染层                      | ✅ 通过       | dock 展开 + 控制台干净 + 资源全 200                                                                                           |
+| chat 契约 / provider 白名单 | ✅ 通过       | vitest 4 用例覆盖 schema 校验（合法/缺省/非法/类型错误）                                                                      |
+| 双 adapter 装配与分发       | ✅ 通过       | vitest 6 用例覆盖：缺 key 不构造 + activeProvider 缺省回退 + 显式 provider 路由 + 错误类属性 + 缺 activeProvider key 503 守卫 |
+| HTTP 集成 4 态              | ✅ 通过       | vitest 4 用例覆盖：合法 provider 流式 200 / 非法 provider 400 / 缺省回退 / 缺 key 500                                         |
+| handleChatRequest 错误转译  | ✅ 通过       | vitest 1 用例覆盖 RagProviderNotConfiguredError → 500 + 可识别 message                                                        |
+| 端到端联调                  | ⚠️ 待联调补做 | Nitro dev 未起 + docs mock + ShadowRoot 三层依赖未到位——前端 MS-3 接入 + 真实 key 联调补做                                    |
 
 **MS-2 阶段浏览器实测渲染层 ✅；后端契约 vitest 全绿（13 新用例）；端到端交互 ⚠️ 留待 MS-3 + Nitro API dev + 真实 key 联调补做。**

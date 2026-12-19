@@ -1,10 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { describe, expect, test } from "vitest";
-import {
-	parseEvalQuestions,
-	runRetrievalEvaluation,
-	type EvalQuestion,
-} from "../server/evaluation/evaluator";
+import { parseEvalQuestions, runRetrievalEvaluation, type EvalQuestion } from "../server/evaluation/evaluator";
 import type { HybridSearchItem } from "../server/search/hybrid-search";
 import type { CorpusPreflightResult } from "../server/evaluation/corpus-preflight";
 
@@ -158,18 +154,13 @@ describe("RAG 离线评估器", () => {
 				},
 			]),
 		).toThrow("重复");
-		expect(() =>
-			parseEvalQuestions([
-				{ id: "q1", question: "问题", category: "分类", expected_keywords: [] },
-			]),
-		).toThrow("至少一个关键词");
+		expect(() => parseEvalQuestions([{ id: "q1", question: "问题", category: "分类", expected_keywords: [] }])).toThrow(
+			"至少一个关键词",
+		);
 	});
 
 	test("固定评估题集可被解析，并维持 10 题离线基线", async () => {
-		const source = await readFile(
-			new URL("../data/eval-questions.json", import.meta.url),
-			"utf8",
-		);
+		const source = await readFile(new URL("../data/eval-questions.json", import.meta.url), "utf8");
 		const fixedQuestions = parseEvalQuestions(JSON.parse(source));
 
 		expect(fixedQuestions).toHaveLength(10);
@@ -200,9 +191,7 @@ describe("RAG 离线评估器", () => {
 			id: "q-stale",
 			question: "语料尚未同步的题",
 		};
-		const preflight = async (
-			question: EvalQuestion,
-		): Promise<CorpusPreflightResult> => ({
+		const preflight = async (question: EvalQuestion): Promise<CorpusPreflightResult> => ({
 			sourcePath: "docs/docx/guide.md",
 			status: question.id === "q-title" ? "ready" : "corpus-stale",
 			eligibleForMetrics: question.id === "q-title",
@@ -216,14 +205,8 @@ describe("RAG 离线评估器", () => {
 			[titleQuestion, staleQuestion],
 			{
 				createEmbedding: async () => [1],
-				lexicalSearch: async () => [
-					item("target", "小爱丽丝"),
-					item("noise", "小爱丽丝"),
-				],
-				vectorSearch: async () => [
-					item("noise", "小爱丽丝"),
-					item("target", "小爱丽丝"),
-				],
+				lexicalSearch: async () => [item("target", "小爱丽丝"), item("noise", "小爱丽丝")],
+				vectorSearch: async () => [item("noise", "小爱丽丝"), item("target", "小爱丽丝")],
 			},
 			{
 				limit: 1,
@@ -235,12 +218,10 @@ describe("RAG 离线评估器", () => {
 		);
 
 		const titleResult = report.results.find(
-			(result) =>
-				result.questionId === "q-title" && result.strategy === "lexical",
+			(result) => result.questionId === "q-title" && result.strategy === "lexical",
 		);
 		const staleResult = report.results.find(
-			(result) =>
-				result.questionId === "q-stale" && result.strategy === "lexical",
+			(result) => result.questionId === "q-stale" && result.strategy === "lexical",
 		);
 		expect(report.configVersion).toBe("phase3-test");
 		expect(titleResult).toMatchObject({

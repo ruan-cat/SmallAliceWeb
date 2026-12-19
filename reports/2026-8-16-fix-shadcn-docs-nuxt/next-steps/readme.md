@@ -27,19 +27,19 @@
 
 ## 风险清单
 
-| 编号 | 优先级 | 风险 | 后续方向 |
-| --- | --- | --- | --- |
-| [R01](./r01-dependency-resolution-reproducibility.md) | P0 | 依赖解析不可完全复现 | 提交 lockfile、frozen install、记录实际工具链。 |
-| [R02](./r02-isolated-nitro-output-smoke.md) | P0 | standalone smoke 仍位于 monorepo 内 | 把 `.output` 复制到仓库树外再启动。 |
-| [R03](./r03-runtime-functional-coverage.md) | P1 | runtime route 覆盖有限 | 增加 docs、组件、Content/search 代表性探针。 |
-| [R04](./r04-memory-headroom-regression-budget.md) | P0 | 5120 headroom 可能被未来 graph 增长吃掉 | 持续比较 modules/RSS/heap/duration。 |
-| [R05](./r05-production-bundling-regression-guard.md) | P0 | historical bundling graph amplifier 可能回归 | 防止 wide source alias/noExternal/inline。 |
-| [R06](./r06-npm-alias-workaround-lifecycle.md) | P1 | Popper direct alias workaround 未来可能过期 | 跟踪上游并用 isolated output 决定移除时机。 |
-| [R07](./r07-pnpm-linker-hoist-policy.md) | P0 | workspace linker/hoist 改动可能重写构建边界 | topology 变更必须做 graph、内存、runtime 回归。 |
-| [R08](./r08-windows-linux-nitro-parity.md) | P1 | Windows-only `trace:false` 与 Linux/Vercel 不同 | 定期做跨平台 output 验证。 |
-| [R09](./r09-ci-vercel-toolchain-parity.md) | P1 | CI/Vercel 工具链可能漂移 | 记录 Node/pnpm/Nuxt/Nitro/Vite 与 exact SHA。 |
-| [R10](./r10-observability-and-artifact-retention.md) | P1 | 诊断证据留存偏弱 | 延长高信号 artifact、输出机器可读 summary。 |
-| [R11](./r11-framework-compatibility-matrix.md) | P1 | Nuxt/Content/H3/Element Plus 升级组合可能漂移 | 建立受控兼容矩阵。 |
+| 编号                                                  | 优先级 | 风险                                            | 后续方向                                        |
+| ----------------------------------------------------- | ------ | ----------------------------------------------- | ----------------------------------------------- |
+| [R01](./r01-dependency-resolution-reproducibility.md) | P0     | 依赖解析不可完全复现                            | 提交 lockfile、frozen install、记录实际工具链。 |
+| [R02](./r02-isolated-nitro-output-smoke.md)           | P0     | standalone smoke 仍位于 monorepo 内             | 把 `.output` 复制到仓库树外再启动。             |
+| [R03](./r03-runtime-functional-coverage.md)           | P1     | runtime route 覆盖有限                          | 增加 docs、组件、Content/search 代表性探针。    |
+| [R04](./r04-memory-headroom-regression-budget.md)     | P0     | 5120 headroom 可能被未来 graph 增长吃掉         | 持续比较 modules/RSS/heap/duration。            |
+| [R05](./r05-production-bundling-regression-guard.md)  | P0     | historical bundling graph amplifier 可能回归    | 防止 wide source alias/noExternal/inline。      |
+| [R06](./r06-npm-alias-workaround-lifecycle.md)        | P1     | Popper direct alias workaround 未来可能过期     | 跟踪上游并用 isolated output 决定移除时机。     |
+| [R07](./r07-pnpm-linker-hoist-policy.md)              | P0     | workspace linker/hoist 改动可能重写构建边界     | topology 变更必须做 graph、内存、runtime 回归。 |
+| [R08](./r08-windows-linux-nitro-parity.md)            | P1     | Windows-only `trace:false` 与 Linux/Vercel 不同 | 定期做跨平台 output 验证。                      |
+| [R09](./r09-ci-vercel-toolchain-parity.md)            | P1     | CI/Vercel 工具链可能漂移                        | 记录 Node/pnpm/Nuxt/Nitro/Vite 与 exact SHA。   |
+| [R10](./r10-observability-and-artifact-retention.md)  | P1     | 诊断证据留存偏弱                                | 延长高信号 artifact、输出机器可读 summary。     |
+| [R11](./r11-framework-compatibility-matrix.md)        | P1     | Nuxt/Content/H3/Element Plus 升级组合可能漂移   | 建立受控兼容矩阵。                              |
 
 ## 后续任务统一原则
 

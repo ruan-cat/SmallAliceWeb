@@ -102,19 +102,19 @@
 
 ### M3：`pnpm why` 单版本 ≠ 运行时单实例
 
-依赖树显示 h3"只有一个版本"曾误导判断。实际上 pnpm 的 peer hash 变体会产生多份物理拷贝（本项目 nuxt、vue 均有多实例），提升层才是裸导入的真实解析目标。**看版本要用 `.pnpm/node_modules` 提升层 + 实际链接验证，不能只信 `pnpm why`。**
+依赖树显示 h3" 只有一个版本"曾误导判断。实际上 pnpm 的 peer hash 变体会产生多份物理拷贝（本项目 nuxt、vue 均有多实例），提升层才是裸导入的真实解析目标。**看版本要用 `.pnpm/node_modules` 提升层 + 实际链接验证，不能只信 `pnpm why`。**
 
 ### M4：HTTP 200 假象差点蒙混过关
 
-Content API 全挂后，所有页面由 catch-all 路由渲染 404 UI，但 HTTP 状态码是 200——如果只做状态码冒烟，会把"全站 404"验收成"正常"。最终验证必须断言 `<title>` 或正文内容。这条后来写进了技能的验证规范。
+Content API 全挂后，所有页面由 catch-all 路由渲染 404 UI，但 HTTP 状态码是 200——如果只做状态码冒烟，会把"全站 404" 验收成"正常"。最终验证必须断言 `<title>` 或正文内容。这条后来写进了技能的验证规范。
 
 ### M5：console 干净 ≠ 客户端没崩
 
-第 4 层的整站不水合在浏览器 console 里**几乎无报错**——模块脚本执行失败不一定走 `console.error`。靠"console 没错所以客户端正常"的直觉判断会漏掉最深的坑。正确姿势：水合状态用 `__vue_app__` 判定，真实错误用动态 `import(entry + '?v=diag')` 的 reject 抓。
+第 4 层的整站不水合在浏览器 console 里**几乎无报错**——模块脚本执行失败不一定走 `console.error`。靠 "console 没错所以客户端正常"的直觉判断会漏掉最深的坑。正确姿势：水合状态用 `__vue_app__` 判定，真实错误用动态 `import(entry + '?v=diag')` 的 reject 抓。
 
 ### M6：logo 置空——只读源码推断渲染行为，没过浏览器验收
 
-IPX 404 的第一版修复是把 `header.logo` 置空，依据是 `Logo.vue` 有 `v-if="logo.light && logo.dark"` 分支。**但源码里标题文本 span 嵌在这个 `v-if` 分支内部**——logo 置空后站点标题"AI Vue"一起消失，是浏览器实测才发现的。此外 header logo 容器是 `hidden md:flex`，窄视口下本就不渲染，验收必须用桌面视口。教训一句话：**组件源码的分支推断不可替代浏览器验收；UI 配置修改必须过像素级视觉验证。**
+IPX 404 的第一版修复是把 `header.logo` 置空，依据是 `Logo.vue` 有 `v-if="logo.light && logo.dark"` 分支。**但源码里标题文本 span 嵌在这个 `v-if` 分支内部**——logo 置空后站点标题 "AI Vue" 一起消失，是浏览器实测才发现的。此外 header logo 容器是 `hidden md:flex`，窄视口下本就不渲染，验收必须用桌面视口。教训一句话：**组件源码的分支推断不可替代浏览器验收；UI 配置修改必须过像素级视觉验证。**
 
 ### M7：build 与 dev 并行跑——教训已入库，执行时仍然遗漏
 
@@ -124,9 +124,9 @@ IPX 404 的第一版修复是把 `header.logo` 置空，依据是 `Logo.vue` 有
 
 为消除 SSR 组件解析警告，第一版直接 `import { AiChat } from "@ruan-cat-drill-doc/ai-vue"`，结果组件页 500：显式 import 把 ai-vue 拉进 SSR 模块图，其依赖 `vue-element-plus-x/dist/style7.css` 在 Node SSR 无法加载。**对非 SSR-safe 的包，静态 import 与全局注册是两条不同的边界**；最终方案 `defineAsyncComponent` 同时满足"消解析警告"与"不进 SSR 模块图"。教训：修一个警告前先想清楚它的注册边界，否则修复本身就是下一个 500。
 
-### M9：据"lockfile 无变更"推断依赖状态
+### M9：据 "lockfile 无变更"推断依赖状态
 
-曾基于 `git status` 中 `pnpm-lock.yaml` 无 diff 推断"lockfile 与 HEAD 一致"——实际上该文件被 `.gitignore` 忽略，git status **永远不会显示它**。判断依赖状态必须直接读文件内容或跑 install，不能依赖 git 视角。
+曾基于 `git status` 中 `pnpm-lock.yaml` 无 diff 推断 "lockfile 与 HEAD 一致"——实际上该文件被 `.gitignore` 忽略，git status **永远不会显示它**。判断依赖状态必须直接读文件内容或跑 install，不能依赖 git 视角。
 
 ### M10：agent-browser 启动失败原地重试 8+ 次才降级
 
@@ -183,7 +183,7 @@ safe-delete shim 的 genie-trash 失败会输出 fail-closed stderr，但实际�
 
 1. **动手前**：确认无 dev 服务器在跑（build 与 dev 共享 `.nuxt`，冲突即全站 500）。
 2. **依赖类问题**：先扫提升层 `.pnpm/node_modules` 与实际链接，禁止单信 `pnpm why`；同型错误 ≥2 次即停止打地鼠，找共同机制做作用域收敛。
-3. **SSR 类问题**：先分清"外部化/CJS"与"顶层 DOM API"两类症状；非 SSR-safe 包一律 client-only 边界 + `defineAsyncComponent`，禁止静态 import 进 SSR 图。
+3. **SSR 类问题**：先分清"外部化/CJS" 与"顶层 DOM API" 两类症状；非 SSR-safe 包一律 client-only 边界 + `defineAsyncComponent`，禁止静态 import 进 SSR 图。
 4. **验证口径**：状态码 + `<title>`/正文断言 + 水合判定 + 浏览器桌面视口截图 + 至少一个交互闭环，四者缺一不可。
 5. **UI 配置修改**：必须过浏览器视觉验收，源码分支推断不作为依据。
 6. **成败判定**：以 exit code + 结果状态为准；stderr 噪音需核实后再定性。
@@ -233,11 +233,11 @@ grep -rl 'from "h3"' node_modules/.pnpm/@nuxt+* node_modules/.pnpm/@nuxtjs+*
 
 ### 现象
 
-包含本报告全部修复提交的 Vercel 生产流水线构建失败：turbo 8 任务中 **6 成功 / 1 失败**，失败任务 `@ruan-cat-drill-doc/ai-vue-doc#build`；**`ai-rag-api#build` 成功**——h3 治理（packageExtensions）未波及 Nitro v3 服务，用户最担心的"修 A 破坏 B"在 h3 维度上未发生。
+包含本报告全部修复提交的 Vercel 生产流水线构建失败：turbo 8 任务中 **6 成功 / 1 失败**，失败任务 `@ruan-cat-drill-doc/ai-vue-doc#build`；**`ai-rag-api#build` 成功**——h3 治理（packageExtensions）未波及 Nitro v3 服务，用户最担心的"修 A 破坏 B" 在 h3 维度上未发生。
 
 ### 根因（RCA）
 
-致命错误来自**本报告 §4-D5 处置方案中"非 win32 补 `traceInclude: [\"sharp\"]`"这一分支**：
+致命错误来自**本报告 §4-D5 处置方案中"非 win32 补 `traceInclude: [\"sharp\"]`" 这一分支**：
 
 ```text
 Error: File /vercel/path0/packages/ai-vue-doc/sharp does not exist.

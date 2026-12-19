@@ -1,9 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { describe, expect, test } from "vitest";
-import {
-	parseGoldSetJsonl,
-	type GoldSetRecord,
-} from "../server/evaluation/gold-set";
+import { parseGoldSetJsonl, type GoldSetRecord } from "../server/evaluation/gold-set";
 
 const sourcePath = "docs/docx/guide.md";
 const targetChunk = `${sourcePath}#0`;
@@ -65,10 +62,7 @@ describe("RAG gold-set 解析与契约校验", () => {
 	});
 
 	test("解析仓库内初版标题题集", async () => {
-		const source = await readFile(
-			new URL("../data/rag-gold-set.jsonl", import.meta.url),
-			"utf8",
-		);
+		const source = await readFile(new URL("../data/rag-gold-set.jsonl", import.meta.url), "utf8");
 		const [parsed] = parseGoldSetJsonl(source);
 
 		expect(parsed).toMatchObject({
@@ -81,17 +75,11 @@ describe("RAG gold-set 解析与契约校验", () => {
 	});
 
 	test("拒绝重复题目 ID", () => {
-		expect(() =>
-			parseGoldSetJsonl(
-				jsonl(validRecord(), validRecord({ question: "另一个问题" })),
-			),
-		).toThrow("重复");
+		expect(() => parseGoldSetJsonl(jsonl(validRecord(), validRecord({ question: "另一个问题" })))).toThrow("重复");
 	});
 
 	test("拒绝普通题目的空 gold", () => {
-		expect(() => parseGoldSetJsonl(jsonl(validRecord({ gold: [] })))).toThrow(
-			"gold",
-		);
+		expect(() => parseGoldSetJsonl(jsonl(validRecord({ gold: [] })))).toThrow("gold");
 	});
 
 	test("允许没有 gold 的不可回答题，但拒绝不可回答题与 gold 冲突", () => {
@@ -106,9 +94,7 @@ describe("RAG gold-set 解析与契约校验", () => {
 			),
 		);
 		expect(parsed.unanswerable).toBe(true);
-		expect(() =>
-			parseGoldSetJsonl(jsonl(validRecord({ unanswerable: true }))),
-		).toThrow("不可回答");
+		expect(() => parseGoldSetJsonl(jsonl(validRecord({ unanswerable: true })))).toThrow("不可回答");
 	});
 
 	test("使用当前语料 hash 选项拒绝 stale contentHash", () => {
@@ -132,8 +118,6 @@ describe("RAG gold-set 解析与契约校验", () => {
 				},
 			],
 		});
-		expect(() => parseGoldSetJsonl(jsonl(overlapping))).toThrow(
-			"hard negative",
-		);
+		expect(() => parseGoldSetJsonl(jsonl(overlapping))).toThrow("hard negative");
 	});
 });

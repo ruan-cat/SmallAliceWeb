@@ -131,7 +131,7 @@ const createOnce = async (): Promise<string | undefined> => {
 - route id 校验：`ROUTE_PATTERN = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/`（`CustomProviderCard.tsx:55`，须可作 POSIX 凭据名词干）。
 - baseURL 校验：`isHttpUrl`（:57-64）。
 
-**关键实现 2 — Test Connection = `discoverModels`（GET /models 探测）**。前端把"表单当前显示的端点 + **未保存的 key**"发给 Host 探测（`ModelListEditor.tsx:216-231`）：
+**关键实现 2 — Test Connection = `discoverModels`（GET /models 探测）**。前端把"表单当前显示的端点 + **未保存的 key**" 发给 Host 探测（`ModelListEditor.tsx:216-231`）：
 
 ```ts
 const answer = await operations.discoverModels(probe.settingsNs, {
@@ -162,7 +162,7 @@ const answer = await operations.discoverModels(probe.settingsNs, {
 
 1. UI：`ModelSelect.tsx` 两级下拉（模型/思考档位），provider 分组、>4 个模型出搜索框 → `directory.select({provider, model, reasoningEffort})`（`ui-model-selection/src/client/directory.ts:92-99`）。
 2. 校验：`await ctx.llm.resolveCallConfig(selected)` 确认 route 可解析；失败抛 `session/model-unavailable`（`packages/api/session-controller/src/commands.ts:173-196`）。
-3. 落会话：`agent.model.select(selected)`（`packages/core/agent/src/model-selection.ts:112`）；跨模型切换时注入"from → to"系统通知（model-selection.ts:157-176）。
+3. 落会话：`agent.model.select(selected)`（`packages/core/agent/src/model-selection.ts:112`）；跨模型切换时注入 "from → to" 系统通知（model-selection.ts:157-176）。
 4. 后台持久化默认选择：`saveSelection` 异步保存，失败仅告警不阻塞（commands.ts:182-185）。
 5. 请求层：`LlmCallConfig { provider, model, reasoningEffort?, temperature?, maxTokens?, stop? }`（`packages/llm/llm/src/call-config.ts:25-30`）。
 

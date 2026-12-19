@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 	<head>
 		<meta charset="UTF-8" />
@@ -127,7 +127,8 @@
 			</ol>
 
 			<div class="note">
-				本地开发（VitePress dev server）会自动注入并点亮拾取器，<b>无需安装书签</b>；本页书签用于生产站点等未自动点亮的场景，手动触发。
+				本地开发（VitePress dev
+				server）会自动注入并点亮拾取器，<b>无需安装书签</b>；本页书签用于生产站点等未自动点亮的场景，手动触发。
 			</div>
 
 			<div id="fallback" hidden>
@@ -137,7 +138,10 @@
 					<li>在浏览器书签管理器里新建书签，名称随意，网址粘贴 <code>javascript:</code> 后接脚本全文。</li>
 					<li>在目标页面点击该书签即可点亮拾取器。</li>
 				</ol>
-				<p>提示：若本页是通过 <code>file://</code> 协议直接打开的，浏览器会拦截 <code>fetch</code>；请改用 HTTP 服务访问本页（例如 VitePress dev server 的 <code>/element-picker-install.html</code>）。</p>
+				<p>
+					提示：若本页是通过 <code>file://</code> 协议直接打开的，浏览器会拦截 <code>fetch</code>；请改用 HTTP
+					服务访问本页（例如 VitePress dev server 的 <code>/element-picker-install.html</code>）。
+				</p>
 				<pre id="fallback-error"></pre>
 			</div>
 		</main>

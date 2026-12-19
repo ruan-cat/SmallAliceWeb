@@ -45,7 +45,7 @@ docs/docx/**/*.md  (当前 290 个 .md 文件, find 统计)
 7. 并发互斥：`pg_try_advisory_lock(2026081902)`（`knowledge-sync.ts:100,168-179`），锁由每轮同步独占保留的 non-pooled 连接持有（`rag-runtime.ts:145-171,213-220`），冲突方收到 409。上轮遗留 `running` 记录在新一轮开始时被标 failed（`knowledge-sync.ts:180-183`）。
 8. `maxEmbeddingTexts` 未在真实 runtime 接线（`rag-runtime.ts:213-229` 未传），默认 `Number.MAX_SAFE_INTEGER`（`knowledge-sync.ts:112-113`），即不设上限。
 
-spec 已固化的增量语义（`openspec/specs/ai-rag/knowledge-sync/spec.md`）：Requirement 3「增量对账与幂等」（:91-118）、Requirement 5 三种触发复用同一同步服务 + advisory lock + non-pooled URL（:138-157）、Requirement 6 批量 embedding ≤100 条/请求 + 1024 维校验（:164-184）、Requirement 7 只读 dry-run CLI（:186-199）。dry-run 语义：HTTP body `{ dryRun: boolean }`（`server/contracts/schemas.ts:21-23`）与 CLI `--dry-run`（`server/cli/local-sync.ts:69-78`）都只做扫描+chunk 统计，不写库、不生成 embedding（`knowledge-sync.ts:196-219`）。
+spec 已固化的增量语义（`openspec/specs/ai-rag/knowledge-sync/spec.md`）：Requirement 3「增量对账与幂等」（:91-118）、Requirement 5 三种触发复用同一同步服务 + advisory lock + non-pooled URL（:138-157）、Requirement 6 批量 embedding ≤100 条/请求 + 1024 维校验（:164-184）、Requirement 7 只读 dry-run CLI（:186-199）。dry-run 语义：HTTP body `{ dryRun: boolean }`（`server/contracts/schemas.ts:21-23`）与 CLI `--dry-run`（`server/cli/local-sync.ts:69-78`）都只做扫描 +chunk 统计，不写库、不生成 embedding（`knowledge-sync.ts:196-219`）。
 
 ## 三、两种触发路径对比
 

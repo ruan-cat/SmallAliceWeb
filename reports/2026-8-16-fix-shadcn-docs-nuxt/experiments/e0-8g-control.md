@@ -15,13 +15,13 @@
 
 ## 结果
 
-| 场景 | Run / Job | 结果 |
-| --- | --- | --- |
-| 主 PR #11 初次 CI | run `32074711921` / job `95525290142` | success |
-| 主 PR 同功能 SHA rerun | job `95537958369` | success |
-| 独立临时 PR #12 | run `32079043977` / job `95538188859` | success |
-| 独立临时 PR #13 | run `32079230457` / job `95538748834` | success |
-| Vercel 同功能 SHA | 对应部署检查 | success |
+| 场景                   | Run / Job                             | 结果    |
+| ---------------------- | ------------------------------------- | ------- |
+| 主 PR #11 初次 CI      | run `32074711921` / job `95525290142` | success |
+| 主 PR 同功能 SHA rerun | job `95537958369`                     | success |
+| 独立临时 PR #12        | run `32079043977` / job `95538188859` | success |
+| 独立临时 PR #13        | run `32079230457` / job `95538748834` | success |
+| Vercel 同功能 SHA      | 对应部署检查                          | success |
 
 功能基线 SHA：`9864aaea67394e2db1e917b1ee0ea86c6ddfd0e1`。
 

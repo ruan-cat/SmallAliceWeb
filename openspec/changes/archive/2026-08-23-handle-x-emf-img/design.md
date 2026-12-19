@@ -116,7 +116,7 @@ drill-docx 为中文文档项目，EMF 内嵌文本几乎必然使用中文/Offi
 |                    EMF 全量失败时构建绿灯（errorFiles 只打印不落盘、不影响退出码）                    |                  新增成功/失败计数并入 `outputProcessReport`；evidence 记录失败数；CI 日志关注 `图片处理失败` 条目突增                   |
 | 内存叠加：base64 中转约 2.3 倍放大 × 405 张量级上限 × CI `--max-old-space-size=5120`（本地经验 8192） |                                    试点实测峰值；保持 `--concurrency=1` 串行；Vercel/CI 真实日志验收                                     |
 |                             turbo 缓存不含 `drill-docx/**`（inputs 缺失）                             |                验证一律直接跑 `pnpm run build:doc-in-vercel`（tsx 直跑绕过 turbo），不得用 `pnpm run build` 验证转换行为                 |
-|                  CI 影响面：ci.yaml 在 ubuntu 完整跑 clone+转换+vitepress+Nuxt 冒烟                   |                   合入 dev 后核对 CI 日志；本地 drill-docx（手工拷贝）与 GitHub 仓库样本可能不一致，目视结论不外推容器                   |
+|                 CI 影响面：ci.yaml 在 ubuntu 完整跑 clone+ 转换 +vitepress+Nuxt 冒烟                  |                   合入 dev 后核对 CI 日志；本地 drill-docx（手工拷贝）与 GitHub 仓库样本可能不一致，目视结论不外推容器                   |
 |                        `.vercel/` 目录当前指向 nitro API 项目（非 docs 项目）                         |              容器级验证走 `pnpm run deploy-vercel`（small-alice-web-odse）或 Git 集成，不得误用 `.vercel/project.json` 凭据              |
 |                                   `index.ts` import 即执行 `main()`                                   | vitest 用例**禁止 import `index.ts`**，只 import `emf/` 模块；`transformers.ts` 顶层仅有模块级 `imageTypesSet`，可安全导入但跨用例需清理 |
 |                                  `emf-converter` 较新、无大规模验证                                   |                                          锁精确版本 `2.0.2`；保留占位图兜底；抽样目检进验证门禁                                          |

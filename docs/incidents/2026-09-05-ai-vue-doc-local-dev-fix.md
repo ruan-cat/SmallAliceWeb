@@ -54,9 +54,9 @@
 
 ## 追记（同日续 3：IPX logo 修正 + fork patch）
 
-7. **shadcn-docs-nuxt 的 `Logo.vue` 标题文本嵌在 logo 的 `v-if` 分支内部**：把 `header.logo` 置空来"禁用 logo"会连带丢失站点标题——组件源码的分支推断必须过浏览器验收。正确做法：logo 指向真实存在的资源（本项目用 `/favicon.svg`）。另注意 header logo 容器是 `hidden md:flex`，窄视口下本就不渲染，验收必须桌面视口（agent-browser 命令为 `set viewport <w> <h>`，非 `set-viewport`）。
+7. **shadcn-docs-nuxt 的 `Logo.vue` 标题文本嵌在 logo 的 `v-if` 分支内部**：把 `header.logo` 置空来"禁用 logo" 会连带丢失站点标题——组件源码的分支推断必须过浏览器验收。正确做法：logo 指向真实存在的资源（本项目用 `/favicon.svg`）。另注意 header logo 容器是 `hidden md:flex`，窄视口下本就不渲染，验收必须桌面视口（agent-browser 命令为 `set viewport <w> <h>`，非 `set-viewport`）。
 8. **fork 包改名的硬编码自引用残留**：`@ztl-uwu/nuxt-content`（fork 自 `@nuxt/content`）的 `dist/module.mjs` 硬编码 `optimizeDeps.include` 旧前缀 `@nuxt/content > slugify`，vite 必然解析失败并刷 7 条 WARN。修复用 `pnpm patch` 改前缀为 fork 自身包名（依赖链物理完整：fork 声明了 slugify 与 @nuxtjs/mdc）。产物 `patches/@ztl-uwu__nuxt-content@2.13.9.patch`；patch 绑定版本，升级 fork 需重做。教训：引入 fork 包后先 grep 其 dist 内的自引用字符串。
-9. **`pnpm-lock.yaml` 在本仓库被 .gitignore**：git status 永远不显示它，勿据"lockfile 无变更"推断依赖状态。
+9. **`pnpm-lock.yaml` 在本仓库被 .gitignore**：git status 永远不显示它，勿据 "lockfile 无变更"推断依赖状态。
 10. **Vue 组件解析是 hoisted，`v-if` 为假也执行 `resolveComponent`**：client-only 插件（`.client.ts`）全局注册的组件在 SSR 端不存在，SSR 渲染引用它的组件必然警告。**不要用静态 import 修复**——会把非 SSR-safe 包（依赖 CSS 产物的，如 ai-vue → vue-element-plus-x/dist/style7.css）拉进 SSR 模块图导致 500。正确方案：`defineAsyncComponent(() => import(...).then(m => m.X))`——异步组件直接绑定消警告，且 loader 仅在实际渲染时执行（配合 `v-if="isMounted"` 时 SSR 不触发 import）。
 11. **`pnpm build` 与 dev 并行会互相摧毁**：二者共享 `.nuxt`，build 的 `nuxt prepare` 清写该目录会污染 dev 正在使用的 server 产物，症状为全站 500 + `#internal/nuxt/paths is not defined` + `mdc-highlighter.mjs ENOENT`。修复：停 dev → 清 `.nuxt` → 重启。
 12. **`#app-manifest` pre-transform ERROR 是 Nuxt 3.21 dev 已知噪音**：来自 nuxt `manifest.js` 的 `if (false)` 死分支，vite import-analysis 仍尝试解析，页面功能不受影响。

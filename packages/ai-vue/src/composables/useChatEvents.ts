@@ -18,12 +18,7 @@ export interface UseChatEventsReturn {
 	/** 清除点击事件 */
 	emitClearClicked: () => void;
 	/** 响应元数据事件（FC-3）：首 chunk 延迟 + provider/model；旧消费方忽略即可 */
-	emitResponseMetadata: (input: {
-		ttftMs: number;
-		provider?: string;
-		model?: string;
-		conversationId?: string;
-	}) => void;
+	emitResponseMetadata: (input: { ttftMs: number; provider?: string; model?: string; conversationId?: string }) => void;
 }
 
 /**

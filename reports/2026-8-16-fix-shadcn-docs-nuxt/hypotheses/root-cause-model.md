@@ -157,18 +157,18 @@ C -> GitHub build step 使用实测 5120 MiB
 
 ## 8. 已排除的主要假设
 
-| 假设 | 证据 | 判断 |
-| --- | --- | --- |
-| prerender concurrency 是主因 | E1 prerender 完成 | ❌ |
-| modern NFT trace 单独导致 OOM | E2-A | ❌ |
-| legacy externals 可解决 | E2-B | ❌ |
-| server sourcemap 是决定性来源 | E3 | ❌ |
-| treeshake off 可解决 | E4 | ❌ |
-| inline Element Plus 成本低 | E6-B OOM | ❌ |
-| traceAlias 可直接修 alias closure | E6-C runtime fail | ❌ |
-| global hoist 是安全根治 | E7-A OOM | ❌ |
-| build success 等于可部署 | initial candidate build ✅ / HTTP ❌ | ❌ |
-| memory wrapper 是长期必要条件 | `ba810...` GitHub/Vercel 无 wrapper 成功 | ❌ |
+| 假设                              | 证据                                     | 判断 |
+| --------------------------------- | ---------------------------------------- | ---- |
+| prerender concurrency 是主因      | E1 prerender 完成                        | ❌   |
+| modern NFT trace 单独导致 OOM     | E2-A                                     | ❌   |
+| legacy externals 可解决           | E2-B                                     | ❌   |
+| server sourcemap 是决定性来源     | E3                                       | ❌   |
+| treeshake off 可解决              | E4                                       | ❌   |
+| inline Element Plus 成本低        | E6-B OOM                                 | ❌   |
+| traceAlias 可直接修 alias closure | E6-C runtime fail                        | ❌   |
+| global hoist 是安全根治           | E7-A OOM                                 | ❌   |
+| build success 等于可部署          | initial candidate build ✅ / HTTP ❌     | ❌   |
+| memory wrapper 是长期必要条件     | `ba810...` GitHub/Vercel 无 wrapper 成功 | ❌   |
 
 ## 9. 与旧 H3/Content 事故的关系
 

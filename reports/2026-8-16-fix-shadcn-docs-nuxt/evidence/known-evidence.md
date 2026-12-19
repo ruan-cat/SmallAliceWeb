@@ -37,12 +37,12 @@ E1 SHA：`964911ee5c4691cc88a0ddb7672c400f3fb7ef7e`。
 
 以下单变量都未恢复默认 heap：
 
-| 实验 | 变量 | 结果 |
-| --- | --- | --- |
-| E2-A | Linux `nitro.externals.trace=false` | ❌ |
-| E2-B | `legacyExternals=true` | ❌ |
-| E3 | `sourcemap.server=false` | ❌ |
-| E4 | `treeshake=false` | ❌ |
+| 实验 | 变量                                | 结果 |
+| ---- | ----------------------------------- | ---- |
+| E2-A | Linux `nitro.externals.trace=false` | ❌   |
+| E2-B | `legacyExternals=true`              | ❌   |
+| E3   | `sourcemap.server=false`            | ❌   |
+| E4   | `treeshake=false`                   | ❌   |
 
 ## 4. E5 heap threshold
 
@@ -109,11 +109,11 @@ build ✅ / runtime 仍缺 `@popperjs/core` ❌。
 
 最终 candidate SHA：`7642c1dcac756c145cf85c8b13fb770b0d158bcc`。
 
-| 路径 | Run / Job | build | runtime |
-| --- | --- | --- | --- |
-| PR #22 | `32114472339 / 95640781374` | ✅ | ✅ |
-| PR #23 | `32114560960 / 95641049823` | ✅ | ✅ |
-| PR #24 | `32114577744 / 95641098385` | ✅ | ✅ |
+| 路径   | Run / Job                   | build | runtime |
+| ------ | --------------------------- | ----- | ------- |
+| PR #22 | `32114472339 / 95640781374` | ✅    | ✅      |
+| PR #23 | `32114560960 / 95641049823` | ✅    | ✅      |
+| PR #24 | `32114577744 / 95641098385` | ✅    | ✅      |
 
 Vercel `dpl_HAcxeBZr7CZMnTU4z6NUE9J6zXdU`：READY，root HTTP 200。
 

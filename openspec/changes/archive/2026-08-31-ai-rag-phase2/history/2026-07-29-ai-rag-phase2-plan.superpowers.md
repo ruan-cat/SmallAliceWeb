@@ -368,7 +368,7 @@ src/
     ON chunks USING hnsw (embedding vector_cosine_ops);
   ```
 
-  - `CREATE EXTENSION` 必须位于创建 `vector(1536)` 列之前。扩展按 Neon 的**每个 database**启用，不是按 project 或 branch 自动共享；新建 database 后必须再次执行该 migration。
+  - `CREATE EXTENSION` 必须位于创建 `vector(1536)` 列之前。扩展按 Neon 的**每个 database** 启用，不是按 project 或 branch 自动共享；新建 database 后必须再次执行该 migration。
   - 1536 必须与首期 embedding 模型固定维度一致。模型或维度变更是一次迁移与全量重嵌入工作，禁止混写到同一 `embedding` 列。
   - HNSW 使用 `vector_cosine_ops`，与余弦距离检索的 `<=>` 保持一致。它提高查询性能但属于近似检索，可能影响召回率；在固定评估集上将其与无索引的精确检索进行对比后再作为生产默认。
 
@@ -394,7 +394,7 @@ src/
   /** 使用 PostgreSQL tsvector 与 ts_rank_cd 执行词法全文检索。 */
   export async function lexicalSearch(query: string, limit = 10) {
   	const results = await db.execute(sql`
-      SELECT 
+      SELECT
         id,
         content,
         ts_rank_cd(to_tsvector('simple', content), websearch_to_tsquery('simple', ${query})) as rank
@@ -709,7 +709,7 @@ packages/ai-rag-api/
   			model: openai("gpt-4o"),
   			system: `你是知识库问答助手。根据以下参考资料回答问题。
   如果资料不足，说明「根据现有资料无法回答」。
-  
+
   参考资料：
   ${context.map((c, i) => `[${i + 1}] ${c.content}`).join("\n\n")}`,
   			prompt: message,
@@ -1032,7 +1032,7 @@ packages/ai-rag-api/
 
 ### 5.4 最近更新记录
 
-- 2026-08-07：完成 Nitro API 独立 Vercel 部署。`smallalice-docs-ai-nitro-api` 项目已创建，云端 Build/Output/Install/Node 配置已补齐（REST API PATCH）。根 `vercel.json` 已删除（破坏性变更），配置迁移到 `small-alice-web-odse` 云端 Project Settings。`server/plugins/rag.ts` 装配插件上线（六项门禁、模块级单例、request 钩子挂载 `event.context.rag`）。Neon migration `0000_ai_rag.sql` 已执行（vector 0.8.0、documents/chunks/knowledge*sync_runs 三表、HNSW 余弦索引，由 Neon MCP `run_sql` 独立复核）。7 个 `NITRO*\*`环境变量跨 production/preview/development 三环境接线。生产域名`https://smallalice-docs-ai-nitro-api.ruan-cat.com/` 已上线；`GET /v1/knowledge/sync-runs` 返回 `200`，sync 端点鉴权 `401/200` 正确。`POST /v1/search` 和 `POST /v1/chat` 返回 `500`（空库/网关运行时问题，非部署问题）。git-push 远程构建两次均失败（`ERR_PNPM_META_FETCH_FAIL`），需排查 Vercel 构建环境 pnpm 兼容性；prebuilt 部署正常。6 个分类提交已 push 到 dev 分支。
+- 2026-08-07：完成 Nitro API 独立 Vercel 部署。`smallalice-docs-ai-nitro-api` 项目已创建，云端 Build/Output/Install/Node 配置已补齐（REST API PATCH）。根 `vercel.json` 已删除（破坏性变更），配置迁移到 `small-alice-web-odse` 云端 Project Settings。`server/plugins/rag.ts` 装配插件上线（六项门禁、模块级单例、request 钩子挂载 `event.context.rag`）。Neon migration `0000_ai_rag.sql` 已执行（vector 0.8.0、documents/chunks/knowledge*sync_runs 三表、HNSW 余弦索引，由 Neon MCP `run_sql` 独立复核）。7 个 `NITRO*\*` 环境变量跨 production/preview/development 三环境接线。生产域名 `https://smallalice-docs-ai-nitro-api.ruan-cat.com/` 已上线；`GET /v1/knowledge/sync-runs` 返回 `200`，sync 端点鉴权 `401/200` 正确。`POST /v1/search` 和 `POST /v1/chat` 返回 `500`（空库/网关运行时问题，非部署问题）。git-push 远程构建两次均失败（`ERR_PNPM_META_FETCH_FAIL`），需排查 Vercel 构建环境 pnpm 兼容性；prebuilt 部署正常。6 个分类提交已 push 到 dev 分支。
 - 2026-08-03：新增本地 Nitro RAG runtime assembly 工厂 `packages/ai-rag-api/server/runtime/rag-assembly.ts` 与 `runtime-assembly.test.ts`。工厂只消费显式 runtime config 和 provider factories，缺少 database、embedding 或 model 配置时在 provider 初始化前保持 `RAG_NOT_CONFIGURED`/503 合同；provider 初始化失败映射为 500，且 wrapper 保留依赖 `this` 的 provider 方法接收者。真实 `createApp`/`app.fetch` harness 覆盖 chat/search/sync、class fake、真实 `0:"answer"\n` data-stream headers 和裸环境变量隔离。API 全包为 `15` 文件、`49` 用例通过，typecheck 与 `git diff --check` 通过。该结果仅证明离线装配拓扑和失败合同，未验证真实 PostgreSQL、embedding、模型、Vercel 或生产部署；Task 5 复核已通过，但复选框待用户确认后再更新。
 - 2026-08-03：按 `cleanup-agent-team-node-processes` 执行最终 dry-run，台账为 `.superpowers/sdd/2026-07-29-ai-rag-phase2-plan/agent-team-process-ledger-task-5-final.dry-run.json`；采样到 `12` 个目标进程，`candidateCount: 0`、`auditOnlyCount: 12`，未停止任何进程。长驻服务、父进程仍存活或归属不明的进程均保留审计状态。
 - 2026-08-01：修复本地 Chat 的两个真实运行时边界。`BubbleList` 固定为 `autoScroll=false`，绕开 `vue-element-plus-x@1.3.98` 在单消息列表访问未定义节点 `getBoundingClientRect()` 的上游分支；独立复核通过。上游 `Sender` 的 loading 按钮虽触发 `cancel`，但无可见文字或可访问名称，因而仅在 `external + isResponding` 时增加应用层“停止生成”按钮，复用既有 `@ai-sdk/vue` `stop()` 事件链；独立复核与 `ai-vue` `4` 文件、`15` 用例、typecheck、build 均通过。由于本地 `agent-browser` Chrome 无法启动，真实页面的流式可见性、点击中止和已接收内容保留仍是未通过门禁。

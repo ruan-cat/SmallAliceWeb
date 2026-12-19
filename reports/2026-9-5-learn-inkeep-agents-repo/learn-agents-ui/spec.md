@@ -32,7 +32,7 @@
 
 ### 1.3 核心矛盾
 
-ai-vue 当前是一个**最小可用**的聊天组件，仅满足"能对话、能看来源"的基本需求。而 SmallAliceWeb 正在向"AI 智能客服"方向演进，需要更丰富的交互能力、更强的品牌定制、更可靠的样式隔离。直接引入 `@inkeep/agents-ui` 不可行（它是 React 组件库，SmallAliceWeb 使用 Vue），但其设计理念和架构模式值得深度借鉴。
+ai-vue 当前是一个**最小可用**的聊天组件，仅满足"能对话、能看来源"的基本需求。而 SmallAliceWeb 正在向 "AI 智能客服"方向演进，需要更丰富的交互能力、更强的品牌定制、更可靠的样式隔离。直接引入 `@inkeep/agents-ui` 不可行（它是 React 组件库，SmallAliceWeb 使用 Vue），但其设计理念和架构模式值得深度借鉴。
 
 ---
 
@@ -695,7 +695,7 @@ CC 系列任务的请求验证遵守本仓既有「zod + contracts 薄路由」�
 | FC-5 convId   | 默认 "knowledge-chat" 透传到请求体                           | 页面级 ID `docs/install#s-abc1` 完整透传                | 跨页面切换时 conversationId 严格隔离                          |
 | MS-1 ~ MS-5   | 模型选择器 UI 渲染 + 切换后新请求 provider 字段更新          | responding 中切换不打断当前流 + 下一条消息用新模型      | 非法 provider 返回 400 + 缺失 provider 回退 activeProvider    |
 
-**证据文件规范**（取代此前"截图+1 句话结论"的非正式做法）：
+**证据文件规范**（取代此前"截图 +1 句话结论"的非正式做法）：
 
 1. **路径**：`reports/2026-9-5-learn-inkeep-agents-repo/learn-agents-ui/browser-evidence/<阶段代号>/<YYYY-MM-DD>-<检查项>.md`
 2. **必含字段**：

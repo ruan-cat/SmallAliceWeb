@@ -111,15 +111,15 @@
 
 ### 4.2 关键判定
 
-1. **入口技能是存根**：全局与 zcode 两份 `agent-browser/SKILL.md` 内容逐字节一致，仅 52 行，自述"discovery stub, not the usage guide"，实质指导全部委托给运行时 CLI 下发的 `skills get core`。**当 MCP 通道死了、agent 又没读 CLI 自带技能时，入口层给不了任何故障指导**——这是"感觉技能没指导能力"的直接来源。
-2. **真正的指导存在但分散且假设错位**：`use-agent-browser` 的降级链（`--no-sandbox` → CDP 接管 → headless=new + connect → 切 DevTools 类 MCP）正是本次我手工走通的路径；CLI 自带 core 技能也写明 doctor 先行、默认会话全机共享、namespace 隔离。**但所有降级链的触发假设是"启动失败"，没有覆盖本次"MCP 通道 30s 全灭 + CLI 10061/10060 + CDP 直连正常"的传输层三岔口。**
+1. **入口技能是存根**：全局与 zcode 两份 `agent-browser/SKILL.md` 内容逐字节一致，仅 52 行，自述 "discovery stub, not the usage guide"，实质指导全部委托给运行时 CLI 下发的 `skills get core`。**当 MCP 通道死了、agent 又没读 CLI 自带技能时，入口层给不了任何故障指导**——这是"感觉技能没指导能力"的直接来源。
+2. **真正的指导存在但分散且假设错位**：`use-agent-browser` 的降级链（`--no-sandbox` → CDP 接管 → headless=new + connect → 切 DevTools 类 MCP）正是本次我手工走通的路径；CLI 自带 core 技能也写明 doctor 先行、默认会话全机共享、namespace 隔离。**但所有降级链的触发假设是"启动失败"，没有覆盖本次 "MCP 通道 30s 全灭 + CLI 10061/10060 + CDP 直连正常"的传输层三岔口。**
 3. **六项系统性缺口**（所有技能合计）：
-   1. 四层超时分层模型零文档——没人告诉你"MCP 工具 30s 被杀是宿主行为，包内链路其实允许到 120s"；
+   1. 四层超时分层模型零文档——没人告诉你 "MCP 工具 30s 被杀是宿主行为，包内链路其实允许到 120s"；
    2. "MCP 死但 CLI/CDP 活"的分流决策树缺失；
    3. `--namespace` 并发隔离零覆盖（use-agent-browser 全家检索无一处，仅 CLI core 一行带过）——而本仓库存在多会话并发的真实常态；
    4. 守护进程状态文件（`.pid/.port/.stream` 等 sidecar）的人工取证与只读诊断路径缺失（只有 `doctor --fix` 一句，doctor 本身又要走 daemon 链）；
    5. agent-browser 自带 Chrome 版本在线漂移（本次 16:14:33 的 152 下载）对运行中任务的风险零提示；
-   6. 「MCP 挂 ≠ daemon 挂 ≠ Chrome 挂」的三层进程拓扑无描述，直接导致误判（例如"MCP 超时就杀 daemon"）。
+   6. 「MCP 挂 ≠ daemon 挂 ≠ Chrome 挂」的三层进程拓扑无描述，直接导致误判（例如 "MCP 超时就杀 daemon"）。
 
 ### 4.3 判定原文（回答用户的质问）
 
@@ -155,13 +155,13 @@
 
 ### 6.2 技能补丁建议（涉及全局技能资产，列出待授权，未擅动）
 
-| 优先级 | 建议                                                                                                                                                                                     | 落点                                                      |
-| :----- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------- |
-| P0     | 在入口 `agent-browser/SKILL.md` 存根中加入"故障三岔口分流"一节（MCP 30s 全灭 → 只读取证 → CLI 探活 → CDP 兜底），并把"宿主 MCP 工具 30s 硬顶、包内 120s、action 25s"的四层超时表写进正文 | `~/.agents/skills/agent-browser/SKILL.md` + 同步 zcode 版 |
-| P0     | `use-agent-browser` 补 `--namespace` 并发隔离纪律（本仓多会话并发是常态）                                                                                                                | `use-agent-browser/SKILL.md`                              |
-| P1     | `use-agent-browser` 降级链触发假设从"启动失败"扩展为"传输层故障三态"（MCP 死/daemon 死/Chrome 死），补状态文件只读取证配方                                                               | `use-agent-browser/SKILL.md` + command-cookbook           |
-| P1     | 项目 `.agents/skills/` 建本地 `agent-browser` 技能：固化本报告 6.1 的操作纪律与 drill 站验收模板                                                                                         | 项目技能目录（新建）                                      |
-| P2     | 向上游反馈：MCP 工具调用在宿主 30s 硬顶下的行为（建议 MCP server 侧把预期 >30s 的操作改为快速返回 + 轮询查询），并附 Issue #1308 关联                                                    | 上游仓库                                                  |
+| 优先级 | 建议                                                                                                                                                                                      | 落点                                                      |
+| :----- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------- |
+| P0     | 在入口 `agent-browser/SKILL.md` 存根中加入"故障三岔口分流"一节（MCP 30s 全灭 → 只读取证 → CLI 探活 → CDP 兜底），并把"宿主 MCP 工具 30s 硬顶、包内 120s、action 25s" 的四层超时表写进正文 | `~/.agents/skills/agent-browser/SKILL.md` + 同步 zcode 版 |
+| P0     | `use-agent-browser` 补 `--namespace` 并发隔离纪律（本仓多会话并发是常态）                                                                                                                 | `use-agent-browser/SKILL.md`                              |
+| P1     | `use-agent-browser` 降级链触发假设从"启动失败"扩展为"传输层故障三态"（MCP 死/daemon 死/Chrome 死），补状态文件只读取证配方                                                                | `use-agent-browser/SKILL.md` + command-cookbook           |
+| P1     | 项目 `.agents/skills/` 建本地 `agent-browser` 技能：固化本报告 6.1 的操作纪律与 drill 站验收模板                                                                                          | 项目技能目录（新建）                                      |
+| P2     | 向上游反馈：MCP 工具调用在宿主 30s 硬顶下的行为（建议 MCP server 侧把预期 >30s 的操作改为快速返回 + 轮询查询），并附 Issue #1308 关联                                                     | 上游仓库                                                  |
 
 ### 6.3 备查：本报告结论的可复核命令
 
