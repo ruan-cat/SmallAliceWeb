@@ -4,6 +4,12 @@
 
 你好，这是钻头文档。
 
+## 本地格式化
+
+使用 `pnpm install --frozen-lockfile` 安装依赖。VS Code 推荐 Oxc 和 rumdl，显式保存与暂存检查共用根配置。执行 `pnpm format` 全量排版，或用 `pnpm format:docs`、`pnpm format:changelog` 限定范围。
+
+文档转换器保留 Prettier API，用于处理外部生成内容。项目日常排版由 rumdl 修正 Markdown 间距，再由 Oxfmt 统一排版。独立仓库 `drill-docx/`、转换产物和补丁不参与批量写入。
+
 ## 1. 错误占位图片
 
 ![2025-04-11-16-41-34](https://drill-up-pic.oss-cn-beijing.aliyuncs.com/drill_web_pic/2025-04-11-16-41-34.png)

@@ -2,10 +2,10 @@
 
 ## 元素指认与浏览器
 
-1. 用户从[元素拾取器](../../docs/public/element-picker.js)（bookmarklet 或 dev 注入）粘贴引用卡时，先解析 `selector`，失效则重新抓快照并匹配 `fallbackPath`。`sourceHint` 仅作源码线索，须对照真实组件。
+1. 用户从 [元素拾取器](../../docs/public/element-picker.js)（bookmarklet 或 dev 注入）粘贴引用卡时，先解析 `selector`，失效则重新抓快照并匹配 `fallbackPath`。`sourceHint` 仅作源码线索，须对照真实组件。
 2. 用 Chrome DevTools MCP 或 `agent-browser` 检查 computed style、box model 和 console，与引用卡交叉验证。先定修复范围，改后按 common 仓库 `docs/plan` 的一期验证闭环复查差异。第三方 `elx-*` 只由本仓包装或覆盖样式。
 3. 本地页面先用 `curl -s -m 5 http://127.0.0.1:PORT/` 探活，冷启动用 `wait --load networkidle`。开始前用 `agent-browser --version` 核对 ≥ 0.41.0，优先借现成 Chrome（`--executable-path`、`--auto-connect`、`--profile` 或已缓存版本）。
-4. 并发使用独立 `--session` 或 `AGENT_BROWSER_NAMESPACE`。MCP 全线超时时，先读本人会话 pid/port 并核对监听进程，再用 `agent-browser --help`、`agent-browser get url` 区分 CLI 与 daemon；仍失败才起独立端口的 Chrome，通过 Node WebSocket 或 `--cdp` 接管。禁止反复重试已失效的 MCP 或杀共享 daemon。细节见[浏览器故障复盘](../../reports/2026-10-31-agent-browser-mcp-error/2026-10-31-agent-browser-mcp-error.md)。
+4. 并发使用独立 `--session` 或 `AGENT_BROWSER_NAMESPACE`。MCP 全线超时时，先读本人会话 pid/port 并核对监听进程，再用 `agent-browser --help`、`agent-browser get url` 区分 CLI 与 daemon；仍失败才起独立端口的 Chrome，通过 Node WebSocket 或 `--cdp` 接管。禁止反复重试已失效的 MCP 或杀共享 daemon。细节见 [浏览器故障复盘](../../reports/2026-10-31-agent-browser-mcp-error/2026-10-31-agent-browser-mcp-error.md)。
 
 ## 本地环境重建
 
@@ -23,7 +23,7 @@
 ## 配置与钩子
 
 - pnpm 隔离结构下，根 `node_modules/typescript` 不存在，不设 VSCode `typescript.tsdk`。无 locale 目录时保留 i18n-ally 移除状态。TODO Tree 仅推荐 `FanaticPythoner.better-todo-tree` 并保留旧 ID 的 unwanted 推荐。
-- `prettier-plugin-lint-md` 精确锁 `1.0.1`，[`prettier.config.mjs`](../../prettier.config.mjs) 顶层插件使用字符串数组。保留 [`lint-staged.config.js`](../../lint-staged.config.js) 与 [云端格式化 workflow](../../.github/workflows/cloud-pr-prettier.yaml) 的文件名和唯一配置来源。LF 基线同时核对 `.gitattributes`、`.editorconfig`、`prettier.config.mjs`、`.vscode/settings.json`，全仓格式化和 renormalize 需授权。
+- 根开发依赖精确锁定 `oxfmt@0.82.0` 与 `rumdl@0.4.1`，Markdown 中英数字间距只启用 rumdl `MD089`。批量入口 `pnpm format` 为 `rumdl fmt --no-cache . && oxfmt --write .`。pnpm 12 须在 [`pnpm-workspace.yaml`](../../pnpm-workspace.yaml) 的 `publicHoistPattern` 提升 `"@rumdl/cli-*"`。保留 [`lint-staged.config.js`](../../lint-staged.config.js) 与 [云端格式化 workflow](../../.github/workflows/cloud-pr-prettier.yaml) 的文件名和唯一配置来源。LF 基线同时核对 `.gitattributes`、`.editorconfig`、[`.oxfmtrc.json`](../../.oxfmtrc.json)、`.vscode/settings.json`，全仓格式化和 renormalize 需授权。文档生成管线 [`scripts/build-doc-in-vercel/cleaners.ts`](../../scripts/build-doc-in-vercel/cleaners.ts) 仍调用 Prettier API，因此继续保留 `prettier`、`prettier-plugin-lint-md@1.0.1` 与 [`prettier.config.mjs`](../../prettier.config.mjs) 供该生成器使用。
 - Memorix 在 `.claude.json`、`.codex/config.toml`、`.workbuddy/mcp.json`、`.qoder/mcp.json` 统一 `--mode micro`，全局 hooks 保持 `SessionStart`、`UserPromptSubmit`、`PreCompact`、`Stop`。同样输入重新跑 `use-memorix` 应为零差异。
 - [simple-git-hooks.mjs](../../simple-git-hooks.mjs) 的 post-commit 只在 `git diff --ignore-cr-at-eol --quiet` 返回 0 且确有行尾差异时用 index blob 写回。真实改动保留并输出 `[post-commit] skip(含未提交改动)`，禁止用无条件 restore 或借 LF 对齐覆盖文件。先诊断钩子，再判断并行会话。修改钩子后只在主工作区使用全局 `init-prettier-git-hooks` 的 `scripts/install-simple-git-hooks.mjs` 重生成，禁止复制脚本进仓或在 linked worktree 安装。
 
