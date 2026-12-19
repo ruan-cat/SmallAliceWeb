@@ -1,13 +1,33 @@
 {
 	// 针对picgo的配置 这里是指定上传图床类型 具体敏感配置存储在阮喵喵的个人全局配置内
 	"files.eol": "\n",
+	"prettier.enable": false,
+	"editor.defaultFormatter": "oxc.oxc-vscode",
+	"editor.formatOnSave": true,
+	"editor.formatOnSaveMode": "file",
+	"oxc.enable.oxfmt": true,
+	"oxc.enable.oxlint": false,
+	"rumdl.enable": true,
+	"rumdl.lint.run": "onSave",
+	"rumdl.fixOnSave": false,
+	"editor.codeActionsOnSave": {
+		"source.fixAll.rumdl": "explicit"
+	},
+	"[markdown]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
+	"[skill]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
 	"files.associations": {
-		".cursorignore": "ignore"
+		".cursorignore": "ignore",
+		".vscode/extensions.json": "jsonc"
 	},
 	"explorer.fileNesting.enabled": true,
 	// 2026-11-02 init-vscode：旧嵌套根 CLAUDE.md 已废弃，AGENTS.md 为单一事实源，CLAUDE.md/GEMINI.md 折叠为其索引引用
 	"explorer.fileNesting.patterns": {
-		"AGENTS.md": "CLAUDE.md,GEMINI.md"
+		"AGENTS.md": "CLAUDE.md,GEMINI.md",
+		"package.json": ".oxfmtrc.json,.rumdl.toml"
 	},
 	"terminal.integrated.cwd": "${workspaceFolder}",
 	"terminal.integrated.splitCwd": "workspaceRoot",

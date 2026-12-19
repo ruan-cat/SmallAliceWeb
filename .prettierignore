@@ -1,2 +1,8 @@
 # pnpm-lock.yaml 由 pnpm 生成，禁止 prettier 重排
 pnpm-lock.yaml
+# 外部独立仓，禁止进入或排版
+drill-docx
+# 第三方补丁字节契约
+patches
+# 生成物
+docs/docx

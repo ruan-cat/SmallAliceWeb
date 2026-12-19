@@ -1,14 +1,16 @@
 {
 	"name": "@ruan-cat/drill-doc",
-	"description": "阮喵喵维护的钻头文档，用docx直接生成的md文档。",
 	"version": "3.7.3",
-	"homepage": "https://drill.ruan-cat.com",
 	"private": true,
-	"type": "module",
-	"packageManager": "pnpm@12.4.1",
-	"engines": {
-		"node": ">=24.24.0"
+	"description": "阮喵喵维护的钻头文档，用docx直接生成的md文档。",
+	"homepage": "https://drill.ruan-cat.com",
+	"license": "MIT",
+	"author": {
+		"name": "ruan-cat",
+		"email": "1219043956@qq.com",
+		"url": "https://github.com/ruan-cat"
 	},
+	"type": "module",
 	"scripts": {
 		"git:fetch": "git fetch -p",
 		"git:push": "git push --follow-tags",
@@ -29,9 +31,10 @@
 		"docs:update-package": "pnpm dlx vp-update",
 		"postinstall": "npx nuxi prepare",
 		"prepare": "simple-git-hooks",
-		"format": "prettier --experimental-cli --write --no-parallel .",
-		"format:changelog": "pnpm exec prettier --experimental-cli --write CHANGELOG.md \"scripts/*/CHANGELOG.md\"",
-		"format:docs-prettier": "prettier --experimental-cli --write ./docs/**/*.md",
+		"format": "rumdl fmt --no-cache . && oxfmt --write .",
+		"format:changelog": "rumdl fmt --no-cache --include \"./CHANGELOG.md,./scripts/*/CHANGELOG.md\" . && oxfmt --write CHANGELOG.md \"scripts/*/CHANGELOG.md\"",
+		"format:docs": "rumdl fmt --no-cache ./docs && oxfmt --write \"docs/**/*.md\"",
+		"format:docs-prettier": "pnpm run format:docs",
 		"rm:node_modules": "rimraf node_modules pnpm-lock.yaml .nuxt .vercel",
 		"build:drill-docx2md": "tsx ./scripts/docx2md/index.ts",
 		"build:doc-in-vercel": "tsx ./scripts/build-doc-in-vercel/index.ts",
@@ -79,10 +82,12 @@
 		"markdown-it-mathjax3": "4.3.2",
 		"mermaid": "^10.9.5",
 		"nuxt": "^3.21.1",
+		"oxfmt": "0.82.0",
 		"pnpm-workspace-yaml": "^1.6.0",
 		"prettier": "^3.10.1",
 		"prettier-plugin-lint-md": "1.0.1",
 		"relizy": "^1.4.5",
+		"rumdl": "0.4.1",
 		"sharp": "^0.33.5",
 		"simple-git-hooks": "^2.13.1",
 		"std-env": "^4.2.0",
@@ -95,10 +100,8 @@
 		"vitepress-demo-plugin": "^1.5.1",
 		"vue": "^3.5.46"
 	},
-	"author": {
-		"name": "ruan-cat",
-		"email": "1219043956@qq.com",
-		"url": "https://github.com/ruan-cat"
+	"engines": {
+		"node": ">=24.24.0"
 	},
-	"license": "MIT"
+	"packageManager": "pnpm@12.4.1"
 }

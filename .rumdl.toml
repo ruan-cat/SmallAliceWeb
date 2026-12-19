@@ -1,0 +1,17 @@
+# 仅修复 Markdown 中英文和数字间距，随后由 Oxfmt 负责排版。
+[global]
+enable = ["MD089"]
+include = ["**/*.md", "**/*.markdown"]
+exclude = [
+	"drill-docx/**",
+	"docs/docx/**",
+	"**/dist/**",
+	"**/node_modules/**",
+	"**/.output/**",
+	"**/.nuxt/**",
+	"**/.vitepress/dist/**",
+	"**/.vitepress/cache/**",
+	"**/.vuepress/dist/**",
+	"**/.vuepress/cache/**",
+]
+force-exclude = true

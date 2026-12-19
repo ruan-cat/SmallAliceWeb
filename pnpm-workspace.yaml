@@ -26,3 +26,7 @@ patchedDependencies:
 
 minimumReleaseAgeExclude:
   - "@ruan-cat/commitlint-config@5.2.1"
+
+# pnpm 12：VS Code rumdl 扩展从根 node_modules/@rumdl/cli-<平台> 发现二进制。
+publicHoistPattern:
+  - "@rumdl/cli-*"
