@@ -118,7 +118,7 @@ const output = {
 const evidenceRoot = resolve(repositoryRoot, "openspec/changes/ai-rag-phase2/evidence");
 await mkdir(evidenceRoot, { recursive: true });
 await writeFile(
-	resolve(evidenceRoot, "2026-08-28-embedding-model-smoke.json"),
+	resolve(evidenceRoot, "26-0828-embedding-model-smoke.json"),
 	`${JSON.stringify(output, null, 2)}\n`,
 	"utf8",
 );

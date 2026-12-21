@@ -211,7 +211,7 @@ docs\superpowers\specs\2026-07-29-ai-rag-phase2-design.md
 
 我们现在的 spec 和 plan 内根本没说明清楚你怎么去完成 neon 新数据库的生成，以及 neon 连接向量插件 pgvector 。这个具体的做法细节没说明清楚，你的调研不齐全。应该多用 content7 MCP 或者是其他联网查询工具看具体的问题，来实现 pgvector + neon 的功能。说明清楚怎么新建数据库，怎么使用 neon cli 完成任务。
 另外，我已经给我们这个项目的云 vercel 项目，安装了 neon-smallalice-ai-rag 这个 neon 数据库，你给我记清楚了，本 git 项目链接的 vercel 项目，其对接的云数据库名称是 `neon-smallalice-ai-rag` 。未来你链接 neon 数据库需要的敏感环境变量，你应该要先走 vercel 获取云环境的变量，再开始完成数据库连接。
-参考 https://neon.com/docs/extensions/pgvector 和 reports\2026-07-31-ai-rag-phase2-technical-decisions.md ，确保这个云 neon 数据库可以连接 pgvector 。
+参考 https://neon.com/docs/extensions/pgvector 和 reports\26-0731-ai-rag-phase2-technical-decisions.md ，确保这个云 neon 数据库可以连接 pgvector 。
 
 ---
 
@@ -272,7 +272,7 @@ Vercel 部署、线上回归和演示视频；
 - 完成了完整的 nitro 接口部署。
 - 改造了基于 superpower 的 spec 和 plan 文件，全部换成 do-long-task 的任务工件了。
 - 调研清楚 agent 继续完成本任务需要的授权信息。
-  - 本地 agent 无法持续完成任务的报告，和需要人工授权的内容： `reports\2026-08-04-ai-rag-phase2-external-authorization-guide.md`
+  - 本地 agent 无法持续完成任务的报告，和需要人工授权的内容： `reports\26-0804-ai-rag-phase2-external-authorization-guide.md`
 
 以下是我对之前授权卡顿的疑问，和我给你的授权情况。
 
@@ -365,7 +365,7 @@ embedding 限制：最多 100 个文本，费用上限 不懂，允许的模型 
 
 ### 调研并生成任务工件
 
-<!-- 有效文档： reports\2026-08-22-docx-x-emf-conversion-research.md -->
+<!-- 有效文档： reports\26-0822-docx-x-emf-conversion-research.md -->
 
 我们项目的处理脚本，曾经是没办法解决 x-emf 文件格式的。
 
@@ -375,7 +375,7 @@ embedding 限制：最多 100 个文本，费用上限 不懂，允许的模型 
 
 ---
 
-按照 `reports\2026-08-22-docx-x-emf-conversion-research.md` 报告，在 `openspec\changes\handle-x-emf-img` 目录内新建完整的，基于 openspec 的长任务执行工件。你的任务是新建一些列的 markdown 任务工件，而不是执行任务。
+按照 `reports\26-0822-docx-x-emf-conversion-research.md` 报告，在 `openspec\changes\handle-x-emf-img` 目录内新建完整的，基于 openspec 的长任务执行工件。你的任务是新建一些列的 markdown 任务工件，而不是执行任务。
 
 ---
 
@@ -435,7 +435,7 @@ PNG IHDR 大端序：测试首轮 LE 误读假失败
 
 ---
 
-/goal 完成 `docs\superpowers\specs\2026-08-20-ai-chat-completion-attention-design.md` 和 `docs\superpowers\plans\2026-08-20-ai-chat-completion-attention-plan.md` 的任务。
+/goal 完成 `docs\superpowers\specs\26-0820-ai-chat-completion-attention-design.md` 和 `docs\superpowers\plans\26-0820-ai-chat-completion-attention-plan.md` 的任务。
 
 ## 006 <!-- 任务接力到其他的章节 openspec\changes\ai-rag-phase2 2026-8-24 codex 正在做 --> 持续推进二期 AI 项目改造
 
@@ -609,7 +609,7 @@ Neon ID: patient-cloud-43432277 的数据库 `neon-smallalice-ai-rag` ，现在�
 
 ---
 
-你确定你已经把 `docs\superpowers\specs\2026-08-07-nitro-api-vercel-deploy-design.md` 全部的任务都完成了？本次会话的全部任务和我给你的要求都做完了？你没有缺漏么？
+你确定你已经把 `docs\superpowers\specs\26-0807-nitro-api-vercel-deploy-design.md` 全部的任务都完成了？本次会话的全部任务和我给你的要求都做完了？你没有缺漏么？
 安排子代理做出审核，我不太信任你的成果，做出检查和核验。
 
 ---
@@ -678,11 +678,11 @@ Neon ID: patient-cloud-43432277 的数据库 `neon-smallalice-ai-rag` ，现在�
 }
 ```
 
-我同意你这个方案，我很喜欢这个做法。你现在去 reports\2026-8-10-move-vercel-output-to-root-dereference 目录内，按照 superpower ，写 spec 和 plan，你直接去看看 `D:\code\ruan-cat\monorepo\packages\utils` 的 `@ruan-cat/utils` 源码，根据源码给出一个清晰的升级方案。稍后我会安排独立的 AI 去完成你需要的升级要求。
+我同意你这个方案，我很喜欢这个做法。你现在去 reports\26-0810-move-vercel-output-to-root-dereference 目录内，按照 superpower ，写 spec 和 plan，你直接去看看 `D:\code\ruan-cat\monorepo\packages\utils` 的 `@ruan-cat/utils` 源码，根据源码给出一个清晰的升级方案。稍后我会安排独立的 AI 去完成你需要的升级要求。
 
 ---
 
-我已经完成了 2026-8-10-move-vercel-output-to-root-dereference 的升级，`@ruan-cat/utils` 已经按照你期望的方式完成升级了。请你继续做出配置改动。
+我已经完成了 26-0810-move-vercel-output-to-root-dereference 的升级，`@ruan-cat/utils` 已经按照你期望的方式完成升级了。请你继续做出配置改动。
 请你注意在整个项目内，升级 `@ruan-cat/*` 系列的包，我大批量的对这些包完成了升级。你直接升级到最新版。升级后，你在继续完成你的改写。
 
 ---
@@ -703,7 +703,7 @@ Neon ID: patient-cloud-43432277 的数据库 `neon-smallalice-ai-rag` ，现在�
 
 ---
 
-我们的 move-vercel-output-to-root 增加了新的 `--dereference` 用来解决特定问题，请你以升级加固全局技能 `use-vercel-deploy-in-monorepo` 为目的，在 `reports\2026-8-10-up-use-vercel-deploy-in-monorepo` 目录内，编写技能加固文档，便于我进一步升级这款技能，说明清楚 move-vercel-output-to-root 的参数以及适用情况。
+我们的 move-vercel-output-to-root 增加了新的 `--dereference` 用来解决特定问题，请你以升级加固全局技能 `use-vercel-deploy-in-monorepo` 为目的，在 `reports\26-0810-up-use-vercel-deploy-in-monorepo` 目录内，编写技能加固文档，便于我进一步升级这款技能，说明清楚 move-vercel-output-to-root 的参数以及适用情况。
 
 ## 010 <!-- 已完成 ChatGPT web正在做 --> 检查并解决 github workflow 流水线出现的 nuxt 构建内存超限的错误
 
@@ -712,7 +712,7 @@ Neon ID: patient-cloud-43432277 的数据库 `neon-smallalice-ai-rag` ，现在�
 1. PR 目标和信息表：
    - 你的 pr github 仓库地址为： https://github.com/SmallAliceWeb
    - 你的 pr 目标分支为： dev
-   - 你的 pr 工作主分支为： 2026-8-16-fix-shadcn-docs-nuxt
+   - 你的 pr 工作主分支为： 26-0816-fix-shadcn-docs-nuxt
 
 阅读该故障：
 
@@ -749,7 +749,7 @@ Aborted (core dumped)
 
 我们的 ci.yaml 内的构建结果，全都是错误。请你想点办法完成批量修复。定位故障原因并且去修复。
 
-在 `reports\2026-8-16-fix-shadcn-docs-nuxt` 目录内编写你的探索和判断。
+在 `reports\26-0816-fix-shadcn-docs-nuxt` 目录内编写你的探索和判断。
 
 ---
 
@@ -769,7 +769,7 @@ Aborted (core dumped)
 
 ---
 
-我们项目肯定是出现了很多风险项，请你在这个过程中遇到的风险项，全部都记录到 `reports/2026-8-16-fix-shadcn-docs-nuxt/next-steps` 目录内，以 markdown 的形式记录好，便于我后续安排独立的 AI agent 或者是新的会话完成这些风险项的识别和封堵加固。
+我们项目肯定是出现了很多风险项，请你在这个过程中遇到的风险项，全部都记录到 `reports/26-0816-fix-shadcn-docs-nuxt/next-steps` 目录内，以 markdown 的形式记录好，便于我后续安排独立的 AI agent 或者是新的会话完成这些风险项的识别和封堵加固。
 
 ---
 
@@ -790,9 +790,9 @@ Aborted (core dumped)
 我这边认定是 emf 转换成 png 图片的时候，字体文件或者是 UTF-8 中文字符的转换处理没做好。请你重点看看这方面的问题，并且完成处置。
 你阅读这几个文件后，了解一下别人给的方案后，再继续处理故障：
 
-- reports\2026-08-23-emf-text-loss-handoff.md
-- reports\2026-08-23-emf-text-loss-research.md
-- reports\2026-08-23-emf-text-loss-solution.md
+- reports\26-0823-emf-text-loss-handoff.md
+- reports\26-0823-emf-text-loss-research.md
+- reports\26-0823-emf-text-loss-solution.md
 
 ### 自主部署与验证要求
 
@@ -814,11 +814,11 @@ Aborted (core dumped)
 
 ### 具体指令
 
-你先完成 do-long-task 长任务的新建，预期在 `openspec\changes\2026-8-23-fix-emf` 内新建基于 openspec 的长任务工件。你先完成新建任务。而不是在 `fix-emf-text-loss` 内新建。
+你先完成 do-long-task 长任务的新建，预期在 `openspec\changes\26-0823-fix-emf` 内新建基于 openspec 的长任务工件。你先完成新建任务。而不是在 `fix-emf-text-loss` 内新建。
 
 ---
 
-找到关于 `openspec\changes\2026-8-23-fix-emf` 长任务的 memorix 历史记忆。本会话完成接力任务。
+找到关于 `openspec\changes\26-0823-fix-emf` 长任务的 memorix 历史记忆。本会话完成接力任务。
 
 ### 继续处理少数文本显示效果不好的情况
 
@@ -861,13 +861,13 @@ Aborted (core dumped)
 
 ---
 
-我看你用 agent browser 用的很吃力，你的 agent browser 这个 cli 用的不好么？全局技能 agent browser 的使用多么？ 在 `reports\2026-8-24-use-agent-browser` 目录内编写你的调研报告，跟我说一下为什么你用的不好，而且你总是出现路由索引错误 404 的故障啊？你不会用 agent browser 么？还是指导效果很差啊？
+我看你用 agent browser 用的很吃力，你的 agent browser 这个 cli 用的不好么？全局技能 agent browser 的使用多么？ 在 `reports\26-0824-use-agent-browser` 目录内编写你的调研报告，跟我说一下为什么你用的不好，而且你总是出现路由索引错误 404 的故障啊？你不会用 agent browser 么？还是指导效果很差啊？
 
 ### 继续完成 emf 矢量图问题处理
 
-我们现在是全新的对话，我们正在完成 `openspec\changes\2026-8-23-fix-emf` 任务，修复 emf 矢量图转换成图片的显示效果不好的任务。请你先用 memorix 完成历史上下文的获取。
+我们现在是全新的对话，我们正在完成 `openspec\changes\26-0823-fix-emf` 任务，修复 emf 矢量图转换成图片的显示效果不好的任务。请你先用 memorix 完成历史上下文的获取。
 
-请你在做浏览器视觉验证时，注意 `reports\2026-8-24-use-agent-browser\2026-08-24-agent-browser-local-chrome-and-route-incident.md` 文档的要求：
+请你在做浏览器视觉验证时，注意 `reports\26-0824-use-agent-browser\26-0824-agent-browser-local-chrome-and-route-incident.md` 文档的要求：
 
 本轮新对话必须从“全量质量未解决”继续，先做大覆盖率/全量视觉审计，再按乱码、错位、重复、裁断、占位符建立真实 EMF + GDI+ 回归门禁。
 
@@ -898,12 +898,12 @@ pua grill-me 你的方案是不是要换一下？`patches\emf-converter@2.0.2.pa
 
 ### 制作测试用例
 
-我觉得你应该把 `openspec\changes\2026-8-23-fix-emf\evidence\2026-08-24-emf-audit-manifest.json` 的东西，变成一揽子可以完成校验的测试工具，你应该在合适的地方，写 vitest 测试工具，完成对这些 JSON 化 emf 内容的批量完整测试。
+我觉得你应该把 `openspec\changes\26-0823-fix-emf\evidence\26-0824-emf-audit-manifest.json` 的东西，变成一揽子可以完成校验的测试工具，你应该在合适的地方，写 vitest 测试工具，完成对这些 JSON 化 emf 内容的批量完整测试。
 你评估一下这个行不行？有没有可行性？
 
 ---
 
-我认可，这个确实是偏向于本地的测试命令，请你做出改动，但是不要硬依赖 openspec\changes\2026-8-23-fix-emf\evidence\2026-08-24-emf-audit-manifest.json 文件，因为该路径的文件迟早属于被归档的 openspec 文件，一旦归档，硬编码路径会失效。所以你的测试用例要做好文件备份，并做好合适细粒度的 vitest 测试用例开发；
+我认可，这个确实是偏向于本地的测试命令，请你做出改动，但是不要硬依赖 openspec\changes\26-0823-fix-emf\evidence\26-0824-emf-audit-manifest.json 文件，因为该路径的文件迟早属于被归档的 openspec 文件，一旦归档，硬编码路径会失效。所以你的测试用例要做好文件备份，并做好合适细粒度的 vitest 测试用例开发；
 
 ### <!-- 2026-8-24 已完成； codex 正在做 --> 精益求精，处理像素化噪点
 

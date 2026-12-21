@@ -232,4 +232,4 @@ Nitro API MUST 在代码内保存类型化聊天 provider 注册表，注册 Ope
 
 > 历史记录：切流前 Production 曾由 Vercel Git Integration 承担。2026-11-11 自定义域名已指向 Cloudflare Workers，并且 Vercel 项目 `small-alice-web-odse` 与 `smallalice-docs-ai-nitro-api` 已删除。不要再 `vercel link` 这两个名字。
 
-删除前的构建参数只留在 `reports/2026-11-10-vercel-to-cloudflare/`。`build:vercel` 与根脚本 `deploy-vercel` 已删除。
+删除前的构建参数只留在 `reports/26-1110-vercel-to-cloudflare/`。`build:vercel` 与根脚本 `deploy-vercel` 已删除。

@@ -10,7 +10,7 @@ name: RAG 知识库同步
 # ba2f269 把 activeProvider 切成 openai 但本文件只注入 ANTHROPIC 钥匙，装配期抛
 # "RAG chat provider is not configured"，11-28 起每轮同步都没真正跑（修复见 c13c1b2）。
 # SY-1（learn-agents-ui plan 18.3）：知识库同步 GA 调度承担方。
-# 规格依据：openspec/changes/2026-09-29-ga-knowledge-sync-schedule delta（该路径已清退；归档件：reports/2026-9-5-learn-inkeep-agents-repo/learn-agents-ui/openspec-archive/2026-09-29-ga-knowledge-sync-schedule.md）
+# 规格依据：openspec/changes/2026-09-29-ga-knowledge-sync-schedule delta（该路径已清退；归档件：reports/26-0905-learn-inkeep-agents-repo/learn-agents-ui/openspec-archive/26-0929-ga-knowledge-sync-schedule.md）
 # Requirement 8（push 增量 + schedule 兜底 + workflow_dispatch 手动；
 # 管线复用 rag:sync 零代码改动；8 类 NITRO_ Secrets 前提；不可并发纪律）。
 # 注意：不在 Vercel 侧配置 Cron（2026-08-07 决策）。

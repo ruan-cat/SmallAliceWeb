@@ -111,7 +111,7 @@ SVG 不是“外层套一张 PNG”。主画布保留路径、形状和文字轮
 
 ```powershell
 pnpm --filter @ruan-cat-temp/build-doc-in-vercel test
-openspec validate 2026-8-23-fix-emf --strict
+openspec validate 26-0823-fix-emf --strict
 ```
 
 ### 5.2 全量本地语料门禁

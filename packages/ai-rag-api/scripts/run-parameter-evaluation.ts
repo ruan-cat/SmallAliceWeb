@@ -170,7 +170,7 @@ try {
 	const evidenceRoot = resolve(repositoryRoot, "openspec/changes/ai-rag-phase2/evidence");
 	await mkdir(evidenceRoot, { recursive: true });
 	await writeFile(
-		resolve(evidenceRoot, "2026-08-27-real-parameter-evaluation.json"),
+		resolve(evidenceRoot, "26-0827-real-parameter-evaluation.json"),
 		`${JSON.stringify(output, null, 2)}\n`,
 		"utf8",
 	);

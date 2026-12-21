@@ -1,6 +1,6 @@
 # RAG embedding 命令、模型消耗与频度纪律
 
-本页面向需要接手 AI RAG 知识库维护的同事，说明知识库相关 CLI 命令的执行成本、Cloudflare embedding 模型的额度消耗规律，以及批量执行时的频度纪律。数据来自 2026-09-29 的三次真实运行实测与 Cloudflare 官方定价页，详细论证见仓库内报告 `reports/2026-9-5-learn-inkeep-agents-repo/2026-09-29-chunk-embedding-cost-and-cadence-report.md`。
+本页面向需要接手 AI RAG 知识库维护的同事，说明知识库相关 CLI 命令的执行成本、Cloudflare embedding 模型的额度消耗规律，以及批量执行时的频度纪律。数据来自 2026-09-29 的三次真实运行实测与 Cloudflare 官方定价页，详细论证见仓库内报告 `reports/26-0905-learn-inkeep-agents-repo/26-0929-chunk-embedding-cost-and-cadence-report.md`。
 
 ## 1. 读者先看结论
 

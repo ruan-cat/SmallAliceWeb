@@ -68,9 +68,9 @@ docs/docx
 
 生产浏览器验收截图：
 
-![二期 AI RAG 生产对话与来源跳转](./openspec/changes/ai-rag-phase2/evidence/2026-08-28-production-chat-final.png)
+![二期 AI RAG 生产对话与来源跳转](./openspec/changes/ai-rag-phase2/evidence/26-0828-production-chat-final.png)
 
-完整评测、部署和浏览器证据见 [OpenSpec change](./openspec/changes/ai-rag-phase2/) 与 [生产浏览器记录](./openspec/changes/ai-rag-phase2/evidence/2026-08-28-production-browser.md)。
+完整评测、部署和浏览器证据见 [OpenSpec change](./openspec/changes/ai-rag-phase2/) 与 [生产浏览器记录](./openspec/changes/ai-rag-phase2/evidence/26-0828-production-browser.md)。
 
 ### 3.5 RAG 命令、embedding 耗时与 Cloudflare 额度速览
 
@@ -105,7 +105,7 @@ docs/docx
 
 2026-11-11 起，文档站与 API 的自定义域名由 Cloudflare Workers 承载：`git push`（经 `dev` → `main` 纪律）触发 **GitHub Actions** 构建，并用 **wrangler** 上传到上表两个 Worker。知识库同步仍在 GitHub Actions（`.github/workflows/rag-sync-schedule.yaml`），不在 Worker 内调度。
 
-**DNS 回滚目标（仅在用户授权回滚 Vercel 时使用）**：文档站 `cname.vercel-dns.com`；API `ad1c0a65577b8811.vercel-dns-017.com`。设计记录见 `reports/2026-11-10-vercel-to-cloudflare/`。
+**DNS 回滚目标（仅在用户授权回滚 Vercel 时使用）**：文档站 `cname.vercel-dns.com`；API `ad1c0a65577b8811.vercel-dns-017.com`。设计记录见 `reports/26-1110-vercel-to-cloudflare/`。
 
 ### 4.0 历史：Vercel 双项目配置（回滚参考）
 
@@ -174,7 +174,7 @@ docx 源（drill-docx）中的 EMF（Enhanced Metafile）矢量图——主要�
 
 - 技术设计与实现约束：`openspec/changes/handle-x-emf-img/design.md`
 - 任务清单与验证证据：`openspec/changes/handle-x-emf-img/tasks.md` 与 `evidence/`
-- 调研报告：`reports/2026-08-22-docx-x-emf-conversion-research.md`
+- 调研报告：`reports/26-0822-docx-x-emf-conversion-research.md`
 
 ### 5.3 历史背景
 

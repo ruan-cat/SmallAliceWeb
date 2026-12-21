@@ -66,7 +66,7 @@ const counts = await sql`
 		(select count(distinct source_path)::int from chunks) as sources
 `;
 const output = { embeddingModel: process.env.NITRO_EMBEDDING_MODEL, counts, reports, exactComparisons };
-const outputPath = resolve(process.cwd(), "openspec/changes/ai-rag-phase2/evidence/2026-08-27-real-evaluation.json");
+const outputPath = resolve(process.cwd(), "openspec/changes/ai-rag-phase2/evidence/26-0827-real-evaluation.json");
 await mkdir(resolve(process.cwd(), "openspec/changes/ai-rag-phase2/evidence"), { recursive: true });
 await writeFile(outputPath, `${JSON.stringify(output, null, 2)}\n`, "utf8");
 

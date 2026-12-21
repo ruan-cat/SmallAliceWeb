@@ -5,7 +5,7 @@
 1. 用户从 [元素拾取器](../../docs/public/element-picker.js)（bookmarklet 或 dev 注入）粘贴引用卡时，先解析 `selector`，失效则重新抓快照并匹配 `fallbackPath`。`sourceHint` 仅作源码线索，须对照真实组件。
 2. 用 Chrome DevTools MCP 或 `agent-browser` 检查 computed style、box model 和 console，与引用卡交叉验证。先定修复范围，改后按 common 仓库 `docs/plan` 的一期验证闭环复查差异。第三方 `elx-*` 只由本仓包装或覆盖样式。
 3. 本地页面先用 `curl -s -m 5 http://127.0.0.1:PORT/` 探活，冷启动用 `wait --load networkidle`。开始前用 `agent-browser --version` 核对 ≥ 0.41.0，优先借现成 Chrome（`--executable-path`、`--auto-connect`、`--profile` 或已缓存版本）。
-4. 并发使用独立 `--session` 或 `AGENT_BROWSER_NAMESPACE`。MCP 全线超时时，先读本人会话 pid/port 并核对监听进程，再用 `agent-browser --help`、`agent-browser get url` 区分 CLI 与 daemon；仍失败才起独立端口的 Chrome，通过 Node WebSocket 或 `--cdp` 接管。禁止反复重试已失效的 MCP 或杀共享 daemon。细节见 [浏览器故障复盘](../../reports/2026-10-31-agent-browser-mcp-error/2026-10-31-agent-browser-mcp-error.md)。
+4. 并发使用独立 `--session` 或 `AGENT_BROWSER_NAMESPACE`。MCP 全线超时时，先读本人会话 pid/port 并核对监听进程，再用 `agent-browser --help`、`agent-browser get url` 区分 CLI 与 daemon；仍失败才起独立端口的 Chrome，通过 Node WebSocket 或 `--cdp` 接管。禁止反复重试已失效的 MCP 或杀共享 daemon。细节见 [浏览器故障复盘](../../reports/26-1031-agent-browser-mcp-error/26-1031-agent-browser-mcp-error.md)。
 
 ## 本地环境重建
 
@@ -18,7 +18,7 @@
 - [文档站 workflow](../../.github/workflows/docs-cloudflare-worker.yaml) 与 [API workflow](../../.github/workflows/api-cloudflare-worker.yaml) 均可手动触发，也监听 `dev` / `main` 的各自路径过滤器。审批生产交付前以当前 YAML 为准。文档生产验收走远端 `main` 的有效提交及 CI wrangler 部署；本地构建、Preview 或 CLI 上传不能替代。
 - 需要生产时，在 `dev` 用 `git-commit` 分组提交，核对暂存区、[`.gitattributes`](../../.gitattributes) 的二进制规则和 [`.gitignore`](../../.gitignore)，推送 `dev` 后确认工作区干净。执行 `git fetch origin main dev`，切到 `main`、`git rebase dev`、普通 `git push origin main`，最后切回 `dev`。这些操作需要发布授权，禁止 force push。
 - 本地先完成独立 `drill-docx` 转换及 Google Chrome 验收。远端确认 Actions checkout SHA、EMF/WMF 转换量与部署结果，再在 `https://drill.ruan-cat.com` 用同一浏览器和指定 URL 复验。目标图的视口截图及人工判读才证明布局通过。
-- Nitro API 路由前缀为 `/v1/chat`、`/v1/search`、`/v1/knowledge/sync`、`/v1/knowledge/sync-runs`。已删除的 Vercel 项目与 `*.vercel.app` 地址不可作为回退目标。即使根 `.vercel/project.json` 仍有本地历史绑定，也禁止部署。迁移记录见 [Cloudflare 交接](../../reports/2026-11-10-vercel-to-cloudflare/2026-11-10-handoff.md)。
+- Nitro API 路由前缀为 `/v1/chat`、`/v1/search`、`/v1/knowledge/sync`、`/v1/knowledge/sync-runs`。已删除的 Vercel 项目与 `*.vercel.app` 地址不可作为回退目标。即使根 `.vercel/project.json` 仍有本地历史绑定，也禁止部署。迁移记录见 [Cloudflare 交接](../../reports/26-1110-vercel-to-cloudflare/26-1110-handoff.md)。
 
 ## 配置与钩子
 
