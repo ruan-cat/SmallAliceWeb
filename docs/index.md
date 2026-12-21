@@ -7,8 +7,8 @@
 - [关于本站](/about/)
 - [仓库 README](https://github.com/ruan-cat/SmallAliceWeb/blob/dev/README.md)
 - [二期 AI RAG 任务清单](https://github.com/ruan-cat/SmallAliceWeb/blob/dev/openspec/changes/ai-rag-phase2/tasks.md)
-- [EMF 文本布局修复任务清单](https://github.com/ruan-cat/SmallAliceWeb/blob/dev/openspec/changes/2026-8-23-fix-emf/tasks.md)
-- [EMF 转换调研报告](https://github.com/ruan-cat/SmallAliceWeb/blob/dev/reports/2026-08-22-docx-x-emf-conversion-research.md)
+- [EMF 文本布局修复任务清单](https://github.com/ruan-cat/SmallAliceWeb/blob/dev/openspec/changes/archive/26-0823-fix-emf/tasks.md)
+- [EMF 转换调研报告](https://github.com/ruan-cat/SmallAliceWeb/blob/dev/reports/26-0822-docx-x-emf-conversion-research.md)
 
 本地开发可使用 `pnpm run docs:dev`；构建文档站使用 `pnpm run build`。完整文档构建在 Windows 上需要较高内存并采用串行执行，本文未运行构建命令。
 
