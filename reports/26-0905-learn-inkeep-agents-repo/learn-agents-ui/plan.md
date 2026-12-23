@@ -3625,7 +3625,7 @@ pnpm --filter @ruan-cat-drill-doc/ai-rag-api run dev
 
 **目录**：`reports/26-0905-learn-inkeep-agents-repo/learn-agents-ui/browser-evidence/<阶段代号>/`
 
-**文件名**：`YYYY-MM-DD-<检查项>.md`，例如 `2026-09-27-FC3-firstchunk-trigger.md`
+**文件名**：`YY-MMDD-<检查项>.md`，例如 `26-0927-FC3-firstchunk-trigger.md`
 
 **必含字段**：
 

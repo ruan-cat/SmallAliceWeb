@@ -697,7 +697,7 @@ CC 系列任务的请求验证遵守本仓既有「zod + contracts 薄路由」�
 
 **证据文件规范**（取代此前"截图 +1 句话结论"的非正式做法）：
 
-1. **路径**：`reports/26-0905-learn-inkeep-agents-repo/learn-agents-ui/browser-evidence/<阶段代号>/<YYYY-MM-DD>-<检查项>.md`
+1. **路径**：`reports/26-0905-learn-inkeep-agents-repo/learn-agents-ui/browser-evidence/<阶段代号>/<YY-MMDD>-<检查项>.md`
 2. **必含字段**：
    - 测试环境（Chrome 内核版本 / docs:dev 端口 / Nitro 装配状态 / 启动命令与 commit hash）
    - 操作步骤（每步带 in-app Browser 工具调用与对应 ref/响应）
