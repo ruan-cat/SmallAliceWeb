@@ -68,9 +68,9 @@ docs/docx
 
 生产浏览器验收截图：
 
-![二期 AI RAG 生产对话与来源跳转](./openspec/changes/ai-rag-phase2/evidence/26-0828-production-chat-final.png)
+![二期 AI RAG 生产对话与来源跳转](./openspec/changes/archive/26-0831-ai-rag-phase2/evidence/26-0828-production-chat-final.png)
 
-完整评测、部署和浏览器证据见 [OpenSpec change](./openspec/changes/ai-rag-phase2/) 与 [生产浏览器记录](./openspec/changes/ai-rag-phase2/evidence/26-0828-production-browser.md)。
+完整评测、部署和浏览器证据见 [OpenSpec change](./openspec/changes/archive/26-0831-ai-rag-phase2/) 与 [生产浏览器记录](./openspec/changes/archive/26-0831-ai-rag-phase2/evidence/26-0828-production-browser.md)。
 
 ### 3.5 RAG 命令、embedding 耗时与 Cloudflare 额度速览
 
