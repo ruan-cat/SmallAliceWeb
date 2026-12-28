@@ -44,11 +44,9 @@ jobs:
             pnpm run build
           fi
       - name: 验证 Nuxt 产物可启动
+        id: smoke
         run: |
           set -u
-          test -f packages/ai-vue-doc/.output/server/index.mjs
-          cd packages/ai-vue-doc
-
           server_log=/tmp/ai-vue-doc-server.log
           response_headers=/tmp/ai-vue-doc-headers.txt
           response_body=/tmp/ai-vue-doc-home.html
@@ -56,6 +54,12 @@ jobs:
           : > "$server_log"
           : > "$response_headers"
           : > "$response_body"
+
+          if [ ! -f packages/ai-vue-doc/.output/server/index.mjs ]; then
+            echo "Nuxt output entry is missing: packages/ai-vue-doc/.output/server/index.mjs" | tee -a "$server_log"
+            exit 1
+          fi
+          cd packages/ai-vue-doc
 
           NITRO_PORT=3010 NITRO_HOST=127.0.0.1 PORT=3010 HOST=127.0.0.1 \
             node .output/server/index.mjs > "$server_log" 2>&1 &
@@ -117,13 +121,13 @@ jobs:
           print_diagnostics
           exit 1
       - name: 上传 Nuxt 启动诊断
-        if: failure()
-        uses: actions/upload-artifact@v4
+        if: failure() && steps.smoke.outcome == 'failure'
+        uses: actions/upload-artifact@v6
         with:
           name: nuxt-runtime-smoke-diagnostics
           path: |
             /tmp/ai-vue-doc-server.log
             /tmp/ai-vue-doc-headers.txt
             /tmp/ai-vue-doc-home.html
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 1

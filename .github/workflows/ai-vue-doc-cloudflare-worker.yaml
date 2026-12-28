@@ -31,6 +31,9 @@ jobs:
         with:
           runtime: node@24.24.0
           cache: true
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            .github/workflows/ai-vue-doc-cloudflare-worker.yaml
           install: false
       - name: 安装依赖
         run: pnpm install --no-frozen-lockfile
